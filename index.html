@@ -263,7 +263,7 @@ html body aside nav button{font-weight:700;font-size:15.5px;color:#e0ede6}
 <div id="sheet" class="hide" onclick="if(event.target===this)closeSheet()"><div id="sheetBody"></div></div>
 
 <script>
-var API_URL='automan-api.rupa64722.workers.dev'; // .../exec diye shesh
+var API_URL='https://automan-api.rupa64722.workers.dev'; // .../exec diye shesh
 if(!window.google||!google.script){ // app hisebe: Apps Script API ke call kore
   window.google={script:{run:(function mk(ok,no){return new Proxy({},{get:function(_,k){
     if(k==='withSuccessHandler')return function(h){return mk(h,no)};
