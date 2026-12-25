@@ -705,6 +705,21 @@ $('bTheme').innerHTML=ic('moon');$('bRef').innerHTML=ic('refresh');
 brand('Auto Garage','');paint();
 google.script.run.withSuccessHandler(function(b){brand(b.company,b.logo)}).getBrand();
 resume();
+/* দৈনিক রিপোর্ট ও রেড অ্যালার্ট */
+function redList(){var lim=2*(Number(D.settings.rate)||500);return D.drivers.filter(function(v){return acc(v.id).due>=lim}).sort(function(a,b){return acc(b.id).due-acc(a.id).due})}
+function redBox(){var l=redList();if(!l.length)return '';return '<div class="card" style="border:2px solid var(--bad);background:var(--badbg);margin:12px 0"><h3 style="color:var(--bad)">🚨 '+T('রেড অ্যালার্ট: বেশি বাকি','Red alert: high due')+'</h3>'+l.map(function(v,i){return '<div class="f-row"><span><b>'+(i+1)+'. '+esc(v.name)+'</b></span><b style="color:var(--bad)">'+tk(acc(v.id).due)+'</b></div>'}).join('')+'</div>'}
+function dayReport(){
+  var red=redList().map(function(v){return v.id});
+  var rows=D.drivers.map(function(v){
+    var want=sum(D.duty.filter(function(x){return x.date===day&&x.driverId===v.id}),'amount');
+    var got=sum(D.payments.filter(function(p){return p.date===day&&p.driverId===v.id&&p.kind!=='waive'}),'amount');
+    return {v:v,want:want,got:got,short:Math.max(0,want-got)};
+  }).filter(function(r){return r.want||r.got}).sort(function(a,b){return b.got-a.got||a.short-b.short});
+  var td=function(x,c,left){return '<td style="padding:9px 6px;border-top:1px solid var(--line);text-align:'+(left?'left':'right')+(c?';font-weight:700;color:var(--'+c+')':'')+'">'+x+'</td>'};
+  return '<h3 class="sec">📋 '+T('দৈনিক রিপোর্ট','Daily report')+' · '+dname(day)+'</h3><div class="card" style="overflow-x:auto">'+(rows.length?'<table style="width:100%;border-collapse:collapse"><tr>'+[T('ড্রাইভার','Driver'),T('ধার্য','Due'),T('দিল','Paid'),T('কম','Short')].map(function(t,i){return '<th style="padding:6px;text-align:'+(i?'right':'left')+'">'+t+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr'+(red.indexOf(r.v.id)>-1?' style="background:var(--badbg)"':'')+'>'+td((red.indexOf(r.v.id)>-1?'🚨 ':'')+esc(r.v.name),'',1)+td(tk(r.want))+td(tk(r.got),'ok')+td(tk(r.short),r.short?'bad':'')+'</tr>'}).join('')+'<tr>'+td('<b>'+T('মোট','Total')+'</b>','',1)+td('<b>'+tk(sum(rows,'want'))+'</b>')+td(tk(sum(rows,'got')),'ok')+td(tk(sum(rows,'short')),'bad')+'</tr></table>':empty(T('এই দিনের হিসাব নেই','No data')))+'</div>';
+}
+var baseDash=VIEW.dash;VIEW.dash=function(){return redBox()+baseDash()};
+var baseJoma=VIEW.joma;VIEW.joma=function(){return baseJoma()+dayReport()+redBox()};
 var baseReports=VIEW.reports;VIEW.reports=function(){return baseReports()+plCard()};
 </script>
 </body>
