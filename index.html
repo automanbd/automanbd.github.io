@@ -263,7 +263,7 @@ html body aside nav button{font-weight:700;font-size:15.5px;color:#e0ede6}
 <div id="sheet" class="hide" onclick="if(event.target===this)closeSheet()"><div id="sheetBody"></div></div>
 
 <script>
-var API_URL='https://script.google.com/macros/s/AKfycbztUrIU5MiZd5RoygYG3MOSM5Ela9ndosFWeijC-c0HZvZ-ZztdmKDJwJQSAtkVdsHg/exec'; // .../exec diye shesh
+var API_URL='automan-api.rupa64722.workers.dev'; // .../exec diye shesh
 if(!window.google||!google.script){ // app hisebe: Apps Script API ke call kore
   window.google={script:{run:(function mk(ok,no){return new Proxy({},{get:function(_,k){
     if(k==='withSuccessHandler')return function(h){return mk(h,no)};
@@ -473,8 +473,11 @@ VIEW.dash=function(){
   '<h3 class="sec">'+T('আজ কার কাছে কোন অটো',"Today's autos")+'</h3><div class="list">'+D.autos.map(function(a){return dutyCard(a,t)}).join('')+'</div>'+
   '<div class="two" style="margin-top:14px"><div class="card"><h3>'+T('গত ৬ মাস','Last 6 months')+'</h3>'+areaChart(months)+'</div><div class="card" style="margin:0"><h3>'+T('সাম্প্রতিক জমা','Recent')+'</h3>'+(recent||empty(T('এখনো জমা নেই','Nothing yet')))+'</div></div>';
 };
+function cards(a){return '<div class="stats">'+a.join('')+'</div>'}
+function allDue(){return sum(D.drivers,function(v){return acc(v.id).due})}
 VIEW.joma=function(){
-  return '<div class="month"><button class="icon" onclick="day=addDay(day,-1);render()" aria-label="Previous day">‹</button><input type="date" value="'+day+'" max="'+D.today+'" onchange="if(this.value){day=this.value;render()}" aria-label="Date"><button class="icon" onclick="if(day<D.today){day=addDay(day,1);render()}" aria-label="Next day">›</button></div>'+
+  var want=sum(D.duty.filter(function(x){return x.date===day}),'amount'),got=sum(D.payments.filter(function(p){return p.date===day&&p.kind!=='waive'}),'amount');
+  return cards([stat('cash',T('আজকের ধার্য','Expected'),tk(want)),stat('wallet',T('জমা পড়েছে','Received'),tk(got),'ok'),stat('due',T('কম পড়েছে','Short'),tk(Math.max(0,want-got)),'warn'),stat('users',T('মোট বাকি','Total due'),tk(allDue()),'bad')])+'<div class="month"><button class="icon" onclick="day=addDay(day,-1);render()" aria-label="Previous day">‹</button><input type="date" value="'+day+'" max="'+D.today+'" onchange="if(this.value){day=this.value;render()}" aria-label="Date"><button class="icon" onclick="if(day<D.today){day=addDay(day,1);render()}" aria-label="Next day">›</button></div>'+
   '<div class="tools">'+addBtn(T('জমা নিন','Receive'),'payForm()')+'</div><div class="list">'+(D.autos.map(function(a){return dutyCard(a,day)}).join('')||empty(T('কোনো অটো নেই','No autos')))+'</div>'+
   '<h3 class="sec">'+wday(day)+', '+dname(day)+' · '+T('কে কত দিল, কে নিল','Received this day')+'</h3><div class="list">'+(D.payments.filter(function(p){return p.date===day}).map(payCard).join('')||empty(T('এই দিনে কোনো জমা নেই','No payment')))+'</div>';
 };
@@ -497,7 +500,7 @@ VIEW.dueList=function(){
       sm(T('জমা নিন','Receive'),'payForm(\''+v.id+'\')','x')+sm(T('বিস্তারিত','Details'),'drvView(\''+v.id+'\')')+tel(v.phone)+(v.phone?link('WhatsApp',wa(v.phone,remindText(v))):''),dayChips(a.open),3);
   }).join('')||empty(T('কারো বাকি নেই 🎉','No dues'));
 };
-VIEW.autos=function(){return '<div class="tools">'+search()+(admin()?addBtn(T('নতুন অটো','New auto'),'autoForm()'):'')+'</div>'+chips([['all',T('সব','All')]].concat(mapOpts(SL)))+'<div class="list" id="list"></div>'};
+VIEW.autos=function(){var n=function(s){return D.autos.filter(function(a){return a.status===s}).length};return cards([stat('auto',T('মোট অটো','Autos'),D.autos.length),stat('auto',T('চলছে','Running'),n('running'),'ok'),stat('auto',T('বন্ধ','Parked'),n('off'),'warn'),stat('auto',T('নষ্ট','Repair'),n('repair'),'bad')])+'<div class="tools">'+search()+(admin()?addBtn(T('নতুন অটো','New auto'),'autoForm()'):'')+'</div>'+chips([['all',T('সব','All')]].concat(mapOpts(SL)))+'<div class="list" id="list"></div>'};
 VIEW.autosList=function(){
   var m=D.today.slice(0,7);
   $('list').innerHTML=D.autos.filter(function(a){return (filter==='all'||a.status===filter)&&match(a.code,a.regNo,drv(a.driverId).name,gar(a.garageId).name)}).map(function(a){
@@ -507,7 +510,7 @@ VIEW.autosList=function(){
       sm(T('বিস্তারিত','Details'),'autoView(\''+a.id+'\')')+(admin()?sm('Edit','autoForm(\''+a.id+'\')'):'')+gps(a),st(SL,a.status)+tag(T('খরচ ','Cost ')+tk(s.exp+s.cas),'warn'),1);
   }).join('')||empty(T('কোনো অটো নেই','No autos'));
 };
-VIEW.drivers=function(){return '<div class="tools">'+search()+(admin()?addBtn(T('নতুন ড্রাইভার','New driver'),'drvForm()'):'')+'</div>'+chips([['all',T('সব','All')]].concat(mapOpts(DL)))+'<div class="list" id="list"></div>'};
+VIEW.drivers=function(){return cards([stat('users',T('মোট ড্রাইভার','Drivers'),D.drivers.length),stat('users',T('আছে','Active'),D.drivers.filter(function(v){return v.status!=='left'}).length,'ok'),stat('due',T('বাকি আছে (জন)','With due'),D.drivers.filter(function(v){return acc(v.id).due>0}).length,'warn'),stat('wallet',T('মোট বাকি','Total due'),tk(allDue()),'bad')])+'<div class="tools">'+search()+(admin()?addBtn(T('নতুন ড্রাইভার','New driver'),'drvForm()'):'')+'</div>'+chips([['all',T('সব','All')]].concat(mapOpts(DL)))+'<div class="list" id="list"></div>'};
 VIEW.driversList=function(){
   $('list').innerHTML=D.drivers.filter(function(v){return (filter==='all'||v.status===filter)&&match(v.name,v.phone,v.nid,v.address)}).map(function(v){
     var a=acc(v.id),au=D.autos.filter(function(x){return x.driverId===v.id})[0];
