@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f766e">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Auto Garage</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#111a33;--mut:#6b7591;--line:#e6e9f3;--pri:#3b5bfd;--pri2:#eef1ff;--ok:#0b8a5b;--okbg:#e3f7ee;--bad:#d1344b;--badbg:#fdeaed;--warn:#9a6200;--warnbg:#fff3d9;--nav:#0f1735;--shadow:0 6px 22px rgba(25,35,80,.07)}
+body.dark{--bg:#0b1022;--card:#141b34;--ink:#eef1ff;--mut:#96a0c2;--line:#252e50;--pri:#6d85ff;--pri2:#1f2950;--ok:#45d69c;--okbg:#10352a;--bad:#ff7b8e;--badbg:#3d1a26;--warn:#ffc35c;--warnbg:#3a2c10;--nav:#080c1a;--shadow:none}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:14px/1.45 'Plus Jakarta Sans','Anek Bangla','Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hide{display:none!important}
+.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#3b5bfd,#18b6d9);color:#fff;display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 500px at 10% 0,#2e46d8,transparent),radial-gradient(800px 500px at 100% 100%,#0e93b8,transparent),#0f1735}
+#login form{width:100%;max-width:380px;background:var(--card);border-radius:28px;padding:34px 26px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+#login .logo{width:76px;height:76px;border-radius:22px;margin:0 auto 14px;font-size:24px}
+#login h1{text-align:center;font-size:21px}#login p{text-align:center;color:var(--mut);margin-bottom:20px}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--card);outline:none;font-size:16px}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 16px;border-radius:13px;background:var(--pri);color:#fff;font-weight:700;white-space:nowrap}
+.btn.alt{background:var(--pri2);color:var(--pri)}.btn.red{background:var(--badbg);color:var(--bad)}.btn.sm{padding:7px 11px;font-size:12px;border-radius:10px}.btn.full{width:100%;margin-top:18px}
+.btn:disabled{opacity:.55}
+aside{position:fixed;inset:0 auto 0 0;width:236px;background:var(--nav);color:#aab4d8;padding:20px 14px;overflow-y:auto;z-index:5}
+.brand{display:flex;gap:11px;align-items:center;color:#fff;font-weight:800;margin-bottom:22px;min-width:0}.brand small{display:block;color:#8a94bd;font-weight:500}
+aside nav button{display:flex;gap:12px;align-items:center;width:100%;padding:12px;border-radius:12px;color:inherit;font-weight:600;text-align:left;margin-bottom:2px}
+aside nav button.on{background:var(--pri);color:#fff}
+main{margin-left:236px;padding:22px 26px 40px;max-width:1500px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}header h2{flex:1;font-size:22px;letter-spacing:-.3px}
+.icon{width:42px;height:42px;border-radius:13px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.mobile{display:none}
+.hero{border-radius:24px;padding:22px;color:#fff;background:linear-gradient(125deg,#2b3fd0,#3b5bfd 55%,#139fc4);box-shadow:0 14px 34px rgba(59,91,253,.32)}
+.hero b{display:block;font-size:34px;letter-spacing:-1px}.hero .row{display:flex;gap:10px;margin-top:16px}
+.hero .row div{flex:1;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;min-width:0}.hero .row span{display:block;font-size:12px;opacity:.85}.hero .row strong{font-size:17px}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.22);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:#fff;border-radius:9px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow)}
+.stat span{color:var(--mut);font-size:12px;font-weight:600}.stat b{display:block;font-size:22px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.quick button{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 4px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:7px}
+.quick svg{width:40px;height:40px;padding:9px;border-radius:13px;background:var(--pri2);color:var(--pri)}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+h3{font-size:15px;margin-bottom:10px}
+.chart{display:flex;gap:8px;align-items:flex-end;height:170px}.chart>div{flex:1;text-align:center;min-width:0}.chart .cols{display:flex;gap:3px;align-items:flex-end;justify-content:center;height:140px}
+.chart i{width:42%;max-width:22px;border-radius:5px 5px 0 0;min-height:2px;background:#3b6ff5}.chart i.e{background:#e8862b}.chart small{color:var(--mut)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-bottom:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#3b6ff5;margin-right:5px}.legend i.e{background:#e8862b}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}.tools input[type=search]{flex:1;min-width:180px}.tools select{width:auto}
+.month{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.month input{max-width:220px;text-align:center;font-weight:800}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}.chips button{padding:8px 15px;border-radius:30px;background:var(--card);border:1px solid var(--line);font-weight:700;white-space:nowrap}.chips button.on{background:var(--ink);color:var(--card)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:11px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:var(--shadow);min-width:0}
+.item .top{display:flex;gap:11px;align-items:center}.item .av{width:44px;height:44px;border-radius:14px;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font-weight:800;flex:none}
+.item .mid{flex:1;min-width:0}.item .mid b,.item .mid small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item small{color:var(--mut)}
+.amt{text-align:right;font-weight:800}.acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--pri2);color:var(--pri)}
+.ok{background:var(--okbg);color:var(--ok)}.bad{background:var(--badbg);color:var(--bad)}.warn{background:var(--warnbg);color:var(--warn)}
+.empty{text-align:center;color:var(--mut);padding:36px 12px;grid-column:1/-1}
+pre{white-space:pre-wrap;font:inherit}
+#sheet{position:fixed;inset:0;background:rgba(8,12,30,.55);z-index:20;display:flex;align-items:center;justify-content:center}
+#sheet>div{background:var(--card);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;border-radius:24px;padding:20px}
+#sheet .head{display:flex;justify-content:space-between;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.grid2 .w{grid-column:1/-1}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:14px;z-index:40;background:#111a33;color:#fff;padding:11px 18px;border-radius:14px;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3)}#toast.err{background:#c22b43}
+#load{position:fixed;inset:0 0 auto 0;height:3px;z-index:50;background:linear-gradient(90deg,#18b6d9,#3b5bfd,#18b6d9);background-size:50% 100%;animation:l .8s linear infinite}@keyframes l{to{background-position:200% 0}}
+#tabs{display:none}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:800px){
+ aside{display:none}main{margin:0;padding:14px 13px 100px}.mobile{display:grid}
+ header h2{font-size:18px}.list{grid-template-columns:1fr}
+ #tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:10}
+ #tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--mut)}#tabs button.on{color:var(--pri)}#tabs button.on svg{background:var(--pri2);border-radius:20px;width:44px;height:26px;padding:3px}#tabs svg{width:26px;height:26px}
+ #sheet{align-items:flex-end}#sheet>div{border-radius:24px 24px 0 0;max-width:none}
+ .tools select{flex:1}
+}
+@media print{body>*:not(#sheet){display:none!important}#sheet{position:static;background:none}#sheet .btn,#sheet .icon{display:none}}
+
+/* ---------- v2 design ---------- */
+:root{--bg:#f4f6fb;--pri:#4453e6;--pri2:#eceefd;--nav:#0c1226;--shadow:0 1px 2px rgba(16,24,56,.05),0 10px 28px -12px rgba(16,24,56,.14)}
+body.dark{--bg:#090d1c;--card:#121930;--pri:#7c89ff;--pri2:#1e264a;--nav:#060914;--shadow:none}
+body{-webkit-font-smoothing:antialiased}
+.stat,.card,.item,.quick button{border-radius:16px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.btn{transition:filter .15s,transform .1s}.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.logo{background:linear-gradient(135deg,#4453e6,#12b5cb)}
+#login{grid-template-columns:minmax(0,420px) minmax(0,380px);justify-content:center;gap:70px}
+.intro{color:#fff}.intro h2{font-size:38px;line-height:1.18;letter-spacing:-1px}.intro ul{list-style:none;margin-top:22px}.intro li{padding:8px 0;opacity:.9}.intro li:before{content:'✓';display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.18);margin-right:11px;font-size:12px}
+aside{width:244px;background:linear-gradient(180deg,#0c1226,#131b3a)}main{margin-left:244px;padding-top:0}
+aside nav small{display:block;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#68739f;padding:16px 12px 7px}
+aside nav button:hover{background:rgba(255,255,255,.06);color:#fff}aside nav button.on{background:linear-gradient(90deg,#4453e6,#5a67f0);box-shadow:0 8px 18px -8px #4453e6}
+header{position:sticky;top:0;z-index:4;background:var(--bg);padding:16px 0 12px;margin-bottom:8px}
+header .tt{flex:1;min-width:0}header h2{font-size:21px}header small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#1c2670,#4453e6 60%,#119db8)}
+.hero:before,.hero:after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.07);width:260px;height:260px;right:-60px;top:-110px}.hero:after{width:170px;height:170px;right:110px;top:40px}
+.hero>*{position:relative;z-index:1}
+.stat{display:flex;gap:12px;align-items:center}.stat .si{width:42px;height:42px;border-radius:12px;background:var(--pri2);color:var(--pri);display:grid;place-items:center;flex:none}.stat div{min-width:0}.stat b{font-size:21px;letter-spacing:-.5px}
+.item .av{border-radius:50%}.av.c1{background:var(--okbg);color:var(--ok)}.av.c2{background:var(--warnbg);color:var(--warn)}.av.c3{background:var(--badbg);color:var(--bad)}
+.tag{margin:2px 4px 0 0}
+.fab{display:none}
+#sheet>div{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}
+.f-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+@media(min-width:801px){
+ .stat:hover,.item:hover,.quick button:hover{border-color:var(--pri);transform:translateY(-2px)}
+ #sheet{justify-content:flex-end}#sheet>div{height:100%;max-height:100%;border-radius:22px 0 0 22px;padding:26px;animation-name:side}@keyframes side{from{transform:translateX(40px);opacity:0}}
+}
+@media(min-width:1101px){
+ #list.list{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+ #list .item{display:flex;align-items:center;gap:18px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:11px 18px;transform:none}
+ #list .item:last-child{border-bottom:0}#list .item:hover{background:var(--pri2)}
+ #list .item .top{flex:1;min-width:0}#list .item .amt{min-width:110px}#list .item .acts{margin:0;justify-content:flex-end;width:400px;flex:none}#list .item .acts .alt{background:var(--card);border:1px solid var(--line)}
+}
+@media(max-width:800px){
+ main{margin:0;padding-top:0}header{margin:0 -13px 6px;padding:12px 13px}
+ #login{grid-template-columns:minmax(0,380px);gap:0}.intro{display:none}
+ .stat{padding:12px;gap:9px}.stat .si{width:34px;height:34px}.stat b{font-size:18px}
+ .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:19px;background:var(--pri);color:#fff;box-shadow:0 12px 26px -6px rgba(68,83,230,.7);z-index:9}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:lang(bn) body{font-size:15px}:lang(bn) .intro h2{letter-spacing:0;line-height:1.35}:lang(bn) header h2,:lang(bn) .hero b,:lang(bn) .stat b{letter-spacing:0}:lang(bn) aside nav small{letter-spacing:0;font-size:12px}
+.icon.lang{width:auto;padding:0 11px;font-weight:700;font-size:12px}#login form>.lang{display:flex;margin:0 auto 4px}
+.pw{position:relative}.pw input{padding-right:48px}.pw button{position:absolute;right:6px;top:6px;width:36px;height:36px}
+#map{height:calc(100vh - 290px);min-height:380px;border-radius:16px;border:1px solid var(--line);z-index:0}
+#mapHint{margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.photo{margin:12px 0 0;min-height:110px;border-radius:14px;background:var(--pri2);color:var(--mut);display:grid;place-items:center;overflow:hidden}.photo img{width:100%;max-height:320px;object-fit:contain}
+.tree,.tree ul{list-style:none}.tree ul{margin-left:16px;padding-left:16px;border-left:2px solid var(--line)}.tree li{padding:6px 0}.tree{overflow-x:auto;white-space:nowrap}
+.nd{border:0;border-left:5px solid;background:var(--pri2);border-radius:10px;padding:7px 14px;text-align:left}.nd small{display:block;color:var(--mut)}
+.brand,[data-logo][role=button]{cursor:pointer}
+.gm-lbl{background:#fff;padding:1px 7px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.dtop{display:grid;grid-template-columns:3fr 2fr;gap:14px}.hero .tag{background:rgba(255,255,255,.92);vertical-align:middle}
+.ch{display:flex;justify-content:space-between;align-items:center}.ch button{color:var(--pri);font-weight:700;font-size:12px;margin-bottom:10px}
+.donut-wrap{display:flex;align-items:center;gap:18px}.donut{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;flex:none}.donut>div{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center}.donut b{font-size:26px;line-height:1.1}.donut small{color:var(--mut)}
+.dl{flex:1}.dl .f-row:last-child{border:0}.dl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.quick.q6{grid-template-columns:repeat(6,1fr)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.kpi{--t:#4453e6;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;box-shadow:var(--shadow);position:relative;overflow:hidden;min-width:0}.kpi:after{content:'';position:absolute;width:90px;height:90px;border-radius:50%;background:var(--t);opacity:.07;right:-28px;top:-28px}
+.kpi.red{--t:#e03e52}.kpi.green{--t:#0ca678}.kpi.amber{--t:#e8890c}
+.kpi i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--t);color:#fff;margin-bottom:12px}.kpi span{display:block;color:var(--mut);font-size:12px;font-weight:600}.kpi b{display:block;font-size:23px;letter-spacing:-.5px}.kpi em{display:block;font-style:normal;min-height:20px}
+svg.area{width:100%;height:auto;fill:initial;stroke:initial;stroke-width:initial}svg.area text{font-size:11px;fill:var(--mut);stroke:none}.axis{display:flex;justify-content:space-between;color:var(--mut);padding:0 2px}
+.due{display:grid;grid-template-columns:36px 1fr auto;gap:11px;align-items:center;padding:7px 0}.due .av{width:36px;height:36px;border-radius:11px;background:var(--badbg);color:var(--bad);display:grid;place-items:center;font-weight:800;font-size:12px}.due span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.due>div{min-width:0}.meter{height:6px;border-radius:6px;background:var(--line);margin-top:4px}.meter i{display:block;height:100%;border-radius:6px;background:#e03e52}
+@media(max-width:1100px){.dtop{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){.quick.q6{grid-template-columns:repeat(3,1fr)}.kpi{padding:13px}.kpi b{font-size:19px}}
+.pw button{border-radius:10px}
+#login{grid-template-columns:minmax(0,380px);gap:0}
+.ph{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.item .av{width:52px;height:52px;overflow:hidden}
+.big{width:110px;height:110px;border-radius:22px;object-fit:cover;background:var(--pri2);display:block;margin:6px auto}
+.prow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:8px 0}.prow figure{text-align:center;font-size:12px;color:var(--mut)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-size:11px}tfoot td{font-weight:800}
+.card+.card,.card+.list,.list+.card,.card+h3,.list+h3{margin-top:14px}h3.sec{margin:18px 0 10px}
+.days{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+@media print{body>*{display:none!important}body.psheet #sheet{display:block!important;position:static;background:none}body.psheet #sheet>div{height:auto;max-height:none;box-shadow:none}body:not(.psheet) #app{display:block!important}body:not(.psheet) #app>aside,body:not(.psheet) #tabs,body:not(.psheet) #fab,body:not(.psheet) header .icon,body:not(.psheet) .tools,body:not(.psheet) .btn,body:not(.psheet) .month .icon{display:none!important}main{margin:0!important}header{position:static}#sheet .btn,#sheet .icon{display:none!important}}
+body{font:15px/1.6 'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.tbl{overflow-x:auto}.tbl table{width:100%;border-collapse:collapse}.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.tbl th{font-size:12px;color:var(--mut)}
+.tag{font-size:12.5px;line-height:1.7}label{font-size:13px}.btn.sm{font-size:13px}
+.chips.seg{display:inline-flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:30px}.chips.seg button{border:0}
+.btn{border-radius:11px;box-shadow:0 1px 2px rgba(20,30,80,.08)}.btn:not(.alt):not(.red){background:linear-gradient(135deg,#3b5bfd,#5a4ee6)}
+.btn.sm{padding:7px 12px;font-size:13px;font-weight:600;gap:6px;min-height:36px}.btn.sm svg.i{width:16px;height:16px}
+.btn.alt{background:var(--card);border:1px solid var(--line);color:var(--pri)}.btn.sm.alt{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:0 1px 2px rgba(20,30,80,.06)}.btn.sm.alt svg.i{color:var(--pri)}.btn.sm.alt:hover{border-color:var(--pri);background:var(--pri2)}
+.btn.sm.red{background:var(--card);border:1px solid var(--badbg);color:var(--bad)}.btn.sm.red:hover{background:var(--badbg)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style id="garage-theme">
+html:root body{--bg:#f4f7f5;--card:#fff;--ink:#0f1f19;--mut:#64756d;--line:#e4ebe7;--pri:#0f7a55;--pri2:#e7f5ee;--nav:#0b231b;--shadow:0 1px 2px rgba(11,35,27,.05),0 8px 24px -14px rgba(11,35,27,.18)}
+html:root body.dark{--bg:#081310;--card:#0f1f19;--ink:#e8f3ed;--mut:#8fa69b;--line:#1f352c;--pri:#34c790;--pri2:#143428;--nav:#050e0b;--shadow:none}
+html body #login{background:radial-gradient(700px 420px at 15% 0,#14694a,transparent),#0b231b}
+html body .logo{background:linear-gradient(135deg,#c6f250,#7fd63a);color:#0b231b;border-radius:12px}
+html body aside{background:var(--nav);padding:18px 12px;border-right:1px solid rgba(255,255,255,.06)}
+html body aside .brand{padding:0 6px 16px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08)}
+html body aside .brand small{color:#86a598}
+html body aside nav small{color:#5f8273}
+html body aside nav button{position:relative;color:#b4cabf;padding:11px 12px;border-radius:10px;font-weight:600}
+html body aside nav button:hover{background:rgba(255,255,255,.05);color:#fff}
+html body aside nav button.on{background:rgba(198,242,80,.13);color:#d6ff6b;box-shadow:none}
+html body aside nav button.on:before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:#c6f250}
+html body .hero{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(130deg,#0b231b,#0f5c41 70%,#14805a);box-shadow:0 16px 32px -18px rgba(11,35,27,.6)}
+html body .hero:before{display:none}
+html body .hero:after{content:"⚡";position:absolute;right:20px;top:6px;left:auto;width:auto;height:auto;background:none;font-size:64px;opacity:.9}
+html body .hero b{color:#d6ff6b}html body .hero .bar i{background:#c6f250}
+html body .card,html body .stat,html body .item,html body .kpi{border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow)}
+html body .kpi:after{display:none}
+html body .kpi{--t:#0f7a55}html body .kpi.red{--t:#d1455a}html body .kpi.amber{--t:#c4820e}
+html body .kpi i{background:var(--pri2);color:var(--t)}
+html body .btn,html body .btn.sm,html body .icon,html body input,html body select,html body textarea{border-radius:10px}
+html body .btn:not(.alt):not(.red){background:var(--pri);box-shadow:none}
+html body .chips button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+html body .chart i,html body .legend i{background:#0f7a55}html body .chart i.e,html body .legend i.e{background:#e5a100}
+html body .fab{background:#c6f250;color:#0b231b}
+@media(max-width:800px){html body #tabs{background:var(--card);border-top:1px solid var(--line)}html body #tabs button{color:var(--mut)}html body #tabs button.on{color:var(--pri)}}
+html body .focus{padding:26px}
+html body .focus b{font-size:52px;line-height:1.15}html body .focus b small{font-size:18px;color:#cfe3da;font-weight:600}
+html body .focus .bar{height:12px}
+html body .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+html body .pills span{background:rgba(255,255,255,.12);border-radius:30px;padding:6px 14px;font-weight:700}
+html body .kpis.k3{grid-template-columns:repeat(3,1fr)}
+html body .kpis.k3 .kpi{padding:14px}html body .kpis.k3 .kpi i{display:none}
+html body .sec{font-size:18px;margin:22px 0 10px}
+@media(max-width:800px){html body .focus b{font-size:40px}html body .kpis.k3{gap:8px}html body .kpis.k3 .kpi{padding:10px}html body .kpis.k3 .kpi b{font-size:16px}}
+html body .focus{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-radius:24px;padding:28px 30px}
+html body .focus:after{display:none}
+html body .focus>.info{flex:1;min-width:220px}
+html body .ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;flex:none}
+html body .ring>div{width:112px;height:112px;border-radius:50%;background:#0b2f23;display:grid;place-content:center;text-align:center}
+html body .focus .ring b{font-size:28px;color:#fff}
+html body .kpis.k3 .kpi{display:flex;align-items:center;gap:14px;padding:18px;transition:transform .15s}
+html body .kpis.k3 .kpi:hover{transform:translateY(-3px)}
+html body .kpis.k3 .kpi i{display:grid;margin:0;width:48px;height:48px;border-radius:14px;flex:none}
+html body .kpis.k3 .kpi span,html body .kpis.k3 .kpi b{display:block}
+html body .item{transition:transform .15s}html body .item:hover{transform:translateY(-2px)}
+html body .item .av{border-radius:50%}
+@media(max-width:800px){html body .focus{padding:20px;gap:14px}html body .ring{display:none}html body .kpis.k3 .kpi{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}html body .kpis.k3 .kpi i{width:32px;height:32px}}
+html:root body{font-family:'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif;font-weight:600;font-size:15.5px}
+html:root body{--mut:#40544a}html:root body.dark{--mut:#b3c8bd}
+html body small,html body label,html body input,html body select,html body textarea,html body td{font-weight:600}
+html body b,html body strong,html body h1,html body h2,html body h3,html body th,html body button,html body .btn,html body .tag{font-weight:700}
+html body .stat span,html body .kpi span,html body .hero span{font-size:15px;font-weight:700;opacity:1}
+html body .kpi span,html body .stat span{color:var(--ink)}
+html body .kpi b,html body .stat b{font-size:26px}
+html body small{font-size:13.5px}
+html body aside nav button{font-weight:700;font-size:15.5px;color:#e0ede6}
+@media(max-width:800px){html body .kpi span{font-size:13px}html body .kpis.k3 .kpi b{font-size:18px}}
+@media(max-width:800px){html body main{padding-bottom:170px}}
+</style>
+</head>
+<body>
+<div id="load" class="hide"></div>
+<div id="toast" class="hide"></div>
+
+<section id="login" class="hide">
+  <form onsubmit="doLogin(event)">
+    <div class="logo" data-logo></div>
+    <h1 data-company></h1>
+    <p>⚡ ব্যাটারি অটো ম্যানেজমেন্ট</p>
+    <button type="button" class="btn sm alt lang" onclick="toggleLang()"></button>
+    <label for="u">Username</label><input id="u" autocomplete="username" autocapitalize="off" required>
+    <label for="p">Password</label><div class="pw"><input id="p" type="password" autocomplete="current-password" autocapitalize="off" required><button type="button" aria-label="Show password" onclick="$('p').type=$('p').type==='password'?'text':'password'">👁</button></div>
+    <button class="btn full" id="bLogin">Login</button>
+  </form>
+</section>
+
+<div id="app" class="hide">
+  <aside><div class="brand" role="button" onclick="go(home())"><div class="logo" data-logo></div><div><span data-company></span><small id="who"></small></div></div><nav id="side"></nav></aside>
+  <main>
+    <header>
+      <div class="logo mobile" data-logo role="button" onclick="go(home())"></div>
+      <div class="tt"><h2 id="title"></h2><small id="sub"></small></div>
+      <button class="icon lang" type="button" onclick="toggleLang()"></button>
+      <button class="icon" id="bTheme" onclick="theme()" aria-label="Dark mode"></button>
+      <button class="icon" onclick="refresh()" id="bRef" aria-label="Refresh"></button>
+    </header>
+    <div id="page"></div>
+  </main>
+  <nav id="tabs"></nav>
+  <button class="fab hide" id="fab" aria-label="Add new"></button>
+</div>
+<div id="sheet" class="hide" onclick="if(event.target===this)closeSheet()"><div id="sheetBody"></div></div>
+
+<script>
+var API_URL='https://script.google.com/macros/s/AKfycbztUrIU5MiZd5RoygYG3MOSM5Ela9ndosFWeijC-c0HZvZ-ZztdmKDJwJQSAtkVdsHg/exec'; // .../exec diye shesh
+if(!window.google||!google.script){ // app hisebe: Apps Script API ke call kore
+  window.google={script:{run:(function mk(ok,no){return new Proxy({},{get:function(_,k){
+    if(k==='withSuccessHandler')return function(h){return mk(h,no)};
+    if(k==='withFailureHandler')return function(h){return mk(ok,h)};
+    return function(){var a=[].slice.call(arguments);
+      fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:k,args:a})})
+      .then(function(r){return r.json()}).then(function(r){if(r.error){if(no)no({message:r.error})}else if(ok)ok(r.result)})
+      .catch(function(){if(no)no({message:'Server e jogajog kora jacche na'})});
+    };
+  }})})()}};
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();var b=document.createElement('button');b.className='btn';b.textContent='App Install';b.style.cssText='position:fixed;left:12px;bottom:84px;z-index:30';b.onclick=function(){e.prompt();b.remove()};document.body.appendChild(b)});
+}
+var $=function(i){return document.getElementById(i)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+var LANG=store('lang')||'bn';
+function T(b,e){return LANG==='bn'?b:e}
+var D=null,TOKEN=null,page='dash',month='',day='',filter='all',q='',busy=false,seq=0,PH={},phKey='';
+
+var ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/>',due:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/>',auto:'<path d="M4 17V9a5 5 0 015-5h4l5 7 2 2v4h-2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M4 11h13M12 4v7"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 8M22 21c0-3-1.5-5-4-5.5"/>',wallet:'<path d="M3 7h16a2 2 0 012 2v10H5a2 2 0 01-2-2V7zM3 7l13-4v4M16 14h2"/>',case:'<path d="M12 3l9 4v5c0 5-4 8-9 9-5-1-9-4-9-9V7zM12 8v5M12 16h.01"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',moon:'<path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/>',refresh:'<path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"/>'};
+function ic(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>'}
+var PAGES={dash:['ড্যাশবোর্ড','Dashboard','home'],joma:['দৈনিক জমা','Daily Joma','cash'],due:['বাকি লিস্ট','Due List','due'],autos:['অটো','Autos','auto'],drivers:['ড্রাইভার','Drivers','users'],expenses:['কাজ ও খরচ','Expenses','wallet'],cases:['রেকার / মামলা','Cases','case'],reports:['রিপোর্ট','Reports','chart'],settings:['সেটিংস','Settings','gear'],mine:['আমার হিসাব','My Account','wallet']};
+var CATS=['ব্যাটারি','চার্জিং','টায়ার-টিউব','মোটর / কন্ট্রোলার','বডি / চেসিস','গ্যারেজ ভাড়া','অন্যান্য'];
+var CTYPES=['রেকার','মামলা','অন্যান্য'];
+function role(){return D.me.role}
+function admin(){return role()==='admin'}
+function home(){return role()==='driver'?'mine':'dash'}
+function keys(){return role()==='driver'?['mine']:['dash','joma','due','autos','drivers','expenses','cases','reports','settings']}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function tk(n){n=Math.round(Number(n)||0);return (n<0?'-':'')+'৳'+Math.abs(n).toLocaleString('en-IN')}
+function sum(a,f){return a.reduce(function(s,x){return s+(Number(typeof f==='function'?f(x):x[f])||0)},0)}
+var MN=[['জানুয়ারি','Jan'],['ফেব্রুয়ারি','Feb'],['মার্চ','Mar'],['এপ্রিল','Apr'],['মে','May'],['জুন','Jun'],['জুলাই','Jul'],['আগস্ট','Aug'],['সেপ্টেম্বর','Sep'],['অক্টোবর','Oct'],['নভেম্বর','Nov'],['ডিসেম্বর','Dec']];
+var WD=[['রবি','Sun'],['সোম','Mon'],['মঙ্গল','Tue'],['বুধ','Wed'],['বৃহঃ','Thu'],['শুক্র','Fri'],['শনি','Sat']];
+function mname(m){var p=m.split('-');return MN[p[1]-1][LANG==='bn'?0:1]+' '+p[0]}
+function dname(d){var p=d.split('-');return +p[2]+' '+MN[p[1]-1][LANG==='bn'?0:1]}
+function wday(d){return WD[new Date(d+'T00:00:00Z').getUTCDay()][LANG==='bn'?0:1]}
+function addDay(d,n){var x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
+function addMonth(m,n){var p=m.split('-');return new Date(Date.UTC(+p[0],p[1]-1+n,1)).toISOString().slice(0,7)}
+function find(t,id){return D[t].filter(function(x){return x.id===id})[0]}
+function auto(id){return find('autos',id)||{id:'',code:'—'}}
+function drv(id){return find('drivers',id)||{id:'',name:'—',phone:''}}
+function gar(id){return find('garages',id)||{name:''}}
+function toast(m,e){var t=$('toast');t.textContent=m;t.className=e?'err':'';clearTimeout(t._t);t._t=setTimeout(function(){t.className='hide'},e?4500:2500)}
+
+/* ---------- server ---------- */
+function showLogin(){$('app').className='hide';$('login').className=''}
+function expired(){store('tk',null);TOKEN=null;D=null;PH={};phKey='';closeSheet();showLogin()}
+function errText(e){return String(e&&e.message||e).replace(/^(Error|Exception): /,'')}
+function api(fn,args,ok){
+  if(busy){toast(T('একটু অপেক্ষা করুন, আগের কাজ চলছে','Please wait'));return}busy=true;seq++;$('load').className='';
+  var done=function(){busy=false;$('load').className='hide'};
+  var r=google.script.run.withSuccessHandler(function(res){done();if(ok)ok(res)}).withFailureHandler(function(e){done();var m=errText(e);if(m.indexOf('SESSION_EXPIRED')>-1){expired();m=T('আবার লগইন করুন','Please log in again')}toast(m,true)});
+  r[fn].apply(r,args);
+}
+function apply(d){D=d;brand(D.settings.company,D.settings.logo);render();photos()}
+function mutate(fn,args,msg,then){api(fn,[TOKEN].concat(args),function(d){closeSheet();apply(d);toast(msg||T('সেভ হয়েছে','Saved'));if(then)then(d)})}
+function refresh(){phKey='';api('getData',[TOKEN],function(d){apply(d);toast(T('আপডেট হয়েছে','Updated'))})}
+function photos(){
+  var k=D.photoIds.join()+'|'+D.me.id;if(k===phKey)return;phKey=k;
+  if(!D.photoIds.length){PH={};return}
+  google.script.run.withSuccessHandler(function(p){PH=p;if(D&&$('sheet').className==='hide')render()}).withFailureHandler(function(){phKey=''}).getPhotos(TOKEN);
+}
+function brand(name,logo){
+  name=name||'Auto Garage';
+  [].forEach.call(document.querySelectorAll('[data-company]'),function(e){e.textContent=name});
+  [].forEach.call(document.querySelectorAll('[data-logo]'),function(e){e.innerHTML=logo?'<img alt="logo" src="'+esc(logo)+'">':ic('auto')});
+  document.title=name;
+}
+function enter(d){
+  $('login').className='hide';$('app').className='';D=d;month=D.today.slice(0,7);day=D.today;
+  var p=store('page');page=keys().indexOf(p)>-1?p:home();apply(d);
+}
+function doLogin(ev){ev.preventDefault();api('login',[$('u').value,$('p').value],function(r){TOKEN=r.token;store('tk',TOKEN);$('p').value='';store('page',null);enter(r.data)})}
+function doLogout(){api('logout',[TOKEN],function(){store('page',null);expired()})}
+function resume(){ // refresh dile abar login lagbe na
+  var t=store('tk');if(!t)return showLogin();
+  TOKEN=t;$('load').className='';
+  google.script.run.withSuccessHandler(function(d){$('load').className='hide';enter(d)}).withFailureHandler(function(e){
+    $('load').className='hide';if(errText(e).indexOf('SESSION_EXPIRED')>-1)expired();else{showLogin();toast(T('সার্ভারে যোগাযোগ করা যাচ্ছে না','Cannot reach server'),true)}
+  }).getData(t);
+}
+function go(p,f){page=p;store('page',p);filter=f||'all';q='';closeSheet();render();window.scrollTo(0,0)}
+function theme(){var on=document.body.classList.toggle('dark');store('dark',on?'1':null)}
+function paint(){document.documentElement.lang=LANG;[].forEach.call(document.querySelectorAll('.lang'),function(b){b.textContent=LANG==='bn'?'English':'বাংলা'})}
+function toggleLang(){LANG=LANG==='bn'?'en':'bn';store('lang',LANG);paint();if(D)render()}
+
+/* ---------- হিসাব: জমা আগে পুরোনো বাকিতে যায় ---------- */
+var LC=null,LD=null;
+function ledger(){
+  if(LD===D)return LC;LD=D;LC={};
+  D.drivers.forEach(function(v){
+    var items=[];
+    if(v.openingDue>0)items.push({date:'',type:'opening',amount:v.openingDue});
+    D.duty.forEach(function(d){if(d.driverId===v.id&&d.amount>0&&d.date<=D.today)items.push({date:d.date,type:'duty',amount:d.amount,id:d.id,autoId:d.autoId})});
+    D.cases.forEach(function(c){if(c.driverId===v.id&&c.bearer==='recover'&&c.amount>0)items.push({date:c.date,type:'case',amount:c.amount,id:c.id,autoId:c.autoId,label:c.type})});
+    items.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+    var paid=sum(D.payments.filter(function(p){return p.driverId===v.id}),'amount'),left=paid;
+    items.forEach(function(i){var use=Math.min(left,i.amount);left-=use;i.rem=i.amount-use});
+    LC[v.id]={items:items,open:items.filter(function(i){return i.rem>0}),due:Math.max(0,sum(items,'rem')),advance:left,paid:paid,charged:sum(items,'amount')};
+  });
+  return LC;
+}
+function acc(id){return ledger()[id]||{items:[],open:[],due:0,advance:0,paid:0,charged:0}}
+function paidOn(date,driverId){return sum(D.payments.filter(function(p){return p.date===date&&p.driverId===driverId&&p.kind!=='waive'}),'amount')}
+/* একটা মাসের যোগফল; key দিয়ে অটো বা ড্রাইভার আলাদা */
+function stats(prefix,key,id){
+  var f=function(x){return x.date&&x.date.indexOf(prefix)===0&&(!key||x[key]===id)};
+  var s={charge:sum(D.duty.filter(f),'amount'),got:sum(D.payments.filter(function(p){return f(p)&&p.kind!=='waive'}),'amount'),waive:sum(D.payments.filter(function(p){return f(p)&&p.kind==='waive'}),'amount'),
+    exp:key==='driverId'?0:sum(D.expenses.filter(f),'amount'),cas:sum(D.cases.filter(function(c){return f(c)&&c.bearer!=='driver'}),'amount'),due:0};
+  Object.keys(ledger()).forEach(function(v){LC[v].open.forEach(function(i){if(i.date&&i.date.indexOf(prefix)===0&&(!key||(key==='driverId'?v===id:i.autoId===id)))s.due+=i.rem})});
+  s.profit=s.got-s.exp-s.cas;return s;
+}
+
+/* ---------- UI helpers ---------- */
+function photo(id,fallback){return PH[id]?'<img class="ph" alt="" src="'+PH[id]+'">':fallback}
+function card(av,title,sub,right,acts,extra,tone){sub=String(sub).replace(/^\s*·\s*/,'');return '<div class="item"><div class="top"><div class="av c'+(tone||0)+'">'+av+'</div><div class="mid"><b>'+title+'</b><small>'+sub+'</small>'+(extra||'')+'</div><div class="amt">'+right+'</div></div>'+(acts?'<div class="acts">'+acts+'</div>':'')+'</div>'}
+function sm(label,fn,c){return '<button class="btn sm '+(c||'alt')+'" onclick="'+fn+'">'+label+'</button>'}
+function link(label,href){return '<a class="btn sm alt" target="_blank" rel="noopener" href="'+esc(href)+'">'+label+'</a>'}
+function tag(t,c){return '<span class="tag '+(c||'')+'">'+t+'</span>'}
+function stat(icon,l,v,c){return '<div class="stat"><i class="si">'+ic(icon)+'</i><div><span>'+l+'</span><b'+(c?' style="color:var(--'+c+')"':'')+'>'+v+'</b></div></div>'}
+function empty(t){return '<div class="empty">'+t+'</div>'}
+function addBtn(label,fn){return '<button class="btn" onclick="'+fn+'">'+ic('plus')+label+'</button>'}
+function search(){return '<input type="search" placeholder="'+T('খুঁজুন...','Search...')+'" aria-label="Search" value="'+esc(q)+'" oninput="q=this.value;VIEW[page+\'List\']()">'}
+function match(){return [].slice.call(arguments).join(' ').toLowerCase().indexOf(q.toLowerCase())>-1}
+function chips(list){return '<div class="chips">'+list.map(function(c){return '<button class="'+(filter===c[0]?'on':'')+'" onclick="filter=\''+c[0]+'\';render()">'+c[1]+'</button>'}).join('')+'</div>'}
+function monthBar(){return '<div class="month"><button class="icon" onclick="month=addMonth(month,-1);render()" aria-label="Previous month">‹</button><input type="month" value="'+month+'" onchange="if(this.value){month=this.value;render()}" aria-label="Month"><button class="icon" onclick="month=addMonth(month,1);render()" aria-label="Next month">›</button></div>'}
+var SL={running:['চলছে','Running','ok'],off:['বন্ধ (গ্যারেজে)','Parked','warn'],repair:['নষ্ট / কাজ চলছে','Repair','bad']};
+var DL={active:['আছে','Active','ok'],left:['বাদ','Left','bad']};
+var BL={owner:['মালিক দিয়েছে','Paid by owner'],recover:['মালিক দিয়েছে, ড্রাইভারের বাকিতে','Add to driver due'],driver:['ড্রাইভার নিজে দিয়েছে','Paid by driver']};
+function lb(m,k){var x=m[k]||m[Object.keys(m)[0]];return T(x[0],x[1])}
+function st(m,k){var x=m[k]||m[Object.keys(m)[0]];return tag(T(x[0],x[1]),x[2])}
+function mapOpts(m){return Object.keys(m).map(function(k){return [k,lb(m,k)]})}
+function idOpts(list,fn,blank){var o=list.map(function(x){return [x.id,fn(x)]});if(blank!==undefined)o.unshift(['',blank]);return o}
+function autoOpts(blank){return idOpts(D.autos,function(a){return a.code+(a.regNo?' · '+a.regNo:'')},blank)}
+function drvOpts(blank,keep){return idOpts(D.drivers.filter(function(v){return v.status!=='left'||v.id===keep||acc(v.id).due>0}),function(v){return v.name},blank)}
+function wa(phone,text){var n=String(phone).replace(/\D/g,'');if(n.indexOf('01')===0)n='88'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(text)}
+function tel(phone){return phone?'<a class="btn sm alt" href="tel:'+esc(phone.replace(/[^\d+]/g,''))+'">'+T('কল','Call')+'</a>':''}
+function gps(a){var u=a.gpsLink||D.settings.gpsPortal;return u&&role()!=='driver'?link('📍 '+T('লোকেশন','Location'),u):''}
+
+/* ---------- render ---------- */
+function render(){
+  var ks=keys(),btn=function(k){return '<button class="'+(k===page?'on':'')+'" onclick="go(\''+k+'\')">'+ic(PAGES[k][2])+'<span>'+T(PAGES[k][0],PAGES[k][1])+'</span></button>'};
+  $('side').innerHTML=ks.map(btn).join('')+'<button onclick="doLogout()">'+ic('x')+'<span>Logout</span></button>';
+  var main=role()==='driver'?['mine']:['dash','joma','due','autos'];
+  $('tabs').innerHTML=main.map(btn).join('')+'<button class="'+(main.indexOf(page)<0?'on':'')+'" onclick="moreMenu()">'+ic('more')+'<span>'+T('আরো','More')+'</span></button>';
+  $('title').textContent=T(PAGES[page][0],PAGES[page][1]);$('who').textContent=D.me.name+' · '+D.me.role;
+  $('sub').textContent=D.settings.company+' · '+wday(D.today)+', '+dname(D.today);
+  var add={joma:'payForm()',due:'payForm()',dash:'payForm()',autos:admin()?'autoForm()':'',drivers:admin()?'drvForm()':'',expenses:'expForm()',cases:'caseForm()'}[page];
+  $('fab').className=add?'fab':'fab hide';$('fab').innerHTML=ic('plus');$('fab').setAttribute('onclick',add||'');
+  $('page').innerHTML=VIEW[page]();
+  if(VIEW[page+'List'])VIEW[page+'List']();
+}
+function moreMenu(){openSheet(T('মেনু','Menu'),'<div class="quick">'+keys().map(function(k){return '<button onclick="go(\''+k+'\')">'+ic(PAGES[k][2])+T(PAGES[k][0],PAGES[k][1])+'</button>'}).join('')+'</div><button class="btn alt full" onclick="pwForm()">'+T('পাসওয়ার্ড বদল','Change password')+'</button><button class="btn red full" onclick="doLogout()">Logout</button>')}
+
+var VIEW={};
+function dutyCard(a,date){
+  var r=find('duty',a.id+'_'+date),v=drv(r?r.driverId:a.driverId),due=v.id?acc(v.id).due:0,got=v.id?paidOn(date,v.id):0,state;
+  if(!v.id)state=tag(T('ড্রাইভার নেই','No driver'),'warn');
+  else if(!r||!r.amount)state=tag(T('আজ জমা নেই','No charge'),'warn');
+  else if(got>=r.amount)state=tag(T('জমা দিয়েছে ','Paid ')+tk(got),'ok');
+  else if(got>0)state=tag(T('আংশিক ','Part ')+tk(got),'warn');
+  else state=due>0?tag(T('জমা দেয়নি','Not paid'),'bad'):tag(T('অগ্রিম থেকে কাটা','From advance'),'ok');
+  return card(photo('a_'+a.id,ic('auto')),esc(a.code)+' · '+esc(v.id?v.name:T('ড্রাইভার নেই','No driver')),
+    T('ধার্য ','Charge ')+tk(r?r.amount:0)+(a.garageId?' · '+esc(gar(a.garageId).name):''),
+    tk(due)+'<br><small>'+T('মোট বাকি','total due')+'</small>',
+    (v.id?sm(T('জমা নিন','Receive'),'payForm(\''+v.id+'\',\''+a.id+'\')','x'):'')+(admin()&&r?sm(T('আজ বন্ধ / টাকা বদল','Off / edit'),'dutyForm(\''+r.id+'\')'):'')+gps(a),
+    state+(r&&r.note?tag(esc(r.note)):''),!r||!r.amount?2:got>=r.amount?1:3);
+}
+function chart(months){
+  var data=months.map(function(m){var s=stats(m);return {m:m,a:s.got,b:s.exp+s.cas}}),max=Math.max(1,Math.max.apply(null,data.map(function(x){return Math.max(x.a,x.b)})));
+  return '<div class="legend"><span><i></i>'+T('জমা','Joma')+'</span><span><i class="e"></i>'+T('খরচ','Cost')+'</span></div><div class="chart">'+data.map(function(x){return '<div><div class="cols"><i title="'+tk(x.a)+'" style="height:'+Math.round(x.a/max*100)+'%"></i><i class="e" title="'+tk(x.b)+'" style="height:'+Math.round(x.b/max*100)+'%"></i></div><small>'+MN[x.m.slice(5)-1][LANG==='bn'?0:1].slice(0,4)+'</small></div>'}).join('')+'</div>';
+}
+var plMode='month',plFrom='',plTo='';
+function delta(now,old){if(old<=0)return '';var p=Math.round((now-old)/old*100);return ' <span class="tag '+(p>=0?'ok':'bad')+'">'+(p>=0?'▲ ':'▼ ')+Math.abs(p)+'%</span>'}
+function range(a,b){
+  var f=function(x){return x.date&&x.date>=a&&x.date<=b},got=sum(D.payments.filter(function(p){return f(p)&&p.kind!=='waive'}),'amount');
+  var cost=sum(D.expenses.filter(f),'amount')+sum(D.cases.filter(function(c){return f(c)&&c.bearer!=='driver'}),'amount');
+  return {got:got,cost:cost,profit:got-cost};
+}
+function areaChart(months){
+  var ms=months.map(function(m){return range(m+'-01',m+'-31')}),W=600,H=190,max=Math.max.apply(0,ms.map(function(x){return Math.max(x.got,x.cost)}).concat(1));
+  var X=function(i){return 20+i*(W-40)/(ms.length-1)},Y=function(v){return H-12-v/max*(H-30)};
+  var path=function(k,c){return '<path d="'+ms.map(function(x,i){return (i?'L':'M')+X(i)+' '+Y(x[k])}).join(' ')+'" style="fill:none;stroke:'+c+';stroke-width:3"/>'+ms.map(function(x,i){return '<circle cx="'+X(i)+'" cy="'+Y(x[k])+'" r="4.5" style="fill:'+c+';stroke:none"><title>'+mname(months[i])+': '+tk(x[k])+'</title></circle>'}).join('')};
+  return '<div class="legend"><span><i></i>'+T('জমা','Joma')+'</span><span><i class="e"></i>'+T('খরচ','Cost')+'</span></div><svg class="area" viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'+path('got','#0f7a55')+path('cost','#e5a100')+'</svg><div style="display:flex;justify-content:space-between">'+months.map(function(m){return '<small>'+mname(m).split(' ')[0]+'</small>'}).join('')+'</div>';
+}
+function donut(parts){
+  var total=sum(parts,'n'),acc=0,stops=parts.map(function(p){var s=acc;acc+=total?p.n/total*100:0;return p.c+' '+s+'% '+acc+'%'}).join(',');
+  return '<div class="donut-wrap"><div class="donut" style="background:conic-gradient('+(total?stops:'var(--line) 0 100%')+')"><div><b>'+total+'</b><small>'+T('অটো','Autos')+'</small></div></div><div class="dl">'+parts.map(function(p){return '<div class="f-row"><span><i style="background:'+p.c+'"></i>'+p.l+'</span><b>'+p.n+'</b></div>'}).join('')+'</div></div>';
+}
+function plCard(){
+  var t=D.today,y=t.slice(0,4),r=plMode==='month'?[t.slice(0,7)+'-01',t]:plMode==='year'?[y+'-01-01',t]:[plFrom||y+'-01-01',plTo||t],s=range(r[0],r[1]);
+  var b=function(k,l){return '<button class="'+(plMode===k?'on':'')+'" onclick="plMode=\''+k+'\';render()">'+l+'</button>'};
+  return '<div class="card pl"><div class="plhead"><h3>'+T('লাভ / ক্ষতি','Profit / Loss')+'</h3><div class="chips seg">'+b('month',T('এই মাস','Month'))+b('year',T('এই বছর','Year'))+b('custom',T('তারিখ','Custom'))+'</div></div>'+
+    (plMode==='custom'?'<div style="display:flex;gap:8px"><input type="date" value="'+r[0]+'" onchange="plFrom=this.value;render()"><input type="date" value="'+r[1]+'" onchange="plTo=this.value;render()"></div>':'')+
+    '<div class="stats">'+stat('cash',T('জমা','Joma'),tk(s.got),'ok')+stat('wallet',T('খরচ','Cost'),tk(s.cost),'warn')+stat('chart',s.profit<0?T('ক্ষতি','Loss'):T('লাভ','Profit'),tk(Math.abs(s.profit)),s.profit<0?'bad':'ok')+'</div></div>';
+}
+VIEW.dash=function(){
+  var t=D.today,m=t.slice(0,7),s=stats(m),charge=sum(D.duty.filter(function(d){return d.date===t}),'amount'),got=sum(D.payments.filter(function(p){return p.date===t&&p.kind!=='waive'}),'amount');
+  var totalDue=sum(Object.keys(ledger()),function(k){return LC[k].due}),months=[5,4,3,2,1,0].map(function(n){return addMonth(m,-n)});
+  if(!D.autos.length)return '<div class="card"><h3>'+T('শুরু করুন','Get started')+'</h3><p>'+T('১) ড্রাইভার যোগ করুন  ২) সেটিংস থেকে গ্যারেজ যোগ করুন  ৩) অটো যোগ করে ড্রাইভার বসান','1) Add drivers 2) Add a garage in Settings 3) Add autos and assign drivers')+'</p><div class="acts">'+(admin()?sm(T('ড্রাইভার যোগ','Add driver'),'drvForm()','x')+sm(T('গ্যারেজ যোগ','Add garage'),'garForm()')+sm(T('অটো যোগ','Add auto'),'autoForm()'):'')+'</div></div>';
+  var recent=D.payments.slice(-5).reverse().map(function(p){return '<div class="f-row"><span><b>'+esc(drv(p.driverId).name)+'</b><br><small>'+dname(p.date)+' · '+T('নিয়েছে: ','by ')+esc(p.by)+'</small></span><b>'+tk(p.amount)+'</b></div>'}).join('');
+  var c=[0,0,0];D.duty.filter(function(d){return d.date===t&&d.amount>0}).forEach(function(d){var g=sum(D.payments.filter(function(p){return p.date===t&&p.driverId===d.driverId}),'amount');c[g>=d.amount?0:g>0?1:2]++});
+  var kpi=function(icon,tone,l,v,to){return '<button class="kpi '+tone+'" onclick="go(\''+to+'\')"><i>'+ic(icon)+'</i><span>'+l+'</span><b>'+v+'</b></button>'};
+  var prev=range(months[4]+'-01',months[4]+t.slice(7));
+  return '<div class="hero focus"><div class="info"><span>'+T('আজকের জমা',"Today's joma")+'</span><b>'+tk(got)+' <small>/ '+tk(charge)+'</small></b><div class="bar"><i style="width:'+Math.min(100,charge?got/charge*100:0)+'%"></i></div><div class="pills"><span>✅ '+T('পুরো দিয়েছে ','Paid ')+c[0]+'</span><span>🟡 '+T('আংশিক ','Partial ')+c[1]+'</span><span>🔴 '+T('দেয়নি ','Unpaid ')+c[2]+'</span></div></div><div class="ring" style="background:conic-gradient(#c6f250 '+(charge?Math.min(100,got/charge*100):0)+'%,rgba(255,255,255,.14) 0)"><div><b>'+(charge?Math.round(got/charge*100):0)+'%</b><small>'+T('আদায়','Collected')+'</small></div></div></div>'+
+  '<div class="kpis k3">'+kpi('due','red',T('মোট বাকি','Total due'),tk(totalDue),'due')+kpi('cash','green',T('এই মাসে জমা','Month joma'),tk(s.got),'joma')+kpi('chart','blue',T('এই মাসে লাভ','Profit'),tk(s.profit),'reports')+'</div>'+
+  '<h3 class="sec">'+T('আজ কার কাছে কোন অটো',"Today's autos")+'</h3><div class="list">'+D.autos.map(function(a){return dutyCard(a,t)}).join('')+'</div>'+
+  '<div class="two" style="margin-top:14px"><div class="card"><h3>'+T('গত ৬ মাস','Last 6 months')+'</h3>'+areaChart(months)+'</div><div class="card" style="margin:0"><h3>'+T('সাম্প্রতিক জমা','Recent')+'</h3>'+(recent||empty(T('এখনো জমা নেই','Nothing yet')))+'</div></div>';
+};
+VIEW.joma=function(){
+  return '<div class="month"><button class="icon" onclick="day=addDay(day,-1);render()" aria-label="Previous day">‹</button><input type="date" value="'+day+'" max="'+D.today+'" onchange="if(this.value){day=this.value;render()}" aria-label="Date"><button class="icon" onclick="if(day<D.today){day=addDay(day,1);render()}" aria-label="Next day">›</button></div>'+
+  '<div class="tools">'+addBtn(T('জমা নিন','Receive'),'payForm()')+'</div><div class="list">'+(D.autos.map(function(a){return dutyCard(a,day)}).join('')||empty(T('কোনো অটো নেই','No autos')))+'</div>'+
+  '<h3 class="sec">'+wday(day)+', '+dname(day)+' · '+T('কে কত দিল, কে নিল','Received this day')+'</h3><div class="list">'+(D.payments.filter(function(p){return p.date===day}).map(payCard).join('')||empty(T('এই দিনে কোনো জমা নেই','No payment')))+'</div>';
+};
+function payCard(p){
+  var id=esc(p.id);
+  return card(photo('d_'+p.driverId,ic('cash')),esc(drv(p.driverId).name),dname(p.date)+' · '+esc(auto(p.autoId).code)+' · '+esc(p.method),
+    tk(p.amount)+(p.kind==='waive'?'<br>'+tag(T('মাফ','Waived'),'warn'):''),
+    sm(T('রসিদ','Receipt'),'receipt(\''+id+'\')')+(admin()?sm('Edit','payEdit(\''+id+'\')')+sm('Delete','delRec(\'payments\',\''+id+'\')','red'):''),
+    '<small>'+T('টাকা নিয়েছে: ','Received by: ')+esc(p.by)+(p.note?' · '+esc(p.note):'')+'</small>',1);
+}
+VIEW.due=function(){var total=sum(D.drivers,function(v){return acc(v.id).due});return '<div class="stats">'+stat('due',T('মোট বাকি','Total due'),tk(total),'bad')+stat('users',T('বাকি আছে (জন)','Drivers with due'),D.drivers.filter(function(v){return acc(v.id).due>0}).length)+stat('cash',T('অগ্রিম জমা','Advance held'),tk(sum(D.drivers,function(v){return acc(v.id).advance})),'ok')+'</div><div class="tools">'+search()+'</div><div class="list" id="list"></div>'};
+function dayChips(open){
+  return '<div class="days">'+open.slice(0,14).map(function(i){return tag((i.type==='opening'?T('আগের বাকি','Opening'):(i.type==='case'?esc(i.label)+' ':'')+dname(i.date))+' · '+tk(i.rem),'bad')}).join('')+(open.length>14?tag('+'+(open.length-14)):'')+'</div>';
+}
+function remindText(v){var a=acc(v.id);return T('আসসালামু আলাইকুম '+v.name+'। আপনার অটোর জমা '+tk(a.due)+' বাকি আছে। দয়া করে পরিশোধ করুন। - ','Assalamu Alaikum '+v.name+'. Your auto joma of '+tk(a.due)+' is due. Please pay. - ')+D.settings.company}
+VIEW.dueList=function(){
+  $('list').innerHTML=D.drivers.filter(function(v){return acc(v.id).due>0&&match(v.name,v.phone)}).sort(function(a,b){return acc(b.id).due-acc(a.id).due}).map(function(v){
+    var a=acc(v.id),days=a.open.filter(function(i){return i.type==='duty'}).length;
+    return card(photo('d_'+v.id,esc(v.name.slice(0,1))),esc(v.name),esc(v.phone)+' · '+days+T(' দিনের জমা বাকি',' unpaid days'),tk(a.due),
+      sm(T('জমা নিন','Receive'),'payForm(\''+v.id+'\')','x')+sm(T('বিস্তারিত','Details'),'drvView(\''+v.id+'\')')+tel(v.phone)+(v.phone?link('WhatsApp',wa(v.phone,remindText(v))):''),dayChips(a.open),3);
+  }).join('')||empty(T('কারো বাকি নেই 🎉','No dues'));
+};
+VIEW.autos=function(){return '<div class="tools">'+search()+(admin()?addBtn(T('নতুন অটো','New auto'),'autoForm()'):'')+'</div>'+chips([['all',T('সব','All')]].concat(mapOpts(SL)))+'<div class="list" id="list"></div>'};
+VIEW.autosList=function(){
+  var m=D.today.slice(0,7);
+  $('list').innerHTML=D.autos.filter(function(a){return (filter==='all'||a.status===filter)&&match(a.code,a.regNo,drv(a.driverId).name,gar(a.garageId).name)}).map(function(a){
+    var s=stats(m,'autoId',a.id);
+    return card(photo('a_'+a.id,ic('auto')),esc(a.code)+(a.regNo?' · '+esc(a.regNo):''),T('ড্রাইভার: ','Driver: ')+esc(drv(a.driverId).name)+(a.garageId?' · '+esc(gar(a.garageId).name):''),
+      tk(s.got)+'<br><small>'+T('এই মাসে','this month')+'</small>',
+      sm(T('বিস্তারিত','Details'),'autoView(\''+a.id+'\')')+(admin()?sm('Edit','autoForm(\''+a.id+'\')'):'')+gps(a),st(SL,a.status)+tag(T('খরচ ','Cost ')+tk(s.exp+s.cas),'warn'),1);
+  }).join('')||empty(T('কোনো অটো নেই','No autos'));
+};
+VIEW.drivers=function(){return '<div class="tools">'+search()+(admin()?addBtn(T('নতুন ড্রাইভার','New driver'),'drvForm()'):'')+'</div>'+chips([['all',T('সব','All')]].concat(mapOpts(DL)))+'<div class="list" id="list"></div>'};
+VIEW.driversList=function(){
+  $('list').innerHTML=D.drivers.filter(function(v){return (filter==='all'||v.status===filter)&&match(v.name,v.phone,v.nid,v.address)}).map(function(v){
+    var a=acc(v.id),au=D.autos.filter(function(x){return x.driverId===v.id})[0];
+    return card(photo('d_'+v.id,esc(v.name.slice(0,1))),esc(v.name),esc(v.phone)+' · '+esc(au?au.code:T('অটো নেই','no auto')),
+      a.due?'<span style="color:var(--bad)">'+tk(a.due)+'</span><br><small>'+T('বাকি','due')+'</small>':a.advance?tk(a.advance)+'<br><small>'+T('অগ্রিম','advance')+'</small>':tag(T('পরিশোধ','Clear'),'ok'),
+      sm(T('বিস্তারিত','Details'),'drvView(\''+v.id+'\')')+(admin()?sm('Edit','drvForm(\''+v.id+'\')'):'')+tel(v.phone),st(DL,v.status),2);
+  }).join('')||empty(T('কোনো ড্রাইভার নেই','No drivers'));
+};
+VIEW.expenses=function(){var list=D.expenses.filter(function(x){return x.date.indexOf(month)===0});return monthBar()+'<div class="stats">'+stat('wallet',T('এই মাসে কাজ ও খরচ','Month expense'),tk(sum(list,'amount')),'warn')+'</div><div class="tools">'+search()+addBtn(T('খরচ লিখুন','Add expense'),'expForm()')+'</div>'+chips([['all',T('সব','All')]].concat(CATS.map(function(c){return [c,c]})))+'<div class="list" id="list"></div>'};
+VIEW.expensesList=function(){
+  $('list').innerHTML=D.expenses.filter(function(x){return x.date.indexOf(month)===0&&(filter==='all'||x.category===filter)&&match(x.category,x.description,x.paidBy,auto(x.autoId).code)}).sort(function(a,b){return b.date.localeCompare(a.date)}).map(function(x){
+    return card(ic('wallet'),esc(x.category),dname(x.date)+' · '+esc(x.autoId?auto(x.autoId).code:T('গ্যারেজ / সাধারণ','General')),tk(x.amount),
+      admin()?sm('Edit','expForm(\''+x.id+'\')')+sm('Delete','delRec(\'expenses\',\''+x.id+'\')','red'):'',
+      '<small>'+esc(x.description)+'</small><small>'+T('করিয়েছে: ','By: ')+esc(x.paidBy||x.by)+' · '+T('লিখেছে: ','entry: ')+esc(x.by)+'</small>',2);
+  }).join('')||empty(T('এই মাসে কোনো খরচ নেই','No expense'));
+};
+VIEW.cases=function(){var list=D.cases.filter(function(x){return x.date.indexOf(month)===0});return monthBar()+'<div class="stats">'+stat('case',T('এই মাসে রেকার/মামলা','Month total'),tk(sum(list,'amount')),'bad')+stat('wallet',T('মালিকের খরচ','Owner paid'),tk(sum(list.filter(function(c){return c.bearer!=='driver'}),'amount')),'warn')+'</div><div class="tools">'+search()+addBtn(T('রেকার / মামলা লিখুন','Add case'),'caseForm()')+'</div><div class="list" id="list"></div>'};
+function caseCard(c){
+  return card(ic('case'),esc(c.type)+' · '+esc(auto(c.autoId).code),wday(c.date)+', '+dname(c.date)+' · '+esc(drv(c.driverId).name)+(c.place?' · '+esc(c.place):''),tk(c.amount),
+    admin()?sm('Edit','caseForm(\''+c.id+'\')')+sm('Delete','delRec(\'cases\',\''+c.id+'\')','red'):'',
+    tag(lb(BL,c.bearer),c.bearer==='recover'?'bad':'')+(c.note?'<small>'+esc(c.note)+'</small>':'')+'<small>'+T('লিখেছে: ','entry: ')+esc(c.by)+'</small>',3);
+}
+VIEW.casesList=function(){$('list').innerHTML=D.cases.filter(function(x){return x.date.indexOf(month)===0&&match(x.type,x.place,x.note,auto(x.autoId).code,drv(x.driverId).name)}).sort(function(a,b){return b.date.localeCompare(a.date)}).map(caseCard).join('')||empty(T('এই মাসে কোনো রেকার/মামলা নেই','No cases'))};
+
+/* ---------- report ---------- */
+function table(head,rows,foot){
+  var tr=function(r,h){return '<tr>'+r.map(function(c){return '<'+h+'>'+c+'</'+h+'>'}).join('')+'</tr>'};
+  return '<div class="scroll"><table><thead>'+tr(head,'th')+'</thead><tbody>'+rows.map(function(r){return tr(r,'td')}).join('')+'</tbody>'+(foot?'<tfoot>'+tr(foot,'td')+'</tfoot>':'')+'</table></div>';
+}
+function reportRows(){
+  var y=month.slice(0,4);
+  var autos=D.autos.map(function(a){var s=stats(month,'autoId',a.id);return [a.code,s.charge,s.got,s.due,s.exp,s.cas,s.profit]});
+  var drivers=D.drivers.map(function(v){var s=stats(month,'driverId',v.id);return [v.name,s.charge,s.got,s.waive,s.due,acc(v.id).due]}).filter(function(r){return r.slice(1).some(Number)});
+  var year=[];for(var i=1;i<=12;i++){var m=y+'-'+(i<10?'0':'')+i,s=stats(m);year.push([m,s.charge,s.got,s.due,s.exp,s.cas,s.profit])}
+  return {autos:autos,drivers:drivers,year:year};
+}
+function totals(rows,label){return [label].concat(rows[0]?rows[0].slice(1).map(function(_,i){return sum(rows,function(r){return r[i+1]})}):[])}
+function money(r,first){return [first===undefined?esc(r[0]):first].concat(r.slice(1).map(tk))}
+function H(){return {a:[T('অটো','Auto'),T('ধার্য','Charge'),T('জমা','Joma'),T('বাকি','Due'),T('কাজ/খরচ','Expense'),T('রেকার/মামলা','Cases'),T('লাভ','Profit')],
+  d:[T('ড্রাইভার','Driver'),T('ধার্য','Charge'),T('জমা','Joma'),T('মাফ','Waived'),T('এই মাসের বাকি','Month due'),T('মোট বাকি','Total due')]}}
+VIEW.reports=function(){
+  var R=reportRows(),s=stats(month),h=H(),y=month.slice(0,4),yh=[T('মাস','Month')].concat(h.a.slice(1));
+  var months=R.year.map(function(r){return r[0]});
+  return monthBar()+'<h3 class="sec">'+mname(month)+' '+T('এর সামারি','summary')+'</h3><div class="stats">'+stat('cash',T('জমা হলো','Collected'),tk(s.got),'ok')+stat('due',T('বাকি থাকলো','Left due'),tk(s.due),'bad')+stat('wallet',T('কাজ ও মামলায় খরচ','Spent'),tk(s.exp+s.cas),'warn')+stat('chart',T('লাভ','Profit'),tk(s.profit),s.profit<0?'bad':'ok')+'</div>'+
+  '<div class="card"><h3>'+T('অটো অনুযায়ী','By auto')+'</h3>'+table(h.a,R.autos.map(function(r){return money(r)}),money(totals(R.autos.concat([['',0,0,0,s.exp-sum(R.autos,function(r){return r[4]}),s.cas-sum(R.autos,function(r){return r[5]}),0]]),''),T('মোট','Total')).map(function(c,i){return i===6?tk(s.profit):c}))+'<small>'+T('মোট সারিতে গ্যারেজের সাধারণ খরচও ধরা আছে।','Total includes general expenses.')+'</small></div>'+
+  '<div class="card"><h3>'+T('ড্রাইভার অনুযায়ী','By driver')+'</h3>'+(R.drivers.length?table(h.d,R.drivers.map(function(r){return money(r)})):empty('—'))+'</div>'+
+  '<div class="card"><h3>'+y+' '+T('সালের হিসাব','yearly')+'</h3>'+chart(months)+table(yh,R.year.map(function(r){return money(r,mname(r[0]))}),money(totals(R.year,''),T('সারা বছর','Year')))+'</div>'+
+  '<div class="acts"><button class="btn" onclick="window.print()">Print / PDF</button><button class="btn alt" onclick="csv()">Excel (CSV)</button></div>';
+};
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function csv(){
+  var R=reportRows(),h=H(),q2=function(c){c=String(c);if(/^[=+\-@]/.test(c)&&isNaN(c))c="'"+c;return '"'+c.replace(/"/g,'""')+'"'},line=function(r){return r.map(q2).join(',')};
+  var out=[line([D.settings.company,mname(month)]),'',line(h.a)].concat(R.autos.map(line),'',line(h.d),R.drivers.map(line),'',line([T('মাস','Month')].concat(h.a.slice(1))),R.year.map(line));
+  download('report-'+month+'.csv','\ufeff'+out.join('\r\n'),'text/csv');
+}
+
+/* ---------- driver er nijer page ---------- */
+VIEW.mine=function(){
+  var v=D.drivers[0];if(!v)return empty(T('আপনার তথ্য পাওয়া যায়নি','Not found'));
+  var a=acc(v.id),s=stats(D.today.slice(0,7),'driverId',v.id),au=D.autos[0];
+  return '<div class="hero"><span>'+esc(v.name)+(au?' · '+esc(au.code):'')+'</span><b>'+tk(a.due)+'</b><span>'+T('মোট বাকি','Total due')+'</span><div class="row"><div><span>'+T('এই মাসে দিলেন','Paid this month')+'</span><strong>'+tk(s.got)+'</strong></div><div><span>'+T('অগ্রিম','Advance')+'</span><strong>'+tk(a.advance)+'</strong></div></div></div>'+
+  (a.open.length?'<div class="card" style="margin-top:14px"><h3>'+T('যেসব দিনের বাকি','Unpaid days')+'</h3>'+dayChips(a.open)+'</div>':'')+
+  '<h3 class="sec">'+T('আপনার জমা','Your payments')+'</h3><div class="list">'+(D.payments.slice(-60).reverse().map(payCard).join('')||empty('—'))+'</div>'+
+  (D.cases.length?'<h3 class="sec">'+T('রেকার / মামলা','Cases')+'</h3><div class="list">'+D.cases.slice().reverse().map(caseCard).join('')+'</div>':'')+
+  '<button class="btn alt full" onclick="pwForm()">'+T('পাসওয়ার্ড বদল','Change password')+'</button>';
+};
+
+/* ---------- details ---------- */
+function frow(k,v){return v?'<div class="f-row"><span>'+k+'</span><b>'+v+'</b></div>':''}
+function big(id){return PH[id]?'<img class="big" alt="" src="'+PH[id]+'">':'<div class="big"></div>'}
+function photoInput(id,label){return admin()?'<label class="btn sm alt" style="display:inline-flex;margin:4px">📷 '+label+'<input type="file" accept="image/*" hidden onchange="upload(this,\''+id+'\')"></label>':''}
+function autoView(id){
+  var a=auto(id),v=drv(a.driverId),bat=D.expenses.filter(function(x){return x.autoId===id&&x.category===CATS[0]}).map(function(x){return x.date}).sort().pop();
+  var hist=D.expenses.filter(function(x){return x.autoId===id}).concat(D.cases.filter(function(x){return x.autoId===id})).sort(function(x,y){return y.date.localeCompare(x.date)}).slice(0,15);
+  openSheet(a.code,'<div class="prow"><figure>'+big('a_'+id)+T('অটো','Auto')+'</figure><figure>'+big('d_'+a.driverId)+esc(v.name)+'</figure></div><div style="text-align:center">'+photoInput('a_'+id,T('অটোর ছবি','Auto photo'))+'</div>'+
+    frow(T('নম্বর','Reg no'),esc(a.regNo))+frow(T('অবস্থা','Status'),lb(SL,a.status))+frow(T('গ্যারেজ','Garage'),esc(gar(a.garageId).name))+frow(T('ড্রাইভার ফোন','Driver phone'),esc(v.phone))+frow(T('ড্রাইভার NID','Driver NID'),esc(v.nid))+
+    frow(T('দৈনিক জমা','Daily'),tk(a.rate||D.settings.rate))+frow(T('শুক্রবার','Friday'),tk(a.friRate||D.settings.friRate))+frow(T('শেষ ব্যাটারি বদল','Last battery'),bat?dname(bat)+' '+bat.slice(0,4):'')+frow('GPS ID',esc(a.gpsId))+frow(T('নোট','Note'),esc(a.note))+
+    '<div class="acts">'+gps(a)+tel(v.phone)+(admin()?sm('Edit','autoForm(\''+id+'\')')+sm('Delete','delRec(\'autos\',\''+id+'\')','red'):'')+'</div>'+
+    (hist.length?'<h3 class="sec">'+T('কাজ ও মামলার ইতিহাস','History')+'</h3>'+hist.map(function(x){return '<div class="f-row"><span>'+dname(x.date)+' · '+esc(x.category||x.type)+'</span><b>'+tk(x.amount)+'</b></div>'}).join(''):''));
+}
+function drvView(id){
+  var v=drv(id),a=acc(id),u=D.users.filter(function(x){return x.driverId===id})[0],au=D.autos.filter(function(x){return x.driverId===id})[0];
+  var pays=D.payments.filter(function(p){return p.driverId===id}).slice(-20).reverse();
+  openSheet(v.name,'<div class="prow"><figure>'+big('d_'+id)+photoInput('d_'+id,T('ড্রাইভারের ছবি','Photo'))+'</figure></div>'+
+    frow(T('মোট বাকি','Total due'),tk(a.due))+frow(T('অগ্রিম','Advance'),a.advance?tk(a.advance):'')+frow(T('অটো','Auto'),au?esc(au.code):'')+frow(T('ফোন','Phone'),esc(v.phone))+frow('NID',esc(v.nid))+frow(T('ঠিকানা','Address'),esc(v.address))+frow(T('জামিনদার','Guarantor'),esc(v.guarantor))+frow(T('জামিনদার ফোন','Guarantor phone'),esc(v.gPhone))+frow(T('যোগ দিয়েছে','Joined'),esc(v.joinDate))+frow(T('লগইন','Login'),u?esc(u.username):'')+frow(T('নোট','Note'),esc(v.note))+
+    (a.open.length?dayChips(a.open):'')+'<div class="acts">'+sm(T('জমা নিন','Receive'),'payForm(\''+id+'\')','x')+tel(v.phone)+(admin()?sm('Edit','drvForm(\''+id+'\')')+sm(u?T('লগইন বদল','Edit login'):T('লগইন দিন','Give login'),'userForm(\''+(u?u.id:'')+'\',\''+id+'\')')+sm('Delete','delRec(\'drivers\',\''+id+'\')','red'):'')+'</div>'+
+    (pays.length?'<h3 class="sec">'+T('জমার ইতিহাস','Payments')+'</h3>'+pays.map(function(p){return '<div class="f-row"><span>'+dname(p.date)+' · '+esc(p.by)+(p.kind==='waive'?' · '+T('মাফ','waived'):'')+'</span><b>'+tk(p.amount)+'</b></div>'}).join(''):''));
+}
+function receipt(id){
+  var p=find('payments',id),v=drv(p.driverId),S=D.settings;
+  openSheet(T('রসিদ','Receipt'),'<div style="text-align:center;margin-bottom:10px">'+(S.logo?'<img alt="logo" src="'+esc(S.logo)+'" style="height:60px">':'')+'<h3>'+esc(S.company)+'</h3><small>'+esc([S.address,S.phone].filter(Boolean).join(' · '))+'</small></div>'+
+    frow(T('রসিদ নং','No'),esc(p.receipt))+frow(T('তারিখ','Date'),esc(p.date))+frow(T('ড্রাইভার','Driver'),esc(v.name))+frow(T('অটো','Auto'),esc(auto(p.autoId).code))+frow(p.kind==='waive'?T('মাফ','Waived'):T('জমা','Paid'),tk(p.amount))+frow(T('টাকা নিয়েছে','Received by'),esc(p.by))+frow(T('বর্তমান বাকি','Current due'),tk(acc(p.driverId).due))+
+    '<button class="btn full" onclick="printSheet()">Print / PDF</button>'+(v.phone?'<div class="acts">'+link('WhatsApp',wa(v.phone,S.company+': '+dname(p.date)+' '+T('তারিখে ','— ')+tk(p.amount)+T(' জমা পেয়েছি। বাকি ',' received. Due ')+tk(acc(p.driverId).due)))+'</div>':''));
+}
+function printSheet(){document.body.classList.add('psheet');window.print();setTimeout(function(){document.body.classList.remove('psheet')},500)}
+
+/* ---------- forms ---------- */
+function openSheet(t,h){$('sheetBody').innerHTML='<div class="head"><h3>'+esc(t)+'</h3><button class="icon" onclick="closeSheet()" aria-label="Close">'+ic('x')+'</button></div>'+h;$('sheet').className=''}
+function closeSheet(){$('sheet').className='hide'}
+/* field: [key,label,type বা option list,value] ; option = [value,text] বা text */
+var FORM_ID='';
+function form(title,fields,onSave){
+  FORM_ID=rid();
+  openSheet(title,'<form id="f" class="grid2">'+fields.map(function(f){
+    var k=f[0],t=f[2],v=f[3]==null?'':String(f[3]),id='f_'+k,h,w='';
+    if(Array.isArray(t)){var o=t.map(function(x){return Array.isArray(x)?x:[x,x]});if(v!==''&&!o.some(function(x){return x[0]===v}))o.push([v,v]);h='<select id="'+id+'">'+o.map(function(x){return '<option value="'+esc(x[0])+'"'+(x[0]===v?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')+'</select>'}
+    else if(t==='area'){h='<textarea id="'+id+'" rows="2">'+esc(v)+'</textarea>';w=' class="w"'}
+    else h='<input id="'+id+'" type="'+t+'"'+(t==='number'?' min="0" step="any" inputmode="decimal"':'')+(t==='password'?' autocomplete="new-password"':'')+' value="'+esc(v)+'">';
+    return '<div'+w+'><label for="'+id+'">'+f[1]+'</label>'+h+'</div>'}).join('')+'<button class="btn full w">'+T('সেভ করুন','Save')+'</button></form>');
+  $('f').onsubmit=function(e){e.preventDefault();var v={};fields.forEach(function(f){v[f[0]]=$('f_'+f[0]).value});onSave(v)};
+}
+function rid(){return 'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function saveRec(t,v,rec,msg){if(rec&&rec.id)v.id=rec.id;else v.requestId=FORM_ID;mutate('save',[t,v],msg)}
+function ask(msg,yes){openSheet(T('নিশ্চিত?','Confirm'),'<p>'+esc(msg)+'</p><button class="btn full" id="yes">'+T('হ্যাঁ, করুন','Yes')+'</button><button class="btn alt full" onclick="closeSheet()">'+T('না','No')+'</button>');$('yes').onclick=yes}
+function delRec(t,id){ask(T('ডিলিট করবেন? এটা আর ফেরত আসবে না।','Delete permanently?'),function(){mutate('remove',[t,id],T('ডিলিট হয়েছে','Deleted'))})}
+var METHODS=['Cash','bKash','Nagad','Rocket','Bank'];
+function payForm(driverId,autoId){
+  if(!D.drivers.length)return toast(T('আগে ড্রাইভার যোগ করুন','Add a driver first'),true);
+  var v=driverId||(D.autos.filter(function(a){return a.driverId})[0]||{}).driverId||D.drivers[0].id,req=rid(),date=page==='joma'?day:D.today;
+  var autoOf=function(d){return (D.autos.filter(function(a){return a.driverId===d})[0]||{id:''}).id};
+  var suggest=function(d){var r=D.duty.filter(function(x){return x.driverId===d&&x.date===date})[0];return r&&r.amount?r.amount:''};
+  form(T('জমা নিন','Receive joma'),[['driverId',T('ড্রাইভার','Driver'),drvOpts(undefined,v),v],['autoId',T('অটো','Auto'),autoOpts('—'),autoId||autoOf(v)],['amount',T('টাকা','Amount'),'number',suggest(v)],['date',T('তারিখ','Date'),'date',date],['method',T('মাধ্যম','Method'),METHODS,'Cash'],['kind',T('ধরন','Type'),admin()?[['joma',T('জমা','Payment')],['waive',T('মাফ (বাকি কমবে)','Waive')]]:[['joma',T('জমা','Payment')]],'joma'],['note',T('নোট','Note'),'text']],function(x){
+    x.requestId=req;mutate('save',['payments',x],T('জমা হয়েছে','Saved'),function(d){receipt(d.savedId)});
+  });
+  var info=document.createElement('div');info.className='w';$('f').insertBefore(info,$('f').firstChild);
+  var show=function(){info.innerHTML=tag(T('মোট বাকি: ','Total due: ')+tk(acc($('f_driverId').value).due),'bad')+' '+[500,1000,350].map(function(n){return '<button type="button" class="btn sm alt" onclick="$(\'f_amount\').value='+n+'">'+n+'</button>'}).join(' ')+' <button type="button" class="btn sm alt" onclick="$(\'f_amount\').value=acc($(\'f_driverId\').value).due">'+T('সব বাকি','All due')+'</button>'};
+  $('f_driverId').onchange=function(){$('f_autoId').value=autoOf(this.value);$('f_amount').value=suggest(this.value);show()};show();
+}
+function payEdit(id){var p=find('payments',id);form(T('জমা এডিট','Edit payment'),[['driverId',T('ড্রাইভার','Driver'),drvOpts(undefined,p.driverId),p.driverId],['amount',T('টাকা','Amount'),'number',p.amount],['date',T('তারিখ','Date'),'date',p.date],['autoId',T('অটো','Auto'),autoOpts('—'),p.autoId],['method',T('মাধ্যম','Method'),METHODS,p.method],['kind',T('ধরন','Type'),[['joma',T('জমা','Payment')],['waive',T('মাফ','Waive')]],p.kind],['note',T('নোট','Note'),'text',p.note]],function(v){saveRec('payments',v,p)})}
+function dutyForm(id){var r=find('duty',id);form(auto(r.autoId).code+' · '+dname(r.date),[['amount',T('এই দিনের ধার্য (বন্ধ থাকলে 0)','Charge (0 = off)'),'number',r.amount],['note',T('কারণ (যেমন: গ্যারেজে, অসুস্থ)','Reason'),'text',r.note]],function(v){saveRec('duty',v,r)})}
+function autoForm(id){
+  var a=id?auto(id):{};
+  var f=[['code',T('অটোর নাম (যেমন: অটো-১)','Name'),'text',a.code||('Auto-'+(D.autos.length+1))],['regNo',T('নম্বর / চেসিস','Reg no'),'text',a.regNo],['driverId',T('ড্রাইভার','Driver'),drvOpts(T('— কেউ না —','— none —'),a.driverId),a.driverId],['garageId',T('গ্যারেজ','Garage'),idOpts(D.garages,function(g){return g.name},'—'),a.garageId],['status',T('অবস্থা','Status'),mapOpts(SL),a.status||'running'],
+    ['rate',T('দৈনিক জমা (ফাঁকা = ','Daily (blank = ')+D.settings.rate+')','number',a.rate||''],['friRate',T('শুক্রবার (ফাঁকা = ','Friday (blank = ')+D.settings.friRate+')','number',a.friRate||'']];
+  if(!id)f.push(['startDate',T('জমা হিসাব শুরু','Start date'),'date',D.today]);
+  f.push(['gpsLink',T('GPS লিংক (https://...)','GPS link'),'url',a.gpsLink],['gpsId','GPS ID / IMEI / SIM','text',a.gpsId],['note',T('নোট','Note'),'area',a.note]);
+  form(id?T('অটো এডিট','Edit auto'):T('নতুন অটো','New auto'),f,function(v){if(id)v.id=id;mutate('save',['autos',v])});
+  if(!id)$('f').insertAdjacentHTML('beforeend','<small class="w">'+T('সেভ করার পর "বিস্তারিত" থেকে অটোর ছবি দিন।','Add photo from Details after saving.')+'</small>');
+}
+function drvForm(id){
+  var v=id?drv(id):{};
+  form(id?T('ড্রাইভার এডিট','Edit driver'):T('নতুন ড্রাইভার','New driver'),[['name',T('নাম','Name'),'text',v.name],['phone',T('মোবাইল','Phone'),'tel',v.phone],['nid','NID','text',v.nid],['joinDate',T('যোগ দেওয়ার তারিখ','Join date'),'date',v.joinDate||D.today],['address',T('ঠিকানা','Address'),'area',v.address],['guarantor',T('জামিনদার','Guarantor'),'text',v.guarantor],['gPhone',T('জামিনদারের ফোন','Guarantor phone'),'tel',v.gPhone],['openingDue',T('খাতার আগের বাকি (৳)','Old due'),'number',v.openingDue||''],['status',T('অবস্থা','Status'),mapOpts(DL),v.status||'active'],['note',T('নোট','Note'),'area',v.note]],function(x){
+    if(id)x.id=id;else x.requestId=FORM_ID;mutate('save',['drivers',x],null,function(d){if(!id)drvView(d.savedId)});
+  });
+}
+function garForm(id){var g=id?find('garages',id):{};form(T('গ্যারেজ','Garage'),[['name',T('গ্যারেজের নাম','Name'),'text',g.name],['owner',T('মালিক / ম্যানেজার','Owner'),'text',g.owner],['phone',T('ফোন','Phone'),'tel',g.phone],['address',T('ঠিকানা','Address'),'text',g.address],['note',T('নোট (ভাড়া ইত্যাদি)','Note'),'area',g.note]],function(v){saveRec('garages',v,g)})}
+function expForm(id){var x=id?find('expenses',id):{};form(T('কাজ / খরচ','Expense'),[['date',T('তারিখ','Date'),'date',x.date||D.today],['autoId',T('কোন অটো','Auto'),autoOpts(T('গ্যারেজ / সাধারণ','General')),x.autoId],['category',T('কী কাজ','Category'),CATS,x.category||CATS[0]],['amount',T('টাকা','Amount'),'number',x.amount],['paidBy',T('কে করালো / টাকা দিল','Paid by'),'text',x.paidBy||D.me.name],['description',T('বিবরণ','Details'),'area',x.description]],function(v){saveRec('expenses',v,x)})}
+function caseForm(id){
+  if(!D.autos.length)return toast(T('আগে অটো যোগ করুন','Add an auto first'),true);
+  var c=id?find('cases',id):{},a0=c.autoId||D.autos[0].id;
+  form(T('রেকার / মামলা','Case'),[['date',T('তারিখ','Date'),'date',c.date||D.today],['autoId',T('অটো','Auto'),autoOpts(),a0],['driverId',T('ড্রাইভার','Driver'),drvOpts('—',c.driverId),id?c.driverId:auto(a0).driverId],['type',T('ধরন','Type'),CTYPES,c.type||CTYPES[0]],['amount',T('টাকা','Amount'),'number',c.amount||1200],['bearer',T('টাকা কে দিল','Who pays'),mapOpts(BL),c.bearer||'owner'],['place',T('কোথায় / কোন থানা','Place'),'text',c.place],['note',T('নোট','Note'),'area',c.note]],function(v){saveRec('cases',v,c)});
+  $('f_autoId').onchange=function(){$('f_driverId').value=auto(this.value).driverId||''};
+}
+function userForm(id,driverId){
+  var u=D.users.filter(function(x){return x.id===id})[0]||{},dr=driverId||u.driverId||'';
+  var roles=[['driver',T('ড্রাইভার (শুধু নিজের হিসাব)','Driver')],['staff',T('স্টাফ (জমা ও খরচ লিখবে)','Staff')],['admin','Admin']];
+  form(id?T('ইউজার এডিট','Edit user'):T('নতুন লগইন','New login'),[['name',T('নাম','Name'),'text',u.name||(dr?drv(dr).name:'')],['username','Username','text',u.username||(dr?drv(dr).phone.replace(/\D/g,''):'')],['role',T('ধরন','Role'),roles,u.role||(dr?'driver':'staff')],['driverId',T('ড্রাইভার (role ড্রাইভার হলে)','Driver'),drvOpts('—',dr),dr],['password',id?T('নতুন পাসওয়ার্ড (না দিলে আগেরটা)','New password'):T('পাসওয়ার্ড (৬+ অক্ষর)','Password (6+)'),'password']],function(v){v.id=u.id||'';mutate('saveUser',[v])});
+}
+function pwForm(){form(T('পাসওয়ার্ড বদল','Change password'),[['o',T('পুরোনো পাসওয়ার্ড','Old'),'password'],['n',T('নতুন পাসওয়ার্ড','New'),'password']],function(v){api('changePassword',[TOKEN,v.o,v.n],function(){closeSheet();toast(T('পাসওয়ার্ড বদল হয়েছে','Changed'))})})}
+function shrink(file,side,type,done){
+  var img=new Image();
+  img.onload=function(){var c=document.createElement('canvas'),q=.8,data;
+    do{var k=Math.min(1,side/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);data=c.toDataURL(type,q);if(q>.55)q-=.1;else side-=40}while(data.length>48000&&side>80);
+    URL.revokeObjectURL(img.src);done(data)};
+  img.onerror=function(){toast(T('এটা ছবি ফাইল না','Not an image'),true)};img.src=URL.createObjectURL(file);
+}
+function upload(el,id){var f=el.files[0];if(!f)return;shrink(f,600,'image/jpeg',function(data){api('savePhoto',[TOKEN,id,data],function(d){PH[id]=data;apply(d);if(id[0]==='a')autoView(id.slice(2));else drvView(id.slice(2));toast(T('ছবি সেভ হয়েছে','Photo saved'))})})}
+function logoUp(el){var f=el.files[0];if(f)shrink(f,300,'image/png',function(data){mutate('saveSettings',[{logo:data}])})}
+
+/* ---------- settings ---------- */
+function companyForm(){var S=D.settings;form(T('তথ্য ও জমার রেট','Info & rates'),[['company',T('গ্যারেজ / ব্যবসার নাম','Business name'),'text',S.company],['phone',T('ফোন','Phone'),'tel',S.phone],['address',T('ঠিকানা','Address'),'text',S.address],['rate',T('দৈনিক জমা','Daily rate'),'number',S.rate],['friRate',T('শুক্রবারের জমা','Friday rate'),'number',S.friRate],['rentMode',T('গ্যারেজ ভাড়া দেওয়ার নিয়ম','Garage rent type'),[['monthly',T('মাসিক (১০ তারিখে)','Monthly (10th)')],['daily',T('দৈনিক','Daily')]],S.rentMode],['garageRent',T('মাসিক ভাড়া (অটো প্রতি)','Monthly rent per auto'),'number',S.garageRent],['garageRentDaily',T('দৈনিক ভাড়া (অটো প্রতি)','Daily rent per auto'),'number',S.garageRentDaily],['gpsPortal',T('GPS ওয়েবসাইট (https://...)','GPS portal'),'url',S.gpsPortal]],function(v){mutate('saveSettings',[v])})}
+function backup(){api('exportData',[TOKEN],function(d){download('garage-backup-'+D.today+'.json',JSON.stringify(d),'application/json');toast(T('ব্যাকআপ ডাউনলোড হয়েছে','Backup downloaded'))})}
+function restore(el){
+  var f=el.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){ask(T('এখনকার সব data মুছে ব্যাকআপের data বসবে। নিশ্চিত?','Replace ALL data with this backup?'),function(){api('importData',[TOKEN,rd.result],function(){expired();toast(T('ব্যাকআপ বসেছে, আবার লগইন করুন','Restored, log in again'))})})};
+  rd.readAsText(f);el.value='';
+}
+VIEW.settings=function(){
+  var S=D.settings,h='';
+  if(admin()){
+    h+='<div class="card"><h3>'+esc(S.company)+'</h3>'+frow(T('দৈনিক জমা','Daily'),tk(S.rate))+frow(T('শুক্রবার','Friday'),tk(S.friRate))+frow(T('ফোন','Phone'),esc(S.phone))+'<div class="acts">'+sm(T('তথ্য ও রেট বদল','Edit'),'companyForm()','x')+'<label class="btn sm alt" style="display:inline-flex;margin:0">'+T('লোগো দিন','Logo')+'<input type="file" accept="image/*" hidden onchange="logoUp(this)"></label></div></div>';
+    h+='<div class="card"><h3>'+T('গ্যারেজ','Garages')+'</h3>'+D.garages.map(function(g){return '<div class="f-row"><span><b>'+esc(g.name)+'</b><br><small>'+esc([g.owner,g.phone,g.address].filter(Boolean).join(' · '))+' · '+D.autos.filter(function(a){return a.garageId===g.id}).length+T(' টা অটো',' autos')+'</small></span><span>'+sm('Edit','garForm(\''+g.id+'\')')+' '+sm('Delete','delRec(\'garages\',\''+g.id+'\')','red')+'</span></div>'}).join('')+'<div class="acts">'+sm(T('+ গ্যারেজ','+ Garage'),'garForm()','x')+'</div></div>';
+    h+='<div class="card"><h3>'+T('লগইন ইউজার','Users')+'</h3>'+D.users.map(function(u){return '<div class="f-row"><span><b>'+esc(u.name)+'</b><br><small>'+esc(u.username)+' · '+u.role+'</small></span><span>'+sm('Edit','userForm(\''+u.id+'\')')+(u.id!==D.me.id?' '+sm('Delete','delRec(\'users\',\''+u.id+'\')','red'):'')+'</span></div>'}).join('')+'<div class="acts">'+sm(T('+ নতুন লগইন','+ User'),'userForm()','x')+'</div></div>';
+    h+='<div class="card"><h3>'+T('ব্যাকআপ','Backup')+'</h3><p>'+T('সপ্তাহে একবার ডাউনলোড করে রাখুন। নিজের হোস্টিং-এ এই ফাইল দিয়েই সব data ফিরে আসবে (ছবি ও লগইন সহ)।','Download weekly. This file restores everything on your own hosting.')+'</p><div class="acts">'+sm(T('ব্যাকআপ ডাউনলোড','Download'),'backup()','x')+'<label class="btn sm red" style="display:inline-flex;margin:0">'+T('ব্যাকআপ থেকে ফেরত আনুন','Restore')+'<input type="file" accept=".json" hidden onchange="restore(this)"></label></div></div>';
+    h+='<div class="card"><h3>'+T('কে কী করলো','Activity log')+'</h3>'+(D.logs.slice(0,60).map(function(l){return '<div class="f-row"><span><b>'+esc(l.user)+'</b> · '+esc(l.action)+'<br><small>'+esc(l.detail)+'</small></span><small>'+esc(l.time)+'</small></div>'}).join('')||empty('—'))+'</div>';
+  }
+  return h+'<div class="acts"><button class="btn alt" onclick="pwForm()">'+T('আমার পাসওয়ার্ড বদল','Change my password')+'</button><button class="btn red" onclick="doLogout()">Logout</button></div>';
+};
+
+if(store('dark'))document.body.classList.add('dark');
+$('bTheme').innerHTML=ic('moon');$('bRef').innerHTML=ic('refresh');
+brand('Auto Garage','');paint();
+google.script.run.withSuccessHandler(function(b){brand(b.company,b.logo)}).getBrand();
+resume();
+var baseReports=VIEW.reports;VIEW.reports=function(){return baseReports()+plCard()};
+</script>
+</body>
+</html>
