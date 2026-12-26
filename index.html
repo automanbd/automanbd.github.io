@@ -227,6 +227,52 @@ html body small{font-size:13.5px}
 html body aside nav button{font-weight:700;font-size:15.5px;color:#e0ede6}
 @media(max-width:800px){html body .kpi span{font-size:13px}html body .kpis.k3 .kpi b{font-size:18px}}
 @media(max-width:800px){html body main{padding-bottom:170px}}
+
+/* polish */
+.btn{border-radius:12px;font-weight:700;transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(10,70,45,.18)}.btn:active{transform:scale(.97)}
+.card{border-radius:18px}table tr:hover td{background:rgba(120,190,90,.08)}
+.qbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.qk{display:flex;align-items:center;gap:10px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:700;text-align:left;box-shadow:var(--shadow);transition:transform .15s}.qk:hover{transform:translateY(-2px)}.qk.main{background:linear-gradient(135deg,#0f7a55,#0c5c41);color:#fff;border:0}
+.duegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-bottom:14px}
+.duerow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:8px 10px 8px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:12px}.duerow b{color:var(--bad)}.duerow button{background:var(--badbg);color:var(--bad);font-weight:700;font-size:12px;padding:6px 10px;border-radius:8px}
+.qbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.qk{gap:6px;padding:7px 13px;border-radius:999px;font-size:12.5px;box-shadow:none}.qk svg{width:16px;height:16px}
+.qbar{justify-content:center;gap:10px;margin:16px 0}.qk{flex:1 1 200px;max-width:250px;justify-content:center;gap:10px;padding:13px 16px;border-radius:16px;font-size:14.5px;box-shadow:var(--shadow)}.qk svg{width:24px;height:24px}.qk small{display:block;font-size:11px;font-weight:500;opacity:.7}
+.duebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}.dt{font-weight:800;font-size:12.5px;color:var(--bad)}.dc{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--badbg);font-size:12px;font-weight:700}.dc i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--bad);color:#fff;font-style:normal;font-size:11px}.dc b{color:var(--bad)}.dm{margin-left:auto;font-size:12px;font-weight:700;color:var(--mut)}
+.qbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.qk,.qk.main{--c:#0f7a55;position:relative;max-width:none;justify-content:flex-start;gap:12px;padding:14px 34px 14px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-bottom:3px solid var(--c);text-align:left}.qk:nth-child(2){--c:#d97706}.qk:nth-child(3){--c:#2563eb}.qk:nth-child(4){--c:#7c3aed}.qk svg{width:44px;height:44px;padding:11px;border-radius:14px;background:var(--c);color:#fff;flex:none}.qk::after{content:'›';position:absolute;right:14px;font-size:22px;color:var(--c)}.qk.main{background:linear-gradient(135deg,#0f7a55,#0b5a40);color:#fff;border-color:transparent}.qk.main svg{background:#c6f24e;color:#10241a}.qk.main::after{color:#c6f24e}.qk:hover{box-shadow:0 10px 22px rgba(10,60,40,.16)}
+@media(max-width:600px){.qbar{grid-template-columns:1fr 1fr;gap:8px}.qk,.qk.main{flex-direction:column;align-items:flex-start;padding:12px}.qk::after{top:8px}}
+.kpi{--c:#d1344b;position:relative;background:var(--card);border:1px solid var(--line);border-bottom:3px solid var(--c)}.kpi:nth-child(2){--c:#0f7a55}.kpi:nth-child(3){--c:#0e7490}.kpi i,.kpi:nth-child(n) i{width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}.kpi b,.kpi:nth-child(n) b{color:var(--c)}.kpi::after{content:'›';position:absolute;right:14px;top:8px;font-size:22px;color:var(--c)}body.dark .kpi:nth-child(n) b{color:var(--ink)}
+.kpi,.kpi:nth-child(n){display:grid!important;grid-template-columns:1fr auto!important;grid-template-areas:"l i" "v i"!important;align-items:center;justify-items:start;text-align:left!important;gap:4px 10px;padding:14px 16px;border:1px solid var(--line);border-bottom:2px solid var(--c);border-radius:18px;background:linear-gradient(110deg,var(--card) 20%,color-mix(in srgb,var(--c) 20%,var(--card)))}.kpi span{grid-area:l}.kpi b,.kpi:nth-child(n) b{grid-area:v;font-size:22px}.kpi i,.kpi:nth-child(n) i{grid-area:i;transform:rotate(6deg)}.kpi::after{content:none}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow);min-width:0}.dh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.dh .av{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800}.dh b{display:block}.dh small{color:var(--mut)}
+.d3{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:var(--bg);border-radius:12px;padding:8px 4px;margin:10px 0}.d3 small{display:block;font-size:10.5px;color:var(--mut)}.d3 b{font-size:15px}
+.db{display:flex;flex-wrap:wrap;gap:6px}.db button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;border-radius:10px;font-weight:700;font-size:12.5px}.db .p{background:#0f7a55;color:#fff}.db .p svg{width:16px;height:16px}.db .s{background:var(--okbg);color:var(--ok)}.db .n{flex:0 0 auto;padding:9px 11px}
+@media(max-width:600px){.qk,.qk.main{flex-direction:row;align-items:center;gap:8px;padding:10px}.qk svg{width:36px;height:36px;padding:8px;border-radius:11px}.qk::after{content:none}.qk span{font-size:13px;line-height:1.3}.qk small{display:none}.kpi i,.kpi:nth-child(n) i{width:28px;height:28px;border-radius:9px}.kpi span{font-size:11px}.kpi b,.kpi:nth-child(n) b{font-size:17px}.kpi,.kpi:nth-child(n){padding:10px 8px;gap:4px}}
+/* এক রঙের থিম: সবুজ, আর বাকির জন্য লাল */
+.qk:nth-child(n){--c:#0f7a55}.qk:nth-child(n):not(.main){border-bottom:1px solid var(--line)}.qk:not(.main) svg{background:var(--okbg);color:var(--ok)}.qk:not(.main)::after{color:var(--mut)}
+/* বাটনও হিসাব কার্ডের মতো */
+.qk:nth-child(n),.qk.main:nth-child(n){--c:#0f7a55;color:var(--ink);background:linear-gradient(110deg,var(--card) 20%,color-mix(in srgb,var(--c) 20%,var(--card)));border:1px solid var(--line);border-bottom:2px solid var(--c)}.qk:nth-child(2){--c:#d1344b}.qk:nth-child(4){--c:#0e7490}.qk:nth-child(n) svg,.qk.main:nth-child(n) svg{background:var(--c);color:#fff;transform:rotate(6deg)}.qk:nth-child(n)::after{color:var(--c)}
+.qk:nth-child(n):not(.main){border-bottom:2px solid var(--c)}.qk:nth-child(n):not(.main) svg{background:var(--c);color:#fff}.qk:nth-child(n):not(.main)::after{color:var(--c)}
+.dcard{border-top:3px solid var(--ok);transition:transform .15s,box-shadow .15s}.dcard.s2{border-top-color:var(--warn)}.dcard.s3{border-top-color:var(--bad)}.dcard:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(10,60,40,.14)}
+:has(>.dcard){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))!important;gap:12px}
+@media(max-width:600px){body:has(.dcard) #fab{display:none!important}}
+/* মাসের রিপোর্ট: mint কার্ড, আইকন আর হালকা রঙের ছোঁয়া */
+.rpt{background:linear-gradient(135deg,#f3fbe4,#dcf3e8);color:#0b2a1f;border:1px solid #bfe3cf;border-radius:22px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+.rpt h3{margin:0 0 12px;color:#0b2a1f;font-size:15px}.rpt .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rpt .rg button{position:relative;overflow:hidden;min-width:0;padding:12px;border-radius:16px;text-align:center;color:#0b2a1f;border:1px solid color-mix(in srgb,var(--c) 18%,#fff);background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--c) 16%,transparent) 0 46px,transparent 47px),linear-gradient(160deg,#fff 40%,color-mix(in srgb,var(--c) 9%,#fff));box-shadow:0 8px 18px color-mix(in srgb,var(--c) 16%,transparent)}
+.rpt i{width:38px;height:38px;margin:0 auto 6px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:0 5px 12px color-mix(in srgb,var(--c) 35%,transparent)}
+.rpt i svg,.rpt .go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.rpt span{display:block;font-size:12.5px;color:#4b6358}.rpt b{display:block;font-size:26px;color:var(--c)}
+.rpt .go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#0b2a1f,#0f7a55);color:#d4fc6a;font-weight:800;font-size:15px}
+.rpt .rg button{background:#fff;border:0;border-top:4px solid var(--c);border-radius:14px}
+.rpt i{width:46px;height:46px;border-radius:50%;font-style:normal;font-size:23px;background:color-mix(in srgb,var(--c) 10%,#fff);border:2px dashed color-mix(in srgb,var(--c) 55%,#fff);box-shadow:none}
+.rpt .rg button{background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--c) 30%,transparent) 0 54px,transparent 55px),radial-gradient(circle at 0 100%,color-mix(in srgb,var(--c) 18%,transparent) 0 44px,transparent 45px),linear-gradient(160deg,#fff 30%,color-mix(in srgb,var(--c) 14%,#fff));box-shadow:0 10px 20px color-mix(in srgb,var(--c) 24%,transparent)}
+.rpt i{background:#fff}
+body.dark .rpt{background:linear-gradient(135deg,#14261e,#10301f);border-color:#26483a}body.dark .rpt h3{color:#e8f5ee}body.dark .rpt .rg button{background:#0f1c16;border-color:#26483a;color:#e8f5ee}body.dark .rpt span{color:#9fb8ab}body.dark .rpt .rg b{color:#e8f5ee}
+@media(max-width:600px){.rpt i{width:36px;height:36px;font-size:18px}.rpt{padding:14px}.rpt .rg{gap:6px}.rpt .rg button{padding:10px 4px}.rpt i{width:32px;height:32px}.rpt b{font-size:18px}.rpt span{font-size:11px}}
+.rpt{padding:12px 14px}.rpt h3{margin-bottom:8px;font-size:14px}
+.rpt .rg button{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:12px;text-align:left;padding:8px 10px;border-top-width:3px}
+.rpt .rg i{grid-row:span 2;width:40px;height:40px;margin:0;font-size:20px}.rpt .rg b{font-size:21px;line-height:1.2}
+.rpt .go{margin-top:8px;padding:8px;font-size:13.5px}
+@media(max-width:600px){.rpt{padding:10px}.rpt .rg button{grid-template-columns:1fr;justify-content:stretch;text-align:center;padding:7px 3px}.rpt .rg i{grid-row:auto;width:30px;height:30px;font-size:15px;margin:0 auto 2px}.rpt .rg b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -367,7 +413,7 @@ function ledger(){
   return LC;
 }
 function acc(id){return ledger()[id]||{items:[],open:[],due:0,advance:0,paid:0,charged:0}}
-function paidOn(date,driverId){return sum(D.payments.filter(function(p){return p.date===date&&p.driverId===driverId&&p.kind!=='waive'}),'amount')}
+function paidOn(date,driverId){return sum(D.payments.filter(function(p){return p.date===date&&p.driverId===driverId&&p.kind!=='waive'&&!isOld(p)}),'amount')}
 /* একটা মাসের যোগফল; key দিয়ে অটো বা ড্রাইভার আলাদা */
 function stats(prefix,key,id){
   var f=function(x){return x.date&&x.date.indexOf(prefix)===0&&(!key||x[key]===id)};
@@ -429,7 +475,7 @@ function dutyCard(a,date){
   return card(photo('a_'+a.id,ic('auto')),esc(a.code)+' · '+esc(v.id?v.name:T('ড্রাইভার নেই','No driver')),
     T('ধার্য ','Charge ')+tk(r?r.amount:0)+(a.garageId?' · '+esc(gar(a.garageId).name):''),
     tk(due)+'<br><small>'+T('মোট বাকি','total due')+'</small>',
-    (v.id?sm(T('জমা নিন','Receive'),'payForm(\''+v.id+'\',\''+a.id+'\')','x'):'')+(admin()&&r?sm(T('আজ বন্ধ / টাকা বদল','Off / edit'),'dutyForm(\''+r.id+'\')'):'')+gps(a),
+    (v.id?sm(T('জমা নিন','Receive'),'payForm(\''+v.id+'\',\''+a.id+'\')','x'):'')+(admin()&&r?sm(T('আজ বন্ধ / টাকা বদল','Off / edit'),'dutyForm(\''+r.id+'\')'):'')+(v.id?sm('🕘 '+T('হিস্টরি','History'),'hist(\''+v.id+'\')'):'')+gps(a),
     state+(r&&r.note?tag(esc(r.note)):''),!r||!r.amount?2:got>=r.amount?1:3);
 }
 function chart(months){
@@ -461,15 +507,15 @@ function plCard(){
     '<div class="stats">'+stat('cash',T('জমা','Joma'),tk(s.got),'ok')+stat('wallet',T('খরচ','Cost'),tk(s.cost),'warn')+stat('chart',s.profit<0?T('ক্ষতি','Loss'):T('লাভ','Profit'),tk(Math.abs(s.profit)),s.profit<0?'bad':'ok')+'</div></div>';
 }
 VIEW.dash=function(){
-  var t=D.today,m=t.slice(0,7),s=stats(m),charge=sum(D.duty.filter(function(d){return d.date===t}),'amount'),got=sum(D.payments.filter(function(p){return p.date===t&&p.kind!=='waive'}),'amount');
+  var t=D.today,m=t.slice(0,7),s=stats(m),charge=sum(D.duty.filter(function(d){return d.date===t}),'amount'),got=sum(D.payments.filter(function(p){return p.date===t&&p.kind!=='waive'&&!isOld(p)}),'amount');
   var totalDue=sum(Object.keys(ledger()),function(k){return LC[k].due}),months=[5,4,3,2,1,0].map(function(n){return addMonth(m,-n)});
   if(!D.autos.length)return '<div class="card"><h3>'+T('শুরু করুন','Get started')+'</h3><p>'+T('১) ড্রাইভার যোগ করুন  ২) সেটিংস থেকে গ্যারেজ যোগ করুন  ৩) অটো যোগ করে ড্রাইভার বসান','1) Add drivers 2) Add a garage in Settings 3) Add autos and assign drivers')+'</p><div class="acts">'+(admin()?sm(T('ড্রাইভার যোগ','Add driver'),'drvForm()','x')+sm(T('গ্যারেজ যোগ','Add garage'),'garForm()')+sm(T('অটো যোগ','Add auto'),'autoForm()'):'')+'</div></div>';
   var recent=D.payments.slice(-5).reverse().map(function(p){return '<div class="f-row"><span><b>'+esc(drv(p.driverId).name)+'</b><br><small>'+dname(p.date)+' · '+T('নিয়েছে: ','by ')+esc(p.by)+'</small></span><b>'+tk(p.amount)+'</b></div>'}).join('');
-  var c=[0,0,0];D.duty.filter(function(d){return d.date===t&&d.amount>0}).forEach(function(d){var g=sum(D.payments.filter(function(p){return p.date===t&&p.driverId===d.driverId}),'amount');c[g>=d.amount?0:g>0?1:2]++});
+  var c=[0,0,0];D.duty.filter(function(d){return d.date===t&&d.amount>0}).forEach(function(d){var g=paidOn(t,d.driverId),need=Math.max(0,d.amount-waived(t,d.driverId));c[g>=need?0:g>0?1:2]++});
   var kpi=function(icon,tone,l,v,to){return '<button class="kpi '+tone+'" onclick="go(\''+to+'\')"><i>'+ic(icon)+'</i><span>'+l+'</span><b>'+v+'</b></button>'};
   var prev=range(months[4]+'-01',months[4]+t.slice(7));
   return '<div class="hero focus"><div class="info"><span>'+T('আজকের জমা',"Today's joma")+'</span><b>'+tk(got)+' <small>/ '+tk(charge)+'</small></b><div class="bar"><i style="width:'+Math.min(100,charge?got/charge*100:0)+'%"></i></div><div class="pills"><span>✅ '+T('পুরো দিয়েছে ','Paid ')+c[0]+'</span><span>🟡 '+T('আংশিক ','Partial ')+c[1]+'</span><span>🔴 '+T('দেয়নি ','Unpaid ')+c[2]+'</span></div></div><div class="ring" style="background:conic-gradient(#c6f250 '+(charge?Math.min(100,got/charge*100):0)+'%,rgba(255,255,255,.14) 0)"><div><b>'+(charge?Math.round(got/charge*100):0)+'%</b><small>'+T('আদায়','Collected')+'</small></div></div></div>'+
-  '<div class="kpis k3">'+kpi('due','red',T('মোট বাকি','Total due'),tk(totalDue),'due')+kpi('cash','green',T('এই মাসে জমা','Month joma'),tk(s.got),'joma')+kpi('chart','blue',T('এই মাসে লাভ','Profit'),tk(s.profit),'reports')+'</div>'+
+  '<div class="rpt"><h3>'+mname(m)+T(' এর রিপোর্ট',' report')+'</h3><div class="rg">'+[['due','🧾','#c0455a',T('মোট বাকি','Total due'),totalDue],['joma','💰','#0f7a55',T('মাসে জমা','Month joma'),s.got],['reports','📈','#a86a0b',T('মাসে লাভ','Profit'),s.profit]].map(function(r){return '<button onclick="go(\''+r[0]+'\')" style="--c:'+r[2]+'"><i>'+r[1]+'</i><span>'+r[3]+'</span><b>'+tk(r[4])+'</b></button>'}).join('')+'</div>'+(D.me.role==='admin'?'<button class="go" onclick="go(\'reports\')">'+ic('chart')+T('রিপোর্ট দেখুন','View report')+'</button>':'')+'</div>'+
   '<h3 class="sec">'+T('আজ কার কাছে কোন অটো',"Today's autos")+'</h3><div class="list">'+D.autos.map(function(a){return dutyCard(a,t)}).join('')+'</div>'+
   '<div class="two" style="margin-top:14px"><div class="card"><h3>'+T('গত ৬ মাস','Last 6 months')+'</h3>'+areaChart(months)+'</div><div class="card" style="margin:0"><h3>'+T('সাম্প্রতিক জমা','Recent')+'</h3>'+(recent||empty(T('এখনো জমা নেই','Nothing yet')))+'</div></div>';
 };
@@ -632,14 +678,14 @@ function payForm(driverId,autoId){
   var v=driverId||(D.autos.filter(function(a){return a.driverId})[0]||{}).driverId||D.drivers[0].id,req=rid(),date=page==='joma'?day:D.today;
   var autoOf=function(d){return (D.autos.filter(function(a){return a.driverId===d})[0]||{id:''}).id};
   var suggest=function(d){var r=D.duty.filter(function(x){return x.driverId===d&&x.date===date})[0];return r&&r.amount?r.amount:''};
-  form(T('জমা নিন','Receive joma'),[['driverId',T('ড্রাইভার','Driver'),drvOpts(undefined,v),v],['autoId',T('অটো','Auto'),autoOpts('—'),autoId||autoOf(v)],['amount',T('টাকা','Amount'),'number',suggest(v)],['date',T('তারিখ','Date'),'date',date],['method',T('মাধ্যম','Method'),METHODS,'Cash'],['kind',T('ধরন','Type'),admin()?[['joma',T('জমা','Payment')],['waive',T('মাফ (বাকি কমবে)','Waive')]]:[['joma',T('জমা','Payment')]],'joma'],['note',T('নোট','Note'),'text']],function(x){
-    x.requestId=req;mutate('save',['payments',x],T('জমা হয়েছে','Saved'),function(d){receipt(d.savedId)});
+  form(T('জমা নিন','Receive joma'),[['driverId',T('ড্রাইভার','Driver'),drvOpts(undefined,v),v],['autoId',T('অটো','Auto'),autoOpts('—'),autoId||autoOf(v)],['amount',T('টাকা','Amount'),'number',suggest(v)],['date',T('তারিখ','Date'),'date',date],['method',T('মাধ্যম','Method'),METHODS,'Cash'],['kind',T('ধরন','Type'),admin()?[['joma',T('জমা','Payment')],['old',T('বকেয়া আদায়','Old due')],['waive',T('মাফ (বাকি কমবে)','Waive')]]:[['joma',T('জমা','Payment')],['old',T('বকেয়া আদায়','Old due')]],'joma'],['note',T('নোট','Note'),'text']],function(x){
+    x.requestId=req;typeNote(x);mutate('save',['payments',x],T('জমা হয়েছে','Saved'),function(d){receipt(d.savedId)});
   });
   var info=document.createElement('div');info.className='w';$('f').insertBefore(info,$('f').firstChild);
   var show=function(){info.innerHTML=tag(T('মোট বাকি: ','Total due: ')+tk(acc($('f_driverId').value).due),'bad')+' '+[500,1000,350].map(function(n){return '<button type="button" class="btn sm alt" onclick="$(\'f_amount\').value='+n+'">'+n+'</button>'}).join(' ')+' <button type="button" class="btn sm alt" onclick="$(\'f_amount\').value=acc($(\'f_driverId\').value).due">'+T('সব বাকি','All due')+'</button>'};
   $('f_driverId').onchange=function(){$('f_autoId').value=autoOf(this.value);$('f_amount').value=suggest(this.value);show()};show();
 }
-function payEdit(id){var p=find('payments',id);form(T('জমা এডিট','Edit payment'),[['driverId',T('ড্রাইভার','Driver'),drvOpts(undefined,p.driverId),p.driverId],['amount',T('টাকা','Amount'),'number',p.amount],['date',T('তারিখ','Date'),'date',p.date],['autoId',T('অটো','Auto'),autoOpts('—'),p.autoId],['method',T('মাধ্যম','Method'),METHODS,p.method],['kind',T('ধরন','Type'),[['joma',T('জমা','Payment')],['waive',T('মাফ','Waive')]],p.kind],['note',T('নোট','Note'),'text',p.note]],function(v){saveRec('payments',v,p)})}
+function payEdit(id){var p=find('payments',id);form(T('জমা এডিট','Edit payment'),[['driverId',T('ড্রাইভার','Driver'),drvOpts(undefined,p.driverId),p.driverId],['amount',T('টাকা','Amount'),'number',p.amount],['date',T('তারিখ','Date'),'date',p.date],['autoId',T('অটো','Auto'),autoOpts('—'),p.autoId],['method',T('মাধ্যম','Method'),METHODS,p.method],['kind',T('ধরন','Type'),[['joma',T('জমা','Payment')],['old',T('বকেয়া আদায়','Old due')],['waive',T('মাফ','Waive')]],isOld(p)?'old':p.kind],['note',T('নোট','Note'),'text',p.note]],function(v){typeNote(v);saveRec('payments',v,p)})}
 function dutyForm(id){var r=find('duty',id);form(auto(r.autoId).code+' · '+dname(r.date),[['amount',T('এই দিনের ধার্য (বন্ধ থাকলে 0)','Charge (0 = off)'),'number',r.amount],['note',T('কারণ (যেমন: গ্যারেজে, অসুস্থ)','Reason'),'text',r.note]],function(v){saveRec('duty',v,r)})}
 function autoForm(id){
   var a=id?auto(id):{};
@@ -707,32 +753,53 @@ google.script.run.withSuccessHandler(function(b){brand(b.company,b.logo)}).getBr
 resume();
 /* দৈনিক রিপোর্ট ও রেড অ্যালার্ট */
 function redList(){var lim=2*(Number(D.settings.rate)||500);return D.drivers.filter(function(v){return acc(v.id).due>=lim}).sort(function(a,b){return acc(b.id).due-acc(a.id).due})}
-function redBox(){var l=redList();if(!l.length)return '';return '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0"><b style="color:var(--bad)">🚨 '+T('বেশি বাকি','High due')+'</b>'+l.map(function(v){return '<button onclick="go(\'due\')" style="padding:6px 12px;border-radius:999px;background:var(--badbg);color:var(--bad);font-weight:700">'+esc(v.name)+' · '+tk(acc(v.id).due)+'</button>'}).join('')+'</div>'}
+function waived(d,id){return sum(D.payments.filter(function(p){return p.date===d&&p.driverId===id&&p.kind==='waive'}),'amount')}
+// ধরন 'বকেয়া আদায়' হলে server-এ joma হিসেবেই যায়, চিহ্নটা নোটে থাকে
+function typeNote(x){var n=String(x.note||'').replace(/^বকেয়া( আদায়)?[ :-]*/,'');if(x.kind==='old'){x.kind='joma';n='বকেয়া আদায়'+(n?' - '+n:'')}x.note=n}
+function isOld(p){return String(p.note||'').indexOf('বকেয়া')===0}
+function oldDue(id){var t=sum(D.duty.filter(function(x){return x.driverId===id&&x.date===D.today}),'amount');return Math.max(0,acc(id).due-Math.max(0,t-paidOn(D.today,id)))}
+function oldForm(id){var l=D.drivers.filter(function(v){return oldDue(v.id)>0});if(!l.length)return toast(T('কোনো বকেয়া নেই','No old due'));id=id||l[0].id;payForm(id);$('f_amount').value=oldDue(id);$('f_kind').value='old';var f=$('f_driverId').onchange;$('f_driverId').onchange=function(){f.call(this);$('f_amount').value=oldDue(this.value)}}
+function hist(id){var l=D.payments.filter(function(p){return p.driverId===id}).sort(function(a,b){return a.date<b.date?1:-1});
+  openSheet(esc(drv(id).name)+' · '+T('জমার হিস্টরি','History'),'<p style="margin-bottom:10px;font-weight:700;color:var(--bad)">'+T('মোট বাকি: ','Total due: ')+tk(acc(id).due)+'</p>'+(l.length?l.map(function(p){return '<div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)"><span>'+dname(p.date)+'<br><small>'+(p.kind==='waive'?T('মাফ','Waived'):isOld(p)?T('বকেয়া আদায়','Old due'):T('জমা','Joma'))+'</small></span><b style="color:var(--ok)">'+tk(p.amount)+'</b></div>'}).join(''):empty(T('এখনো জমা নেই','No payments'))))}
+function redBox(){var l=redList();if(!l.length)return '';var take=D.me.role!=='driver';return '<h3 class="sec">🚨 '+T('বেশি বাকি','High due')+'</h3><div class="duegrid">'+l.map(function(v){return '<div class="duerow"><span>'+esc(v.name)+'</span><b>'+tk(acc(v.id).due)+'</b>'+(take&&oldDue(v.id)?'<button onclick="oldForm(\''+esc(v.id)+'\')">'+T('বকেয়া নিন','Collect')+'</button>':'')+'</div>'}).join('')+'</div>'}
+function quick(){if(D.me.role==='driver')return '';var q=function(on,i,t,s,c){return '<button class="qk '+(c||'')+'" onclick="'+on+'">'+ic(i)+'<span>'+t+'<small>'+s+'</small></span></button>'};return '<div class="qbar">'+q('payForm()','plus',T('আজকের জমা নিন','Receive joma'),T('ড্রাইভারের টাকা লিখুন','Enter payment'),'main')+q('oldForm()','wallet',T('বকেয়া টাকা নিন','Collect old due'),T('পুরোনো বাকি আদায়','Past dues'))+q("go('joma')",'cash',T('জমার হিস্টরি','Joma history'),T('তারিখ অনুযায়ী দেখুন','By date'))+(D.me.role==='admin'?q("go('reports')",'chart',T('রিপোর্ট','Report'),T('মাস ও দিনের হিসাব','Monthly, daily')):'')+'</div>'}
 function monthReport(){
   var inM=function(x){return x.date.indexOf(month)===0},duty=D.duty.filter(inM),pay=D.payments.filter(function(p){return inM(p)&&p.kind!=='waive'});
-  var dates={};duty.concat(pay).forEach(function(x){dates[x.date]=1});dates=Object.keys(dates).sort().reverse();
+  var y=+month.slice(0,4),m=+month.slice(5,7),last=month===D.today.slice(0,7)?+D.today.slice(8,10):month>D.today.slice(0,7)?0:new Date(y,m,0).getDate(),dates=[];for(var n=last;n>0;n--)dates.push(month+'-'+(n<10?'0':'')+n);
   var drivers=D.drivers.filter(function(v){return duty.concat(pay).some(function(x){return x.driverId===v.id})});
   if(!drivers.length)return '<h3 class="sec">📅 '+T('দিন অনুযায়ী জমা','Daily joma')+'</h3><div class="card">'+empty(T('এই মাসের হিসাব নেই','No data'))+'</div>';
   var at=function(list,id,d){return sum(list.filter(function(x){return x.driverId===id&&x.date===d}),'amount')};
   var cell=function(x,style){return '<td style="padding:8px 6px;border-top:1px solid var(--line);white-space:nowrap;text-align:right;'+(style||'')+'">'+x+'</td>'};
   var head=function(first,cols){return '<tr><th style="text-align:left;padding:6px">'+first+'</th>'+cols.map(function(c){return '<th style="text-align:right;padding:6px">'+c+'</th>'}).join('')+'</tr>'};
   var table=function(rows){return '<div class="card" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">'+rows+'</table></div>'};
-  var stats=drivers.map(function(v){var r={v:v,miss:0,less:0,got:0,short:0};dates.forEach(function(d){var w=at(duty,v.id,d),g=at(pay,v.id,d);r.got+=g;if(w>g){r.short+=w-g;if(g)r.less++;else r.miss++}});return r}).sort(function(a,b){return b.miss-a.miss||b.less-a.less||b.short-a.short});
-  return '<h3 class="sec">⚠️ '+T('কে ঘন ঘন বাকি রাখে','Who misses often')+'</h3>'+table(head(T('ড্রাইভার','Driver'),[T('দেয়নি (দিন)','Missed'),T('কম (দিন)','Partial'),T('মোট দিল','Paid'),T('মোট কম','Short')])+stats.map(function(r){return '<tr'+(r.miss>=3?' style="background:var(--badbg)"':'')+'>'+cell(esc(r.v.name),'text-align:left')+cell(r.miss,r.miss?'color:var(--bad);font-weight:700':'')+cell(r.less)+cell(tk(r.got),'color:var(--ok)')+cell(tk(r.short))+'</tr>'}).join(''))+
-  '<h3 class="sec">📅 '+T('দিন অনুযায়ী জমা','Daily joma')+'</h3>'+table(head(T('তারিখ','Date'),drivers.map(function(v){return esc(v.name)}).concat(T('মোট','Total')))+dates.map(function(d){return '<tr>'+cell(dname(d),'text-align:left')+drivers.map(function(v){var w=at(duty,v.id,d),g=at(pay,v.id,d);return cell(w||g?tk(g):'—',w>g?'color:var(--bad);font-weight:700':'color:var(--ok)')}).join('')+cell(tk(sum(pay.filter(function(p){return p.date===d}),'amount')),'font-weight:700')+'</tr>'}).join(''));
+  var stats=drivers.map(function(v){var r={v:v,full:0,miss:0,less:0,got:0,short:0};dates.forEach(function(d){var w=Math.max(0,at(duty,v.id,d)-waived(d,v.id)),g=at(pay.filter(function(p){return !isOld(p)}),v.id,d);r.got+=at(pay,v.id,d);if(w&&g>=w)r.full++;if(w>g){r.short+=w-g;if(g)r.less++;else r.miss++}});return r}).sort(function(a,b){return b.miss-a.miss||b.less-a.less||b.short-a.short});
+  return '<h3 class="sec">⚠️ '+T('কে ঘন ঘন বাকি রাখে','Who misses often')+'</h3>'+table(head(T('ড্রাইভার','Driver'),[T('পুরো দিল (দিন)','Full'),T('দেয়নি (দিন)','Missed'),T('কম (দিন)','Partial'),T('মোট দিল','Paid'),T('মোট কম','Short')])+stats.map(function(r){return '<tr'+(r.miss>=3?' style="background:var(--badbg)"':'')+'>'+cell(esc(r.v.name),'text-align:left')+cell(r.full)+cell(r.miss,r.miss?'color:var(--bad);font-weight:700':'')+cell(r.less)+cell(tk(r.got),'color:var(--ok)')+cell(tk(r.short))+'</tr>'}).join(''))+
+  '<h3 class="sec">📅 '+T('দিন অনুযায়ী জমা','Daily joma')+'</h3>'+table(head(T('তারিখ','Date'),drivers.map(function(v){return esc(v.name)}).concat(T('মোট','Total')))+dates.map(function(d){return '<tr>'+cell(dname(d),'text-align:left')+drivers.map(function(v){var w=Math.max(0,at(duty,v.id,d)-waived(d,v.id)),g=at(pay,v.id,d);return cell(w||g?tk(g):'—',w>paidOn(d,v.id)?'color:var(--bad);font-weight:700':'color:var(--ok)')}).join('')+cell(tk(sum(pay.filter(function(p){return p.date===d}),'amount')),'font-weight:700')+'</tr>'}).join(''));
 }
 function dayReport(){
   var red=redList().map(function(v){return v.id});
   var rows=D.drivers.map(function(v){
-    var want=sum(D.duty.filter(function(x){return x.date===day&&x.driverId===v.id}),'amount');
-    var got=sum(D.payments.filter(function(p){return p.date===day&&p.driverId===v.id&&p.kind!=='waive'}),'amount');
+    var want=Math.max(0,sum(D.duty.filter(function(x){return x.date===day&&x.driverId===v.id}),'amount')-waived(day,v.id));
+    var got=paidOn(day,v.id);
     return {v:v,want:want,got:got,short:Math.max(0,want-got)};
   }).filter(function(r){return r.want||r.got}).sort(function(a,b){return b.got-a.got||a.short-b.short});
   var td=function(x,c,left){return '<td style="padding:9px 6px;border-top:1px solid var(--line);text-align:'+(left?'left':'right')+(c?';font-weight:700;color:var(--'+c+')':'')+'">'+x+'</td>'};
   return '<h3 class="sec">📋 '+T('দৈনিক রিপোর্ট','Daily report')+' · '+dname(day)+'</h3><div class="card" style="overflow-x:auto">'+(rows.length?'<table style="width:100%;border-collapse:collapse"><tr>'+[T('ড্রাইভার','Driver'),T('ধার্য','Due'),T('দিল','Paid'),T('কম','Short')].map(function(t,i){return '<th style="padding:6px;text-align:'+(i?'right':'left')+'">'+t+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr'+(red.indexOf(r.v.id)>-1?' style="background:var(--badbg)"':'')+'>'+td((red.indexOf(r.v.id)>-1?'🚨 ':'')+esc(r.v.name),'',1)+td(tk(r.want))+td(tk(r.got),'ok')+td(tk(r.short),r.short?'bad':'')+'</tr>'}).join('')+'<tr>'+td('<b>'+T('মোট','Total')+'</b>','',1)+td('<b>'+tk(sum(rows,'want'))+'</b>')+td(tk(sum(rows,'got')),'ok')+td(tk(sum(rows,'short')),'bad')+'</tr></table>':empty(T('এই দিনের হিসাব নেই','No data')))+'</div>';
 }
-var baseDash=VIEW.dash;VIEW.dash=function(){var s=baseDash(),i=s.indexOf('<h3');return i<0?s+redBox():s.slice(0,i)+redBox()+s.slice(i)};
+var baseDash=VIEW.dash;VIEW.dash=function(){var s=baseDash(),i=s.indexOf('<h3 class="sec">'),x=quick()+redBox();return i<0?s+x:s.slice(0,i)+x+s.slice(i)};
 var baseJoma=VIEW.joma;VIEW.joma=function(){return baseJoma()+dayReport()};
+/* ড্যাশবোর্ডের ড্রাইভার কার্ড */
+var baseDuty=dutyCard;dutyCard=function(a,date){
+  if(page!=='dash')return baseDuty(a,date);
+  var r=find('duty',a.id+'_'+date),v=drv(r?r.driverId:a.driverId),due=v.id?acc(v.id).due:0,got=v.id?paidOn(date,v.id):0,need=r?r.amount:0;
+  var st=!v.id?[T('ড্রাইভার নেই','No driver'),'warn',2]:!need?[T('আজ জমা নেই','No charge'),'warn',2]:got>=need?[T('জমা দিয়েছে ','Paid ')+tk(got),'ok',1]:got>0?[T('আংশিক ','Part ')+tk(got),'warn',2]:due>0?[T('জমা দেয়নি','Not paid'),'bad',3]:[T('অগ্রিম থেকে কাটা','From advance'),'ok',1];
+  var cell=function(l,x,c){return '<div><small>'+l+'</small><b'+(c?' style="color:var(--'+c+')"':'')+'>'+x+'</b></div>'};
+  var btn=function(c,fn,l){return '<button class="'+c+'" onclick="'+fn+'">'+l+'</button>'},id=esc(v.id||'');
+  return '<div class="dcard s'+st[2]+'"><div class="dh"><div class="av c'+st[2]+'">'+(v.id?esc(v.name.charAt(0)):ic('auto'))+'</div><div><b>'+esc(v.id?v.name:T('ড্রাইভার নেই','No driver'))+'</b><small>'+esc(a.code)+'</small></div></div>'+tag(st[0],st[1])+
+    '<div class="d3">'+cell('📌 '+T('ধার্য','Charge'),tk(need))+cell('💵 '+T('জমা','Paid'),tk(got))+cell('⏳ '+T('মোট বাকি','Due'),tk(due),due?'bad':'')+'</div><div class="db">'+
+    (v.id?btn('p','payForm(\''+id+'\',\''+esc(a.id)+'\')',ic('cash')+T('জমা নিন','Receive'))+(D.me.role!=='driver'&&oldDue(v.id)?btn('s','oldForm(\''+id+'\')',T('বকেয়া নিন','Old due')):''):'')+
+    (admin()&&r?btn('s n','dutyForm(\''+esc(r.id)+'\')',T('বদল','Edit')):'')+(v.id?btn('s n','hist(\''+id+'\')','🕘'):'')+'</div></div>';
+};
 var baseReports=VIEW.reports;VIEW.reports=function(){var s=baseReports(),i=s.indexOf('<div class="card');return (i<0?s+monthReport():s.slice(0,i)+monthReport()+s.slice(i))+plCard()};
 </script>
 </body>
