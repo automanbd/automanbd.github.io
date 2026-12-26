@@ -273,6 +273,51 @@ body.dark .rpt{background:linear-gradient(135deg,#14261e,#10301f);border-color:#
 .rpt .rg i{grid-row:span 2;width:40px;height:40px;margin:0;font-size:20px}.rpt .rg b{font-size:21px;line-height:1.2}
 .rpt .go{margin-top:8px;padding:8px;font-size:13.5px}
 @media(max-width:600px){.rpt{padding:10px}.rpt .rg button{grid-template-columns:1fr;justify-content:stretch;text-align:center;padding:7px 3px}.rpt .rg i{grid-row:auto;width:30px;height:30px;font-size:15px;margin:0 auto 2px}.rpt .rg b{font-size:16px}}
+
+/* ===== alignment + card design (v3) ===== */
+html body main{max-width:none}
+html body main .hero.focus,html body .rpt,html body .qbar,html body .duegrid,html body .kpis,html body .stats{width:100%;margin:0 0 14px}
+html body h3.sec{margin:18px 0 10px}
+html body .rpt .rg{gap:12px;align-items:stretch}
+html body .rpt .rg button{display:grid;grid-template-columns:auto minmax(0,1fr);justify-content:stretch;text-align:left;column-gap:12px;padding:12px 16px;height:100%}
+html body .qbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html body .qbar .qk{width:100%;max-width:none;min-width:0;height:100%}
+html body .qk span{min-width:0;line-height:1.35}
+html body .duegrid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+html body .duerow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* stat / kpi cards */
+html body .stat,html body .kpi{--c:#0f7a55;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:16px;background:linear-gradient(150deg,var(--card) 45%,color-mix(in srgb,var(--c) 13%,var(--card)));min-width:0}
+html body .stat:nth-child(2),html body .kpi.red{--c:#d1344b}
+html body .stat:nth-child(3),html body .kpi.amber{--c:#b7750c}
+html body .stat:nth-child(4){--c:#12708f}
+html body .kpi.green{--c:#0f7a55}
+html body .stat .si,html body .kpi i{background:var(--c);color:#fff}
+html body .stat div{min-width:0}
+html body .stat b,html body .kpi b{overflow-wrap:anywhere}
+/* list cards: joma, due, autos, drivers, expenses, cases */
+html body #list.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;background:none;border:0;box-shadow:none;overflow:visible;align-items:stretch}
+html body #list.list .item{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:3px solid #0f7a55;border-radius:16px;box-shadow:var(--shadow);padding:14px;margin:0;min-width:0}
+html body #list.list .item:has(.tag.bad){border-top-color:#d1344b}
+html body #list.list .item:has(.tag.warn){border-top-color:#b7750c}
+html body #list.list .item .top{display:flex;align-items:flex-start;gap:10px}
+html body #list.list .item .mid{flex:1;min-width:0;overflow-wrap:anywhere}
+html body #list.list .item .amt{margin-left:auto;text-align:right;white-space:nowrap}
+html body #list.list .item .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding:12px 0 0}
+html body #list.list .item .acts .btn{flex:1 1 auto;justify-content:center}
+html body #list.list>.empty{grid-column:1/-1}
+html body .card{border-radius:16px;min-width:0}
+@media(max-width:800px){
+html body .qbar,html body .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body .kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body .stats>.stat:last-child:nth-child(odd){grid-column:1/-1}
+html body .stat{padding:10px;gap:8px}
+html body .stat .si{width:34px;height:34px}
+html body .stat b{font-size:18px}
+html body .rpt .rg{gap:6px}
+html body .rpt .rg button{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:8px 4px}
+html body .duegrid{grid-template-columns:minmax(0,1fr);gap:8px}
+}
 </style>
 </head>
 <body>
