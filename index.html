@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#0c231b">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Auto Garage</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
@@ -254,7 +254,7 @@ html body aside nav button{font-weight:700;font-size:15.5px;color:#e0ede6}
 .qk:nth-child(n):not(.main){border-bottom:2px solid var(--c)}.qk:nth-child(n):not(.main) svg{background:var(--c);color:#fff}.qk:nth-child(n):not(.main)::after{color:var(--c)}
 .dcard{border-top:3px solid var(--ok);transition:transform .15s,box-shadow .15s}.dcard.s2{border-top-color:var(--warn)}.dcard.s3{border-top-color:var(--bad)}.dcard:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(10,60,40,.14)}
 :has(>.dcard){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))!important;gap:12px}
-@media(max-width:600px){body:has(.dcard) #fab{display:none!important}}
+@media(max-width:600px){body:has(.dcard.s1,.dcard.s2) #fab{display:none!important}}
 /* মাসের রিপোর্ট: mint কার্ড, আইকন আর হালকা রঙের ছোঁয়া */
 .rpt{background:linear-gradient(135deg,#f3fbe4,#dcf3e8);color:#0b2a1f;border:1px solid #bfe3cf;border-radius:22px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
 .rpt h3{margin:0 0 12px;color:#0b2a1f;font-size:15px}.rpt .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -319,6 +319,39 @@ html body .rpt .rg{gap:6px}
 html body .rpt .rg button{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:8px 4px}
 html body .duegrid{grid-template-columns:minmax(0,1fr);gap:8px}
 }
+
+/* ===== v4: সব পেজ এক রকম ===== */
+html body #list.list .item{align-items:stretch}
+html body #list.list .item .top{flex:0 0 auto;width:100%}
+html body #list.list .item .acts .btn{flex:1 1 0}
+html body .btn.sm{text-decoration:none}a.btn{text-decoration:none}
+html body .xc{--c:#0f7a55;--cbg:var(--okbg);display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:18px;padding:14px;box-shadow:var(--shadow);min-width:0}
+html body .xc.t-bad{--c:#d1344b;--cbg:var(--badbg)}html body .xc.t-warn{--c:#b7750c;--cbg:var(--warnbg)}
+html body #list.list{align-items:stretch}
+.xh{display:flex;align-items:center;gap:11px}.xav{width:46px;height:46px;border-radius:50%;background:var(--cbg);color:var(--c);display:grid;place-items:center;flex:none;overflow:hidden;font-weight:800;font-size:18px}
+.xt{flex:1;min-width:0}.xt b,.xt small{display:block;overflow-wrap:anywhere}.xt b{font-size:16px}.xt small{color:var(--mut);font-size:12.5px}
+.xm{font-size:19px;white-space:nowrap;align-self:flex-start}.xh .tag{align-self:flex-start}
+.xi{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px}.xc .d3{margin:0}.xc>.tag{align-self:flex-start}
+.xn{font-size:13.5px;background:var(--bg);border-radius:10px;padding:7px 10px}.xf{font-size:12px;color:var(--mut)}
+.xa{display:flex;gap:8px;margin-top:auto;padding-top:4px}.xa .btn{flex:1 1 0;min-width:0}
+html body .stats.s3x{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bd{margin-bottom:14px}.bdr{display:grid;grid-template-columns:minmax(90px,180px) 1fr auto 40px;align-items:center;gap:12px;padding:5px 0}.bdr .meter{margin:0;height:8px}.bdr .meter i{background:#0f7a55}.bdr b{text-align:right}.bdr small{color:var(--mut);text-align:right}
+.note{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;color:var(--mut);margin-bottom:14px}
+.rtabs{display:flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow-x:auto}.rtabs button{flex:1 0 auto;padding:9px 14px;border-radius:10px;white-space:nowrap}.rtabs button.on{background:var(--pri);color:#fff}
+.rs{display:none}.rs.on{display:block}.rs>h3.sec:first-child{margin-top:0}
+.rs .card{margin-bottom:14px}.rs td,.rs th{white-space:nowrap}.rs th:first-child,.rs td:first-child{position:sticky;left:0;background:var(--card)}
+.rs thead th,.rs tr:first-child th{border-bottom:2px solid var(--line)}.rs tfoot td{border-top:2px solid var(--line)}
+.plhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pl .stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0!important}
+.setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;margin-bottom:14px}
+html body .setgrid .card{margin:0}.setgrid .wide{grid-column:1/-1}.logbox{max-height:320px;overflow-y:auto}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.sh h3{margin:0}.sh i{width:36px;height:36px;border-radius:11px;background:var(--pri2);color:var(--pri);display:grid;place-items:center}
+.set .f-row>span{flex:1;min-width:0;overflow-wrap:anywhere}.set .f-row small{display:block;color:var(--mut)}.set .f-row .av{width:36px;height:36px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;flex:none}
+.set .f-row .rb{flex:none;display:flex;gap:6px}.set .acts label{margin:0;cursor:pointer}
+.month{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}.month input{border:0}
+@media(max-width:800px){.setgrid{grid-template-columns:minmax(0,1fr)}html body .stats.s3x{grid-template-columns:repeat(2,minmax(0,1fr))}.bdr{grid-template-columns:minmax(0,1fr) auto 36px;gap:4px 8px}.bdr .meter{grid-column:1/-1;grid-row:2}.set .f-row .rb{flex-direction:column}.pl .stats{grid-template-columns:minmax(0,1fr)}.pl .stats>.stat:last-child:nth-child(odd){grid-column:auto}}
+html body .stat.t-ok{--c:#0f7a55}html body .stat.t-warn{--c:#b7750c}html body .stat.t-bad{--c:#d1344b}
+@media print{.rs{display:block!important}.rtabs{display:none!important}}
 </style>
 </head>
 <body>
@@ -363,7 +396,7 @@ if(!window.google||!google.script){ // app hisebe: Apps Script API ke call kore
     return function(){var a=[].slice.call(arguments);
       fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:k,args:a})})
       .then(function(r){return r.json()}).then(function(r){if(r.error){if(no)no({message:r.error})}else if(ok)ok(r.result)})
-      .catch(function(){if(no)no({message:'Server e jogajog kora jacche na'})});
+      .catch(function(){if(no)no({message:'সার্ভারে যোগাযোগ করা যাচ্ছে না, ইন্টারনেট দেখুন'})});
     };
   }})})()}};
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
@@ -381,6 +414,7 @@ var PAGES={dash:['ড্যাশবোর্ড','Dashboard','home'],joma:['দ
 var CATS=['ব্যাটারি','চার্জিং','টায়ার-টিউব','মোটর / কন্ট্রোলার','বডি / চেসিস','গ্যারেজ ভাড়া','অন্যান্য'];
 var CTYPES=['রেকার','মামলা','অন্যান্য'];
 function role(){return D.me.role}
+function roleName(r){return r==='admin'?T('অ্যাডমিন','Admin'):r==='staff'?T('স্টাফ','Staff'):T('ড্রাইভার','Driver')}
 function admin(){return role()==='admin'}
 function home(){return role()==='driver'?'mine':'dash'}
 function keys(){return role()==='driver'?['mine']:['dash','joma','due','autos','drivers','expenses','cases','reports','settings']}
@@ -388,6 +422,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function tk(n){n=Math.round(Number(n)||0);return (n<0?'-':'')+'৳'+Math.abs(n).toLocaleString('en-IN')}
 function sum(a,f){return a.reduce(function(s,x){return s+(Number(typeof f==='function'?f(x):x[f])||0)},0)}
 var MN=[['জানুয়ারি','Jan'],['ফেব্রুয়ারি','Feb'],['মার্চ','Mar'],['এপ্রিল','Apr'],['মে','May'],['জুন','Jun'],['জুলাই','Jul'],['আগস্ট','Aug'],['সেপ্টেম্বর','Sep'],['অক্টোবর','Oct'],['নভেম্বর','Nov'],['ডিসেম্বর','Dec']];
+var MS=['জানু','ফেব্রু','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টে','অক্টো','নভে','ডিসে'];
 var WD=[['রবি','Sun'],['সোম','Mon'],['মঙ্গল','Tue'],['বুধ','Wed'],['বৃহঃ','Thu'],['শুক্র','Fri'],['শনি','Sat']];
 function mname(m){var p=m.split('-');return MN[p[1]-1][LANG==='bn'?0:1]+' '+p[0]}
 function dname(d){var p=d.split('-');return +p[2]+' '+MN[p[1]-1][LANG==='bn'?0:1]}
@@ -410,7 +445,15 @@ function api(fn,args,ok){
   var r=google.script.run.withSuccessHandler(function(res){done();if(ok)ok(res)}).withFailureHandler(function(e){done();var m=errText(e);if(m.indexOf('SESSION_EXPIRED')>-1){expired();m=T('আবার লগইন করুন','Please log in again')}toast(m,true)});
   r[fn].apply(r,args);
 }
-function apply(d){D=d;brand(D.settings.company,D.settings.logo);render();photos()}
+/* সার্ভারে hawlat না থাকলে হাওলাত expenses-এ জমা থাকে (paidBy = driverId), খরচের হিসাবে ধরা হয় না */
+var HW_GIVE='হাওলাত',HW_BACK='হাওলাত ফেরত';
+function splitHawlat(d){
+  if(d.hawlat||!d.expenses)return;
+  var is=function(x){return x.category===HW_GIVE||x.category===HW_BACK};
+  d.hawlat=d.expenses.filter(is).map(function(x){return {id:x.id,driverId:x.paidBy,amount:x.amount,date:x.date,note:x.description,kind:x.category===HW_BACK?'return':'give'}});
+  d.expenses=d.expenses.filter(function(x){return !is(x)});d.hwExp=true;
+}
+function apply(d){splitHawlat(d);D=d;brand(D.settings.company,D.settings.logo);render();photos()}
 function mutate(fn,args,msg,then){api(fn,[TOKEN].concat(args),function(d){closeSheet();apply(d);toast(msg||T('সেভ হয়েছে','Saved'));if(then)then(d)})}
 function refresh(){phKey='';api('getData',[TOKEN],function(d){apply(d);toast(T('আপডেট হয়েছে','Updated'))})}
 function photos(){
@@ -477,7 +520,7 @@ function card(av,title,sub,right,acts,extra,tone){sub=String(sub).replace(/^\s*�
 function sm(label,fn,c){return '<button class="btn sm '+(c||'alt')+'" onclick="'+fn+'">'+label+'</button>'}
 function link(label,href){return '<a class="btn sm alt" target="_blank" rel="noopener" href="'+esc(href)+'">'+label+'</a>'}
 function tag(t,c){return '<span class="tag '+(c||'')+'">'+t+'</span>'}
-function stat(icon,l,v,c){return '<div class="stat"><i class="si">'+ic(icon)+'</i><div><span>'+l+'</span><b'+(c?' style="color:var(--'+c+')"':'')+'>'+v+'</b></div></div>'}
+function stat(icon,l,v,c){return '<div class="stat'+(c?' t-'+c:'')+'"><i class="si">'+ic(icon)+'</i><div><span>'+l+'</span><b'+(c?' style="color:var(--'+c+')"':'')+'>'+v+'</b></div></div>'}
 function empty(t){return '<div class="empty">'+t+'</div>'}
 function addBtn(label,fn){return '<button class="btn" onclick="'+fn+'">'+ic('plus')+label+'</button>'}
 function search(){return '<input type="search" placeholder="'+T('খুঁজুন...','Search...')+'" aria-label="Search" value="'+esc(q)+'" oninput="q=this.value;VIEW[page+\'List\']()">'}
@@ -494,23 +537,24 @@ function idOpts(list,fn,blank){var o=list.map(function(x){return [x.id,fn(x)]});
 function autoOpts(blank){return idOpts(D.autos,function(a){return a.code+(a.regNo?' · '+a.regNo:'')},blank)}
 function drvOpts(blank,keep){return idOpts(D.drivers.filter(function(v){return v.status!=='left'||v.id===keep||acc(v.id).due>0}),function(v){return v.name},blank)}
 function wa(phone,text){var n=String(phone).replace(/\D/g,'');if(n.indexOf('01')===0)n='88'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(text)}
-function tel(phone){return phone?'<a class="btn sm alt" href="tel:'+esc(phone.replace(/[^\d+]/g,''))+'">'+T('কল','Call')+'</a>':''}
+function okPhone(p){return String(p||'').replace(/\D/g,'').length>=10}
+function tel(phone){return okPhone(phone)?'<a class="btn sm alt" href="tel:'+esc(phone.replace(/[^\d+]/g,''))+'">'+T('কল','Call')+'</a>':''}
 function gps(a){var u=a.gpsLink||D.settings.gpsPortal;return u&&role()!=='driver'?link('📍 '+T('লোকেশন','Location'),u):''}
 
 /* ---------- render ---------- */
 function render(){
   var ks=keys(),btn=function(k){return '<button class="'+(k===page?'on':'')+'" onclick="go(\''+k+'\')">'+ic(PAGES[k][2])+'<span>'+T(PAGES[k][0],PAGES[k][1])+'</span></button>'};
-  $('side').innerHTML=ks.map(btn).join('')+'<button onclick="doLogout()">'+ic('x')+'<span>Logout</span></button>';
+  $('side').innerHTML=ks.map(btn).join('')+'<button onclick="doLogout()">'+ic('x')+'<span>'+T('লগআউট','Logout')+'</span></button>';
   var main=role()==='driver'?['mine']:['dash','joma','due','autos'];
   $('tabs').innerHTML=main.map(btn).join('')+'<button class="'+(main.indexOf(page)<0?'on':'')+'" onclick="moreMenu()">'+ic('more')+'<span>'+T('আরো','More')+'</span></button>';
-  $('title').textContent=T(PAGES[page][0],PAGES[page][1]);$('who').textContent=D.me.name+' · '+D.me.role;
+  $('title').textContent=T(PAGES[page][0],PAGES[page][1]);$('who').textContent=D.me.name+' · '+roleName(D.me.role);
   $('sub').textContent=D.settings.company+' · '+wday(D.today)+', '+dname(D.today);
   var add={joma:'payForm()',due:'payForm()',dash:'payForm()',autos:admin()?'autoForm()':'',drivers:admin()?'drvForm()':'',expenses:'expForm()',cases:'caseForm()'}[page];
   $('fab').className=add?'fab':'fab hide';$('fab').innerHTML=ic('plus');$('fab').setAttribute('onclick',add||'');
   $('page').innerHTML=VIEW[page]();
   if(VIEW[page+'List'])VIEW[page+'List']();
 }
-function moreMenu(){openSheet(T('মেনু','Menu'),'<div class="quick">'+keys().map(function(k){return '<button onclick="go(\''+k+'\')">'+ic(PAGES[k][2])+T(PAGES[k][0],PAGES[k][1])+'</button>'}).join('')+'</div><button class="btn alt full" onclick="pwForm()">'+T('পাসওয়ার্ড বদল','Change password')+'</button><button class="btn red full" onclick="doLogout()">Logout</button>')}
+function moreMenu(){openSheet(T('মেনু','Menu'),'<div class="quick">'+keys().map(function(k){return '<button onclick="go(\''+k+'\')">'+ic(PAGES[k][2])+T(PAGES[k][0],PAGES[k][1])+'</button>'}).join('')+'</div><button class="btn alt full" onclick="pwForm()">'+T('পাসওয়ার্ড বদল','Change password')+'</button><button class="btn red full" onclick="doLogout()">'+T('লগআউট','Logout')+'</button>')}
 
 var VIEW={};
 function dutyCard(a,date){
@@ -528,7 +572,7 @@ function dutyCard(a,date){
 }
 function chart(months){
   var data=months.map(function(m){var s=stats(m);return {m:m,a:s.got,b:s.exp+s.cas}}),max=Math.max(1,Math.max.apply(null,data.map(function(x){return Math.max(x.a,x.b)})));
-  return '<div class="legend"><span><i></i>'+T('জমা','Joma')+'</span><span><i class="e"></i>'+T('খরচ','Cost')+'</span></div><div class="chart">'+data.map(function(x){return '<div><div class="cols"><i title="'+tk(x.a)+'" style="height:'+Math.round(x.a/max*100)+'%"></i><i class="e" title="'+tk(x.b)+'" style="height:'+Math.round(x.b/max*100)+'%"></i></div><small>'+MN[x.m.slice(5)-1][LANG==='bn'?0:1].slice(0,4)+'</small></div>'}).join('')+'</div>';
+  return '<div class="legend"><span><i></i>'+T('জমা','Joma')+'</span><span><i class="e"></i>'+T('খরচ','Cost')+'</span></div><div class="chart">'+data.map(function(x){return '<div><div class="cols"><i title="'+tk(x.a)+'" style="height:'+Math.round(x.a/max*100)+'%"></i><i class="e" title="'+tk(x.b)+'" style="height:'+Math.round(x.b/max*100)+'%"></i></div><small>'+(LANG==='bn'?MS[x.m.slice(5)-1]:MN[x.m.slice(5)-1][1])+'</small></div>'}).join('')+'</div>';
 }
 var plMode='month',plFrom='',plTo='';
 function delta(now,old){if(old<=0)return '';var p=Math.round((now-old)/old*100);return ' <span class="tag '+(p>=0?'ok':'bad')+'">'+(p>=0?'▲ ':'▼ ')+Math.abs(p)+'%</span>'}
@@ -563,7 +607,7 @@ VIEW.dash=function(){
   var kpi=function(icon,tone,l,v,to){return '<button class="kpi '+tone+'" onclick="go(\''+to+'\')"><i>'+ic(icon)+'</i><span>'+l+'</span><b>'+v+'</b></button>'};
   var prev=range(months[4]+'-01',months[4]+t.slice(7));
   return '<div class="hero focus"><div class="info"><span>'+T('আজকের জমা',"Today's joma")+'</span><b>'+tk(got)+' <small>/ '+tk(charge)+'</small></b><div class="bar"><i style="width:'+Math.min(100,charge?got/charge*100:0)+'%"></i></div><div class="pills"><span>✅ '+T('পুরো দিয়েছে ','Paid ')+c[0]+'</span><span>🟡 '+T('আংশিক ','Partial ')+c[1]+'</span><span>🔴 '+T('দেয়নি ','Unpaid ')+c[2]+'</span></div></div><div class="ring" style="background:conic-gradient(#c6f250 '+(charge?Math.min(100,got/charge*100):0)+'%,rgba(255,255,255,.14) 0)"><div><b>'+(charge?Math.round(got/charge*100):0)+'%</b><small>'+T('আদায়','Collected')+'</small></div></div></div>'+
-  '<div class="rpt"><h3>'+mname(m)+T(' এর রিপোর্ট',' report')+'</h3><div class="rg">'+[['due','🧾','#c0455a',T('মোট বাকি','Total due'),totalDue],['joma','💰','#0f7a55',T('মাসে জমা','Month joma'),s.got],['reports','📈','#a86a0b',T('মাসে লাভ','Profit'),s.profit]].map(function(r){return '<button onclick="go(\''+r[0]+'\')" style="--c:'+r[2]+'"><i>'+r[1]+'</i><span>'+r[3]+'</span><b>'+tk(r[4])+'</b></button>'}).join('')+'</div>'+(D.me.role==='admin'?'<button class="go" onclick="go(\'reports\')">'+ic('chart')+T('রিপোর্ট দেখুন','View report')+'</button>':'')+'</div>'+
+  '<div class="rpt"><h3>'+mname(m)+T(' এর রিপোর্ট',' report')+'</h3><div class="rg">'+[['due','🧾','#c0455a',T('মোট বাকি','Total due'),totalDue],['joma','💰','#0f7a55',T('মাসে জমা','Month joma'),s.got],['reports','📈',s.profit<0?'#c0455a':'#a86a0b',s.profit<0?T('মাসে ক্ষতি','Loss'):T('মাসে লাভ','Profit'),Math.abs(s.profit)]].map(function(r){return '<button onclick="go(\''+r[0]+'\')" style="--c:'+r[2]+'"><i>'+r[1]+'</i><span>'+r[3]+'</span><b>'+tk(r[4])+'</b></button>'}).join('')+'</div>'+(D.me.role==='admin'?'<button class="go" onclick="go(\'reports\')">'+ic('chart')+T('রিপোর্ট দেখুন','View report')+'</button>':'')+'</div>'+
   '<h3 class="sec">'+T('আজ কার কাছে কোন অটো',"Today's autos")+'</h3><div class="list">'+D.autos.map(function(a){return dutyCard(a,t)}).join('')+'</div>'+
   '<div class="two" style="margin-top:14px"><div class="card"><h3>'+T('গত ৬ মাস','Last 6 months')+'</h3>'+areaChart(months)+'</div><div class="card" style="margin:0"><h3>'+T('সাম্প্রতিক জমা','Recent')+'</h3>'+(recent||empty(T('এখনো জমা নেই','Nothing yet')))+'</div></div>';
 };
@@ -579,7 +623,7 @@ function payCard(p){
   var id=esc(p.id);
   return card(photo('d_'+p.driverId,ic('cash')),esc(drv(p.driverId).name),dname(p.date)+' · '+esc(auto(p.autoId).code)+' · '+esc(p.method),
     tk(p.amount)+(p.kind==='waive'?'<br>'+tag(T('মাফ','Waived'),'warn'):''),
-    sm(T('রসিদ','Receipt'),'receipt(\''+id+'\')')+(admin()?sm('Edit','payEdit(\''+id+'\')')+sm('Delete','delRec(\'payments\',\''+id+'\')','red'):''),
+    sm(T('রসিদ','Receipt'),'receipt(\''+id+'\')')+(admin()?sm(T('বদল','Edit'),'payEdit(\''+id+'\')')+sm(T('ডিলিট','Delete'),'delRec(\'payments\',\''+id+'\')','red'):''),
     '<small>'+T('টাকা নিয়েছে: ','Received by: ')+esc(p.by)+(p.note?' · '+esc(p.note):'')+'</small>',1);
 }
 VIEW.due=function(){var total=sum(D.drivers,function(v){return acc(v.id).due});return '<div class="stats">'+stat('due',T('মোট বাকি','Total due'),tk(total),'bad')+stat('users',T('বাকি আছে (জন)','Drivers with due'),D.drivers.filter(function(v){return acc(v.id).due>0}).length)+stat('cash',T('অগ্রিম জমা','Advance held'),tk(sum(D.drivers,function(v){return acc(v.id).advance})),'ok')+'</div><div class="tools">'+search()+'</div><div class="list" id="list"></div>'};
@@ -595,37 +639,51 @@ VIEW.dueList=function(){
   }).join('')||empty(T('কারো বাকি নেই 🎉','No dues'));
 };
 VIEW.autos=function(){var n=function(s){return D.autos.filter(function(a){return a.status===s}).length};return cards([stat('auto',T('মোট অটো','Autos'),D.autos.length),stat('auto',T('চলছে','Running'),n('running'),'ok'),stat('auto',T('বন্ধ','Parked'),n('off'),'warn'),stat('auto',T('নষ্ট','Repair'),n('repair'),'bad')])+'<div class="tools">'+search()+(admin()?addBtn(T('নতুন অটো','New auto'),'autoForm()'):'')+'</div>'+chips([['all',T('সব','All')]].concat(mapOpts(SL)))+'<div class="list" id="list"></div>'};
+/* ---------- কার্ড ---------- */
+function cell(l,v,c){return '<div><small>'+l+'</small><b'+(c?' style="color:var(--'+c+')"':'')+'>'+v+'</b></div>'}
+function xc(tone,av,title,sub,chip,body,acts){return '<div class="xc t-'+tone+'"><div class="xh"><div class="xav">'+av+'</div><div class="xt"><b>'+title+'</b><small>'+sub+'</small></div>'+(chip||'')+'</div>'+body+(acts?'<div class="xa">'+acts+'</div>':'')+'</div>'}
+function breakdown(title,list,key){
+  var m={},total=sum(list,'amount');if(!total)return '';
+  list.forEach(function(x){m[x[key]]=(m[x[key]]||0)+(Number(x.amount)||0)});
+  return '<div class="card bd"><h3>'+title+'</h3>'+Object.keys(m).sort(function(a,b){return m[b]-m[a]}).map(function(k){var pc=Math.round(m[k]/total*100);return '<div class="bdr"><span>'+esc(k)+'</span><div class="meter"><i style="width:'+pc+'%"></i></div><b>'+tk(m[k])+'</b><small>'+pc+'%</small></div>'}).join('')+'</div>';
+}
 VIEW.autosList=function(){
   var m=D.today.slice(0,7);
   $('list').innerHTML=D.autos.filter(function(a){return (filter==='all'||a.status===filter)&&match(a.code,a.regNo,drv(a.driverId).name,gar(a.garageId).name)}).map(function(a){
-    var s=stats(m,'autoId',a.id);
-    return card(photo('a_'+a.id,ic('auto')),esc(a.code)+(a.regNo?' · '+esc(a.regNo):''),T('ড্রাইভার: ','Driver: ')+esc(drv(a.driverId).name)+(a.garageId?' · '+esc(gar(a.garageId).name):''),
-      tk(s.got)+'<br><small>'+T('এই মাসে','this month')+'</small>',
-      sm(T('বিস্তারিত','Details'),'autoView(\''+a.id+'\')')+(admin()?sm('Edit','autoForm(\''+a.id+'\')'):'')+gps(a),st(SL,a.status)+tag(T('খরচ ','Cost ')+tk(s.exp+s.cas),'warn'),1);
+    var s=stats(m,'autoId',a.id),v=drv(a.driverId),due=v.id?acc(v.id).due:0;
+    return xc(SL[a.status]?SL[a.status][2]:'ok',photo('a_'+a.id,ic('auto')),esc(a.code),a.regNo?esc(a.regNo):T('নম্বর দেওয়া নেই','No reg no'),st(SL,a.status),
+      '<div class="xi"><span>👤 '+esc(v.id?v.name:T('ড্রাইভার নেই','No driver'))+'</span>'+(a.garageId?'<span>🏠 '+esc(gar(a.garageId).name)+'</span>':'')+'</div><div class="d3">'+cell(T('মাসে জমা','Joma'),tk(s.got),'ok')+cell(T('মাসে খরচ','Cost'),tk(s.exp+s.cas),'warn')+cell(T('বাকি','Due'),tk(due),due?'bad':'')+'</div>',
+      sm(T('বিস্তারিত','Details'),'autoView(\''+a.id+'\')')+(admin()?sm(T('বদল','Edit'),'autoForm(\''+a.id+'\')'):'')+gps(a));
   }).join('')||empty(T('কোনো অটো নেই','No autos'));
 };
 VIEW.drivers=function(){return cards([stat('users',T('মোট ড্রাইভার','Drivers'),D.drivers.length),stat('users',T('আছে','Active'),D.drivers.filter(function(v){return v.status!=='left'}).length,'ok'),stat('due',T('বাকি আছে (জন)','With due'),D.drivers.filter(function(v){return acc(v.id).due>0}).length,'warn'),stat('wallet',T('মোট বাকি','Total due'),tk(allDue()),'bad')])+'<div class="tools">'+search()+(admin()?addBtn(T('নতুন ড্রাইভার','New driver'),'drvForm()'):'')+'</div>'+chips([['all',T('সব','All')]].concat(mapOpts(DL)))+'<div class="list" id="list"></div>'};
 VIEW.driversList=function(){
   $('list').innerHTML=D.drivers.filter(function(v){return (filter==='all'||v.status===filter)&&match(v.name,v.phone,v.nid,v.address)}).map(function(v){
-    var a=acc(v.id),au=D.autos.filter(function(x){return x.driverId===v.id})[0];
-    return card(photo('d_'+v.id,esc(v.name.slice(0,1))),esc(v.name),esc(v.phone)+' · '+esc(au?au.code:T('অটো নেই','no auto')),
-      a.due?'<span style="color:var(--bad)">'+tk(a.due)+'</span><br><small>'+T('বাকি','due')+'</small>':a.advance?tk(a.advance)+'<br><small>'+T('অগ্রিম','advance')+'</small>':tag(T('পরিশোধ','Clear'),'ok'),
-      sm(T('বিস্তারিত','Details'),'drvView(\''+v.id+'\')')+(admin()?sm('Edit','drvForm(\''+v.id+'\')'):'')+tel(v.phone),st(DL,v.status),2);
+    var a=acc(v.id),au=D.autos.filter(function(x){return x.driverId===v.id})[0],got=stats(D.today.slice(0,7),'driverId',v.id).got;
+    return xc(v.status==='left'?'bad':a.due?'bad':'ok',photo('d_'+v.id,esc(v.name.slice(0,1))),esc(v.name),okPhone(v.phone)?esc(v.phone):T('⚠️ সঠিক মোবাইল নম্বর নেই','⚠️ No valid phone'),st(DL,v.status),
+      '<div class="xi"><span>🛺 '+esc(au?au.code:T('অটো নেই','No auto'))+'</span></div><div class="d3">'+cell(T('মোট বাকি','Due'),tk(a.due),a.due?'bad':'')+cell(T('অগ্রিম','Advance'),tk(a.advance))+cell(T('মাসে জমা','Joma'),tk(got),'ok')+'</div>',
+      sm(T('বিস্তারিত','Details'),'drvView(\''+v.id+'\')')+(admin()?sm(T('বদল','Edit'),'drvForm(\''+v.id+'\')'):'')+tel(v.phone));
   }).join('')||empty(T('কোনো ড্রাইভার নেই','No drivers'));
 };
-VIEW.expenses=function(){var list=D.expenses.filter(function(x){return x.date.indexOf(month)===0});return monthBar()+'<div class="stats">'+stat('wallet',T('এই মাসে কাজ ও খরচ','Month expense'),tk(sum(list,'amount')),'warn')+'</div><div class="tools">'+search()+addBtn(T('খরচ লিখুন','Add expense'),'expForm()')+'</div>'+chips([['all',T('সব','All')]].concat(CATS.map(function(c){return [c,c]})))+'<div class="list" id="list"></div>'};
+VIEW.expenses=function(){
+  var list=D.expenses.filter(function(x){return x.date.indexOf(month)===0}),gen=list.filter(function(x){return !x.autoId});
+  return monthBar()+'<div class="stats s3x">'+stat('wallet',T('এই মাসে মোট খরচ','Month expense'),tk(sum(list,'amount')),'warn')+stat('auto',T('অটোর পেছনে','On autos'),tk(sum(list,'amount')-sum(gen,'amount')))+stat('home',T('গ্যারেজ / সাধারণ','General'),tk(sum(gen,'amount')))+'</div>'+breakdown(T('কোন খাতে কত','By category'),list,'category')+'<div class="tools">'+search()+addBtn(T('খরচ লিখুন','Add expense'),'expForm()')+'</div>'+chips([['all',T('সব','All')]].concat(CATS.map(function(c){return [c,c]})))+'<div class="list" id="list"></div>';
+};
 VIEW.expensesList=function(){
   $('list').innerHTML=D.expenses.filter(function(x){return x.date.indexOf(month)===0&&(filter==='all'||x.category===filter)&&match(x.category,x.description,x.paidBy,auto(x.autoId).code)}).sort(function(a,b){return b.date.localeCompare(a.date)}).map(function(x){
-    return card(ic('wallet'),esc(x.category),dname(x.date)+' · '+esc(x.autoId?auto(x.autoId).code:T('গ্যারেজ / সাধারণ','General')),tk(x.amount),
-      admin()?sm('Edit','expForm(\''+x.id+'\')')+sm('Delete','delRec(\'expenses\',\''+x.id+'\')','red'):'',
-      '<small>'+esc(x.description)+'</small><small>'+T('করিয়েছে: ','By: ')+esc(x.paidBy||x.by)+' · '+T('লিখেছে: ','entry: ')+esc(x.by)+'</small>',2);
+    return xc('warn',ic('wallet'),esc(x.category),wday(x.date)+', '+dname(x.date)+' · '+esc(x.autoId?auto(x.autoId).code:T('গ্যারেজ / সাধারণ','General')),'<strong class="xm">'+tk(x.amount)+'</strong>',
+      (x.description?'<p class="xn">'+esc(x.description)+'</p>':'')+'<div class="xf">'+T('করিয়েছে: ','By: ')+esc(x.paidBy||x.by)+' · '+T('লিখেছে: ','Entry: ')+esc(x.by)+'</div>',
+      admin()?sm(T('বদল','Edit'),'expForm(\''+x.id+'\')')+sm(T('ডিলিট','Delete'),'delRec(\'expenses\',\''+x.id+'\')','red'):'');
   }).join('')||empty(T('এই মাসে কোনো খরচ নেই','No expense'));
 };
-VIEW.cases=function(){var list=D.cases.filter(function(x){return x.date.indexOf(month)===0});return monthBar()+'<div class="stats">'+stat('case',T('এই মাসে রেকার/মামলা','Month total'),tk(sum(list,'amount')),'bad')+stat('wallet',T('মালিকের খরচ','Owner paid'),tk(sum(list.filter(function(c){return c.bearer!=='driver'}),'amount')),'warn')+'</div><div class="tools">'+search()+addBtn(T('রেকার / মামলা লিখুন','Add case'),'caseForm()')+'</div><div class="list" id="list"></div>'};
+VIEW.cases=function(){
+  var list=D.cases.filter(function(x){return x.date.indexOf(month)===0}),by=function(k){return sum(list.filter(function(c){return c.bearer===k}),'amount')};
+  return monthBar()+'<div class="stats">'+stat('case',T('এই মাসে মোট','Month total'),tk(sum(list,'amount')),'bad')+stat('wallet',T('মালিকের খরচ','Owner paid'),tk(by('owner')),'warn')+stat('due',T('ড্রাইভারের বাকিতে','Added to due'),tk(by('recover')),'bad')+stat('users',T('ড্রাইভার দিয়েছে','Paid by driver'),tk(by('driver')),'ok')+'</div>'+breakdown(T('ধরন অনুযায়ী','By type'),list,'type')+'<div class="tools">'+search()+addBtn(T('রেকার / মামলা লিখুন','Add case'),'caseForm()')+'</div><div class="list" id="list"></div>';
+};
 function caseCard(c){
-  return card(ic('case'),esc(c.type)+' · '+esc(auto(c.autoId).code),wday(c.date)+', '+dname(c.date)+' · '+esc(drv(c.driverId).name)+(c.place?' · '+esc(c.place):''),tk(c.amount),
-    admin()?sm('Edit','caseForm(\''+c.id+'\')')+sm('Delete','delRec(\'cases\',\''+c.id+'\')','red'):'',
-    tag(lb(BL,c.bearer),c.bearer==='recover'?'bad':'')+(c.note?'<small>'+esc(c.note)+'</small>':'')+'<small>'+T('লিখেছে: ','entry: ')+esc(c.by)+'</small>',3);
+  return xc('bad',ic('case'),esc(c.type)+' · '+esc(auto(c.autoId).code),wday(c.date)+', '+dname(c.date),'<strong class="xm">'+tk(c.amount)+'</strong>',
+    '<div class="xi"><span>👤 '+esc(drv(c.driverId).name)+'</span>'+(c.place?'<span>📍 '+esc(c.place)+'</span>':'')+'</div>'+tag(lb(BL,c.bearer),c.bearer==='recover'?'bad':'ok')+(c.note?'<p class="xn">'+esc(c.note)+'</p>':'')+'<div class="xf">'+T('লিখেছে: ','Entry: ')+esc(c.by)+'</div>',
+    admin()?sm(T('বদল','Edit'),'caseForm(\''+c.id+'\')')+sm(T('ডিলিট','Delete'),'delRec(\'cases\',\''+c.id+'\')','red'):'');
 }
 VIEW.casesList=function(){$('list').innerHTML=D.cases.filter(function(x){return x.date.indexOf(month)===0&&match(x.type,x.place,x.note,auto(x.autoId).code,drv(x.driverId).name)}).sort(function(a,b){return b.date.localeCompare(a.date)}).map(caseCard).join('')||empty(T('এই মাসে কোনো রেকার/মামলা নেই','No cases'))};
 
@@ -645,14 +703,22 @@ function totals(rows,label){return [label].concat(rows[0]?rows[0].slice(1).map(f
 function money(r,first){return [first===undefined?esc(r[0]):first].concat(r.slice(1).map(tk))}
 function H(){return {a:[T('অটো','Auto'),T('ধার্য','Charge'),T('জমা','Joma'),T('বাকি','Due'),T('কাজ/খরচ','Expense'),T('রেকার/মামলা','Cases'),T('লাভ','Profit')],
   d:[T('ড্রাইভার','Driver'),T('ধার্য','Charge'),T('জমা','Joma'),T('মাফ','Waived'),T('এই মাসের বাকি','Month due'),T('মোট বাকি','Total due')]}}
+var rtab='sum';
+function setTab(k){rtab=k;render()}
 VIEW.reports=function(){
   var R=reportRows(),s=stats(month),h=H(),y=month.slice(0,4),yh=[T('মাস','Month')].concat(h.a.slice(1));
-  var months=R.year.map(function(r){return r[0]});
-  return monthBar()+'<h3 class="sec">'+mname(month)+' '+T('এর সামারি','summary')+'</h3><div class="stats">'+stat('cash',T('জমা হলো','Collected'),tk(s.got),'ok')+stat('due',T('বাকি থাকলো','Left due'),tk(s.due),'bad')+stat('wallet',T('কাজ ও মামলায় খরচ','Spent'),tk(s.exp+s.cas),'warn')+stat('chart',T('লাভ','Profit'),tk(s.profit),s.profit<0?'bad':'ok')+'</div>'+
-  '<div class="card"><h3>'+T('অটো অনুযায়ী','By auto')+'</h3>'+table(h.a,R.autos.map(function(r){return money(r)}),money(totals(R.autos.concat([['',0,0,0,s.exp-sum(R.autos,function(r){return r[4]}),s.cas-sum(R.autos,function(r){return r[5]}),0]]),''),T('মোট','Total')).map(function(c,i){return i===6?tk(s.profit):c}))+'<small>'+T('মোট সারিতে গ্যারেজের সাধারণ খরচও ধরা আছে।','Total includes general expenses.')+'</small></div>'+
-  '<div class="card"><h3>'+T('ড্রাইভার অনুযায়ী','By driver')+'</h3>'+(R.drivers.length?table(h.d,R.drivers.map(function(r){return money(r)})):empty('—'))+'</div>'+
-  '<div class="card"><h3>'+y+' '+T('সালের হিসাব','yearly')+'</h3>'+chart(months)+table(yh,R.year.map(function(r){return money(r,mname(r[0]))}),money(totals(R.year,''),T('সারা বছর','Year')))+'</div>'+
-  '<div class="acts"><button class="btn" onclick="window.print()">Print / PDF</button><button class="btn alt" onclick="csv()">Excel (CSV)</button></div>';
+  var used=R.year.filter(function(r){return r.slice(1).some(Number)}),months=R.year.map(function(r){return r[0]});
+  var exp=D.expenses.filter(function(x){return x.date.indexOf(month)===0});
+  var sec=function(k,html){return '<section class="rs'+(rtab===k?' on':'')+'">'+html+'</section>'};
+  var tabs=[['sum',T('সামারি','Summary')],['drv',T('ড্রাইভার','Drivers')],['auto',T('অটো','Autos')],['day',T('দিন অনুযায়ী','Daily')],['year',T('বছর','Year')]];
+  var tot=money(totals(R.autos.concat([['',0,0,0,s.exp-sum(R.autos,function(r){return r[4]}),s.cas-sum(R.autos,function(r){return r[5]}),0]]),''),T('মোট','Total'));tot[6]=tk(s.profit);
+  return monthBar()+'<div class="rtabs">'+tabs.map(function(t){return '<button class="'+(rtab===t[0]?'on':'')+'" onclick="setTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>'+
+  sec('sum','<h3 class="sec">'+mname(month)+' '+T('এর সামারি','summary')+'</h3><div class="stats">'+stat('cash',T('জমা হলো','Collected'),tk(s.got),'ok')+stat('due',T('বাকি থাকলো','Left due'),tk(s.due),'bad')+stat('wallet',T('কাজ ও মামলায় খরচ','Spent'),tk(s.exp+s.cas),'warn')+stat('chart',s.profit<0?T('ক্ষতি','Loss'):T('লাভ','Profit'),tk(Math.abs(s.profit)),s.profit<0?'bad':'ok')+'</div>'+breakdown(T('খরচ কোন খাতে','Cost by category'),exp,'category')+plCard())+
+  sec('drv','<div class="card"><h3>'+T('ড্রাইভার অনুযায়ী','By driver')+'</h3>'+(R.drivers.length?table(h.d,R.drivers.map(function(r){return money(r)})):empty(T('এই মাসের হিসাব নেই','No data')))+'</div>')+
+  sec('auto','<div class="card"><h3>'+T('অটো অনুযায়ী','By auto')+'</h3>'+table(h.a,R.autos.map(function(r){return money(r)}),tot)+'<small>'+T('মোট সারিতে গ্যারেজের সাধারণ খরচও ধরা আছে।','Total includes general expenses.')+'</small></div>')+
+  sec('day',monthReport())+
+  sec('year','<div class="card"><h3>'+y+' '+T('সালের হিসাব','yearly')+'</h3>'+chart(months)+(used.length?table(yh,used.map(function(r){return money(r,mname(r[0]))}),money(totals(R.year,''),T('সারা বছর','Year'))):empty(T('এই বছরের হিসাব নেই','No data')))+'</div>')+
+  '<div class="acts"><button class="btn" onclick="window.print()">'+T('প্রিন্ট / PDF','Print / PDF')+'</button><button class="btn alt" onclick="csv()">Excel (CSV)</button></div>';
 };
 function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
 function csv(){
@@ -682,7 +748,7 @@ function autoView(id){
   openSheet(a.code,'<div class="prow"><figure>'+big('a_'+id)+T('অটো','Auto')+'</figure><figure>'+big('d_'+a.driverId)+esc(v.name)+'</figure></div><div style="text-align:center">'+photoInput('a_'+id,T('অটোর ছবি','Auto photo'))+'</div>'+
     frow(T('নম্বর','Reg no'),esc(a.regNo))+frow(T('অবস্থা','Status'),lb(SL,a.status))+frow(T('গ্যারেজ','Garage'),esc(gar(a.garageId).name))+frow(T('ড্রাইভার ফোন','Driver phone'),esc(v.phone))+frow(T('ড্রাইভার NID','Driver NID'),esc(v.nid))+
     frow(T('দৈনিক জমা','Daily'),tk(a.rate||D.settings.rate))+frow(T('শুক্রবার','Friday'),tk(a.friRate||D.settings.friRate))+frow(T('শেষ ব্যাটারি বদল','Last battery'),bat?dname(bat)+' '+bat.slice(0,4):'')+frow('GPS ID',esc(a.gpsId))+frow(T('নোট','Note'),esc(a.note))+
-    '<div class="acts">'+gps(a)+tel(v.phone)+(admin()?sm('Edit','autoForm(\''+id+'\')')+sm('Delete','delRec(\'autos\',\''+id+'\')','red'):'')+'</div>'+
+    '<div class="acts">'+gps(a)+tel(v.phone)+(admin()?sm(T('বদল','Edit'),'autoForm(\''+id+'\')')+sm(T('ডিলিট','Delete'),'delRec(\'autos\',\''+id+'\')','red'):'')+'</div>'+
     (hist.length?'<h3 class="sec">'+T('কাজ ও মামলার ইতিহাস','History')+'</h3>'+hist.map(function(x){return '<div class="f-row"><span>'+dname(x.date)+' · '+esc(x.category||x.type)+'</span><b>'+tk(x.amount)+'</b></div>'}).join(''):''));
 }
 function drvView(id){
@@ -690,7 +756,7 @@ function drvView(id){
   var pays=D.payments.filter(function(p){return p.driverId===id}).slice(-20).reverse();
   openSheet(v.name,'<div class="prow"><figure>'+big('d_'+id)+photoInput('d_'+id,T('ড্রাইভারের ছবি','Photo'))+'</figure></div>'+
     frow(T('মোট বাকি','Total due'),tk(a.due))+frow(T('অগ্রিম','Advance'),a.advance?tk(a.advance):'')+frow(T('অটো','Auto'),au?esc(au.code):'')+frow(T('ফোন','Phone'),esc(v.phone))+frow('NID',esc(v.nid))+frow(T('ঠিকানা','Address'),esc(v.address))+frow(T('জামিনদার','Guarantor'),esc(v.guarantor))+frow(T('জামিনদার ফোন','Guarantor phone'),esc(v.gPhone))+frow(T('যোগ দিয়েছে','Joined'),esc(v.joinDate))+frow(T('লগইন','Login'),u?esc(u.username):'')+frow(T('নোট','Note'),esc(v.note))+
-    (a.open.length?dayChips(a.open):'')+'<div class="acts">'+sm(T('জমা নিন','Receive'),'payForm(\''+id+'\')','x')+tel(v.phone)+(admin()?sm('Edit','drvForm(\''+id+'\')')+sm(u?T('লগইন বদল','Edit login'):T('লগইন দিন','Give login'),'userForm(\''+(u?u.id:'')+'\',\''+id+'\')')+sm('Delete','delRec(\'drivers\',\''+id+'\')','red'):'')+'</div>'+
+    (a.open.length?dayChips(a.open):'')+'<div class="acts">'+sm(T('জমা নিন','Receive'),'payForm(\''+id+'\')','x')+tel(v.phone)+(admin()?sm(T('বদল','Edit'),'drvForm(\''+id+'\')')+sm(u?T('লগইন বদল','Edit login'):T('লগইন দিন','Give login'),'userForm(\''+(u?u.id:'')+'\',\''+id+'\')')+sm(T('ডিলিট','Delete'),'delRec(\'drivers\',\''+id+'\')','red'):'')+'</div>'+
     (pays.length?'<h3 class="sec">'+T('জমার ইতিহাস','Payments')+'</h3>'+pays.map(function(p){return '<div class="f-row"><span>'+dname(p.date)+' · '+esc(p.by)+(p.kind==='waive'?' · '+T('মাফ','waived'):'')+'</span><b>'+tk(p.amount)+'</b></div>'}).join(''):''));
 }
 function receipt(id){
@@ -784,14 +850,17 @@ function restore(el){
 }
 VIEW.settings=function(){
   var S=D.settings,h='';
+  var box=function(icon,title,body,cls){return '<div class="card set '+(cls||'')+'"><div class="sh"><i>'+ic(icon)+'</i><h3>'+title+'</h3></div>'+body+'</div>'};
+  var row=function(name,sub,btns){return '<div class="f-row"><div class="av">'+esc(String(name||'?').charAt(0))+'</div><span><b>'+esc(name)+'</b><small>'+sub+'</small></span><span class="rb">'+btns+'</span></div>'};
   if(admin()){
-    h+='<div class="card"><h3>'+esc(S.company)+'</h3>'+frow(T('দৈনিক জমা','Daily'),tk(S.rate))+frow(T('শুক্রবার','Friday'),tk(S.friRate))+frow(T('ফোন','Phone'),esc(S.phone))+'<div class="acts">'+sm(T('তথ্য ও রেট বদল','Edit'),'companyForm()','x')+'<label class="btn sm alt" style="display:inline-flex;margin:0">'+T('লোগো দিন','Logo')+'<input type="file" accept="image/*" hidden onchange="logoUp(this)"></label></div></div>';
-    h+='<div class="card"><h3>'+T('গ্যারেজ','Garages')+'</h3>'+D.garages.map(function(g){return '<div class="f-row"><span><b>'+esc(g.name)+'</b><br><small>'+esc([g.owner,g.phone,g.address].filter(Boolean).join(' · '))+' · '+D.autos.filter(function(a){return a.garageId===g.id}).length+T(' টা অটো',' autos')+'</small></span><span>'+sm('Edit','garForm(\''+g.id+'\')')+' '+sm('Delete','delRec(\'garages\',\''+g.id+'\')','red')+'</span></div>'}).join('')+'<div class="acts">'+sm(T('+ গ্যারেজ','+ Garage'),'garForm()','x')+'</div></div>';
-    h+='<div class="card"><h3>'+T('লগইন ইউজার','Users')+'</h3>'+D.users.map(function(u){return '<div class="f-row"><span><b>'+esc(u.name)+'</b><br><small>'+esc(u.username)+' · '+u.role+'</small></span><span>'+sm('Edit','userForm(\''+u.id+'\')')+(u.id!==D.me.id?' '+sm('Delete','delRec(\'users\',\''+u.id+'\')','red'):'')+'</span></div>'}).join('')+'<div class="acts">'+sm(T('+ নতুন লগইন','+ User'),'userForm()','x')+'</div></div>';
-    h+='<div class="card"><h3>'+T('ব্যাকআপ','Backup')+'</h3><p>'+T('সপ্তাহে একবার ডাউনলোড করে রাখুন। নিজের হোস্টিং-এ এই ফাইল দিয়েই সব data ফিরে আসবে (ছবি ও লগইন সহ)।','Download weekly. This file restores everything on your own hosting.')+'</p><div class="acts">'+sm(T('ব্যাকআপ ডাউনলোড','Download'),'backup()','x')+'<label class="btn sm red" style="display:inline-flex;margin:0">'+T('ব্যাকআপ থেকে ফেরত আনুন','Restore')+'<input type="file" accept=".json" hidden onchange="restore(this)"></label></div></div>';
-    h+='<div class="card"><h3>'+T('কে কী করলো','Activity log')+'</h3>'+(D.logs.slice(0,60).map(function(l){return '<div class="f-row"><span><b>'+esc(l.user)+'</b> · '+esc(l.action)+'<br><small>'+esc(l.detail)+'</small></span><small>'+esc(l.time)+'</small></div>'}).join('')||empty('—'))+'</div>';
+    h='<div class="setgrid">'+
+    box('gear',T('ব্যবসার তথ্য ও রেট','Business & rates'),frow(T('নাম','Name'),esc(S.company))+frow(T('দৈনিক জমা','Daily'),tk(S.rate))+frow(T('শুক্রবার','Friday'),tk(S.friRate))+frow(T('ফোন','Phone'),esc(S.phone))+frow(T('ঠিকানা','Address'),esc(S.address))+'<div class="acts">'+sm(T('তথ্য ও রেট বদল','Edit'),'companyForm()','x')+'<label class="btn sm alt">'+T('লোগো দিন','Logo')+'<input type="file" accept="image/*" hidden onchange="logoUp(this)"></label></div>')+
+    box('home',T('গ্যারেজ','Garages'),D.garages.map(function(g){return row(g.name,esc([g.owner,g.phone,g.address].filter(Boolean).join(' · '))+' · '+D.autos.filter(function(a){return a.garageId===g.id}).length+T(' টা অটো',' autos'),sm(T('বদল','Edit'),'garForm(\''+g.id+'\')')+sm(T('ডিলিট','Delete'),'delRec(\'garages\',\''+g.id+'\')','red'))}).join('')+'<div class="acts">'+sm(T('+ গ্যারেজ','+ Garage'),'garForm()','x')+'</div>')+
+    box('users',T('লগইন ইউজার','Users'),D.users.map(function(u){return row(u.name,esc(u.username)+' · '+roleName(u.role),sm(T('বদল','Edit'),'userForm(\''+u.id+'\')')+(u.id!==D.me.id?sm(T('ডিলিট','Delete'),'delRec(\'users\',\''+u.id+'\')','red'):''))}).join('')+'<div class="acts">'+sm(T('+ নতুন লগইন','+ User'),'userForm()','x')+'</div>')+
+    box('wallet',T('ব্যাকআপ','Backup'),'<p>'+T('সপ্তাহে একবার ডাউনলোড করে রাখুন। এই ফাইল দিয়েই সব data ফিরিয়ে আনা যায় (ছবি ও লগইন সহ)।','Download weekly. This file restores everything.')+'</p><div class="acts">'+sm(T('ব্যাকআপ ডাউনলোড','Download'),'backup()','x')+'<label class="btn sm red">'+T('ব্যাকআপ থেকে ফেরত আনুন','Restore')+'<input type="file" accept=".json" hidden onchange="restore(this)"></label></div>')+
+    box('chart',T('কে কী করলো','Activity log'),'<div class="logbox">'+(D.logs.slice(0,60).map(function(l){return '<div class="f-row"><span><b>'+esc(l.user)+'</b> · '+esc(l.action)+'<small>'+esc(l.detail)+'</small></span><small>'+esc(l.time)+'</small></div>'}).join('')||empty('—'))+'</div>','wide')+'</div>';
   }
-  return h+'<div class="acts"><button class="btn alt" onclick="pwForm()">'+T('আমার পাসওয়ার্ড বদল','Change my password')+'</button><button class="btn red" onclick="doLogout()">Logout</button></div>';
+  return h+'<div class="acts"><button class="btn alt" onclick="pwForm()">'+T('আমার পাসওয়ার্ড বদল','Change my password')+'</button><button class="btn red" onclick="doLogout()">'+T('লগআউট','Logout')+'</button></div>';
 };
 
 if(store('dark'))document.body.classList.add('dark');
@@ -808,7 +877,7 @@ function isOld(p){return String(p.note||'').indexOf('বকেয়া')===0}
 function oldDue(id){var t=sum(D.duty.filter(function(x){return x.driverId===id&&x.date===D.today}),'amount');return Math.max(0,acc(id).due-Math.max(0,t-waived(D.today,id)-paidOn(D.today,id)))}
 function oldForm(id){var l=D.drivers.filter(function(v){return oldDue(v.id)>0});if(!l.length)return toast(T('কোনো বকেয়া নেই','No old due'));id=id||l[0].id;payForm(id);$('f_amount').value=oldDue(id);$('f_kind').value='old';var f=$('f_driverId').onchange;$('f_driverId').onchange=function(){f.call(this);$('f_amount').value=oldDue(this.value)}}
 function hist(id){var l=D.payments.filter(function(p){return p.driverId===id}).sort(function(a,b){return a.date<b.date?1:-1});
-  openSheet(esc(drv(id).name)+' · '+T('জমার হিস্টরি','History'),'<p style="margin-bottom:10px;font-weight:700;color:var(--bad)">'+T('মোট বাকি: ','Total due: ')+tk(acc(id).due)+'</p>'+(l.length?l.map(function(p){return '<div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)"><span>'+dname(p.date)+'<br><small>'+(p.kind==='waive'?T('মাফ','Waived'):isOld(p)?T('বকেয়া আদায়','Old due'):T('জমা','Joma'))+'</small></span><b style="color:var(--ok)">'+tk(p.amount)+'</b></div>'}).join(''):empty(T('এখনো জমা নেই','No payments'))))}
+  openSheet(drv(id).name+' · '+T('জমার হিস্টরি','History'),'<p style="margin-bottom:10px;font-weight:700;color:var(--bad)">'+T('মোট বাকি: ','Total due: ')+tk(acc(id).due)+'</p>'+(l.length?l.map(function(p){return '<div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)"><span>'+dname(p.date)+'<br><small>'+(p.kind==='waive'?T('মাফ','Waived'):isOld(p)?T('বকেয়া আদায়','Old due'):T('জমা','Joma'))+'</small></span><b style="color:var(--ok)">'+tk(p.amount)+'</b></div>'}).join(''):empty(T('এখনো জমা নেই','No payments'))))}
 function redBox(){var min=Number(D.settings.rate)||500,l=D.drivers.filter(function(v){return acc(v.id).due>=min}).sort(function(a,b){return acc(b.id).due-acc(a.id).due}).slice(0,3);if(!l.length)return '';var take=D.me.role!=='driver';return '<h3 class="sec">🚨 '+T('বেশি বাকি','High due')+'</h3><div class="duegrid">'+l.map(function(v){return '<div class="duerow"><span>'+esc(v.name)+'</span><b>'+tk(acc(v.id).due)+'</b>'+(take&&oldDue(v.id)?'<button onclick="oldForm(\''+esc(v.id)+'\')">'+T('বকেয়া নিন','Collect')+'</button>':'')+'</div>'}).join('')+'</div>'}
 function quick(){if(D.me.role==='driver')return '';var q=function(on,i,t,s,c){return '<button class="qk '+(c||'')+'" onclick="'+on+'">'+ic(i)+'<span>'+t+'<small>'+s+'</small></span></button>'};return '<div class="qbar">'+q('payForm()','plus',T('আজকের জমা নিন','Receive joma'),T('ড্রাইভারের টাকা লিখুন','Enter payment'),'main')+q('oldForm()','wallet',T('বকেয়া টাকা নিন','Collect old due'),T('পুরোনো বাকি আদায়','Past dues'))+q("go('joma')",'cash',T('জমার হিস্টরি','Joma history'),T('তারিখ অনুযায়ী দেখুন','By date'))+(D.me.role==='admin'?q("go('reports')",'chart',T('রিপোর্ট','Report'),T('মাস ও দিনের হিসাব','Monthly, daily')):'')+'</div>'}
 function monthReport(){
@@ -822,7 +891,7 @@ function monthReport(){
   var table=function(rows){return '<div class="card" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">'+rows+'</table></div>'};
   var stats=drivers.map(function(v){var r={v:v,full:0,miss:0,less:0,got:0,short:0};dates.forEach(function(d){var w=Math.max(0,at(duty,v.id,d)-waived(d,v.id)),g=at(pay.filter(function(p){return !isOld(p)}),v.id,d);r.got+=at(pay,v.id,d);if(w&&g>=w)r.full++;if(w>g){r.short+=w-g;if(g)r.less++;else r.miss++}});return r}).sort(function(a,b){return b.miss-a.miss||b.less-a.less||b.short-a.short});
   return '<h3 class="sec">⚠️ '+T('কে ঘন ঘন বাকি রাখে','Who misses often')+'</h3>'+table(head(T('ড্রাইভার','Driver'),[T('পুরো দিল (দিন)','Full'),T('দেয়নি (দিন)','Missed'),T('কম (দিন)','Partial'),T('মোট দিল','Paid'),T('মোট কম','Short')])+stats.map(function(r){return '<tr'+(r.miss>=3?' style="background:var(--badbg)"':'')+'>'+cell(esc(r.v.name),'text-align:left')+cell(r.full)+cell(r.miss,r.miss?'color:var(--bad);font-weight:700':'')+cell(r.less)+cell(tk(r.got),'color:var(--ok)')+cell(tk(r.short))+'</tr>'}).join(''))+
-  '<h3 class="sec">📅 '+T('দিন অনুযায়ী জমা','Daily joma')+'</h3>'+table(head(T('তারিখ','Date'),drivers.map(function(v){return esc(v.name)}).concat(T('মোট','Total')))+dates.map(function(d){return '<tr>'+cell(dname(d),'text-align:left')+drivers.map(function(v){var w=Math.max(0,at(duty,v.id,d)-waived(d,v.id)),g=at(pay,v.id,d);return cell(w||g?tk(g):'—',w>paidOn(d,v.id)?'color:var(--bad);font-weight:700':'color:var(--ok)')}).join('')+cell(tk(sum(pay.filter(function(p){return p.date===d}),'amount')),'font-weight:700')+'</tr>'}).join(''));
+  '<h3 class="sec">📅 '+T('দিন অনুযায়ী জমা','Daily joma')+'</h3>'+table(head(T('তারিখ','Date'),drivers.map(function(v){return esc(v.name)}).concat(T('মোট','Total')))+dates.filter(function(d){return duty.concat(pay).some(function(x){return x.date===d})}).map(function(d){return '<tr>'+cell(dname(d),'text-align:left')+drivers.map(function(v){var w=Math.max(0,at(duty,v.id,d)-waived(d,v.id)),g=at(pay,v.id,d);return cell(w||g?tk(g):'—',w>paidOn(d,v.id)?'color:var(--bad);font-weight:700':'color:var(--ok)')}).join('')+cell(tk(sum(pay.filter(function(p){return p.date===d}),'amount')),'font-weight:700')+'</tr>'}).join(''));
 }
 function dayReport(){
   var red=redList().map(function(v){return v.id});
@@ -848,16 +917,15 @@ var baseDuty=dutyCard;dutyCard=function(a,date){
     (v.id?btn('p','payForm(\''+id+'\',\''+esc(a.id)+'\')',ic('cash')+T('জমা নিন','Receive'))+(D.me.role!=='driver'&&oldDue(v.id)?btn('s','oldForm(\''+id+'\')',T('বকেয়া নিন','Old due')):''):'')+
     (admin()&&r?btn('s n','dutyForm(\''+esc(r.id)+'\')',T('বদল','Edit')):'')+(v.id?btn('s n','hist(\''+id+'\')','🕘'):'')+'</div></div>';
 };
-var baseReports=VIEW.reports;VIEW.reports=function(){var s=baseReports(),i=s.indexOf('<div class="card');return (i<0?s+monthReport():s.slice(0,i)+monthReport()+s.slice(i))+plCard()};
 /* বাকি লিস্ট: ড্যাশবোর্ডের মতো কার্ড */
 VIEW.dueList=function(){
   var l=D.drivers.filter(function(v){return acc(v.id).due>0&&match(v.name,v.phone)}).sort(function(a,b){return acc(b.id).due-acc(a.id).due});
   $('list').innerHTML=l.map(function(v){
     var a=acc(v.id),id=esc(v.id),days=a.open.filter(function(i){return i.type==='duty'}).length,old=sum(a.open.filter(function(i){return i.date<D.today}),'rem');
     var cell=function(t,x,c){return '<div><small>'+t+'</small><b'+(c?' style="color:var(--'+c+')"':'')+'>'+x+'</b></div>'};
-    return '<div class="dcard s3"><div class="dh"><div class="av c3">'+esc(v.name.charAt(0))+'</div><div><b>'+esc(v.name)+'</b><small>'+esc(v.phone)+'</small></div></div>'+tag(days+T(' দিনের জমা বাকি',' unpaid days'),'bad')+
+    return '<div class="dcard s3"><div class="dh"><div class="av c3">'+esc(v.name.charAt(0))+'</div><div><b>'+esc(v.name)+'</b><small>'+(okPhone(v.phone)?esc(v.phone):T('⚠️ সঠিক মোবাইল নম্বর নেই','⚠️ No valid phone'))+'</small></div></div>'+tag(days?days+T(' দিনের জমা বাকি',' unpaid days'):T('আগের বাকি','Old due'),'bad')+
       '<div class="d3">'+cell('📅 '+T('আগের','Older'),tk(old))+cell('📌 '+T('আজকের','Today'),tk(a.due-old))+cell('⏳ '+T('মোট বাকি','Total'),tk(a.due),'bad')+'</div>'+dayChips(a.open)+
-      '<div class="acts due-acts">'+sm(T('জমা নিন','Receive'),'payForm(\''+id+'\')','x')+sm(T('বিস্তারিত','Details'),'drvView(\''+id+'\')')+tel(v.phone)+(v.phone?link('WhatsApp',wa(v.phone,remindText(v))):'')+'</div></div>';
+      '<div class="acts due-acts">'+sm(T('জমা নিন','Receive'),'payForm(\''+id+'\')','x')+sm(T('বিস্তারিত','Details'),'drvView(\''+id+'\')')+tel(v.phone)+(okPhone(v.phone)?link('WhatsApp',wa(v.phone,remindText(v))):'')+'</div></div>';
   }).join('')||empty(T('কারো বাকি নেই 🎉','No dues'));
 };
 /* হাওলাত: জমার বাকি থেকে আলাদা। server getData-তে hawlat পাঠালে তবেই সেভ চালু হয় */
@@ -868,13 +936,17 @@ function hawlatForm(kind,id){
   form(back?T('হাওলাত ফেরত নিন','Take back'):T('হাওলাত দিন','Give hawlat'),[['driverId',T('ড্রাইভার','Driver'),drvOpts(undefined,id),id||(D.drivers[0]||{}).id],['amount',T('টাকা','Amount'),'number',back?left:''],['date',T('তারিখ','Date'),'date',D.today],['note',T('নোট','Note'),'text','']],function(v){
     var max=back?(hawlatList().filter(function(x){return x.v.id===v.driverId})[0]||{due:0}).due:Infinity;
     if(!(Number(v.amount)>0)||Number(v.amount)>max)return toast(T('টাকার পরিমাণ ঠিক নেই','Check the amount'),true);
-    v.kind=back?'return':'give';saveRec('hawlat',v)});
+    v.kind=back?'return':'give';
+    if(D.hwExp)saveRec('expenses',{date:v.date,autoId:'',category:back?HW_BACK:HW_GIVE,amount:v.amount,paidBy:v.driverId,description:v.note});else saveRec('hawlat',v)});
 }
 var baseDue=VIEW.due;VIEW.due=function(){
   var l=hawlatList(),box=stat('wallet',T('হাওলাত পাওনা','Hawlat due'),tk(sum(l,'due')),'warn'),s=baseDue(),i=s.indexOf('<div class="tools"');
-  if(i>0)s=s.slice(0,i).replace(/<\/div>$/,box+'</div>')+s.slice(i);
-  return s+'<h3 class="sec" style="margin-top:18px">🤝 '+T('হাওলাত কে নিল','Who took hawlat')+'</h3>'+(admin()?'<div class="tools">'+addBtn(T('হাওলাত দিন','Give hawlat'),'hawlatForm()')+'</div>':'')+
-    (l.length?'<div class="duegrid">'+l.map(function(x){return '<div class="duerow"><span>'+esc(x.v.name)+'<br><small>'+(x.last?dname(x.last):'')+'</small></span><b>'+tk(x.due)+'</b>'+(admin()?'<button onclick="hawlatForm(\'return\',\''+esc(x.v.id)+'\')">'+T('ফেরত নিন','Take back')+'</button>':'<i></i>')+'</div>'}).join('')+'</div>':empty(T('কারো কাছে হাওলাত নেই','No hawlat')));
+  if(i>0&&D.hawlat)s=s.slice(0,i).replace(/<\/div>$/,box+'</div>')+s.slice(i);
+  var head='<h3 class="sec">🤝 '+T('হাওলাত কে নিল','Who took hawlat')+'</h3>';
+  var all=(D.hawlat||[]).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))}).slice(0,20);
+  return s+head+(admin()?'<div class="tools">'+addBtn(T('হাওলাত দিন','Give hawlat'),'hawlatForm()')+'</div>':'')+
+    (l.length?'<div class="duegrid">'+l.map(function(x){return '<div class="duerow"><span>'+esc(x.v.name)+'<br><small>'+(x.last?dname(x.last):'')+'</small></span><b>'+tk(x.due)+'</b>'+(admin()?'<button onclick="hawlatForm(\'return\',\''+esc(x.v.id)+'\')">'+T('ফেরত নিন','Take back')+'</button>':'<i></i>')+'</div>'}).join('')+'</div>':'<div class="note">'+T('কারো কাছে হাওলাত নেই','No hawlat')+'</div>')+
+    (all.length?'<div class="card"><h3>'+T('হাওলাতের লেনদেন','Hawlat history')+'</h3>'+all.map(function(h){var r=h.kind==='return';return '<div class="f-row"><span><b>'+esc(drv(h.driverId).name)+'</b><br><small>'+dname(h.date)+' · '+(r?T('ফেরত দিল','Returned'):T('হাওলাত নিল','Took'))+(h.note?' · '+esc(h.note):'')+'</small></span><span><b style="color:var(--'+(r?'ok':'bad')+')">'+tk(h.amount)+'</b> '+(admin()?sm(T('ডিলিট','Delete'),'delRec(\''+(D.hwExp?'expenses':'hawlat')+'\',\''+esc(h.id)+'\')','red'):'')+'</span></div>'}).join('')+'</div>':'');
 };
 </script>
 </body>
