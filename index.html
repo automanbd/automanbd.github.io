@@ -351,6 +351,18 @@ html body .setgrid .card{margin:0}.setgrid .wide{grid-column:1/-1}.logbox{max-he
 .month{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}.month input{border:0}
 @media(max-width:800px){.setgrid{grid-template-columns:minmax(0,1fr)}html body .stats.s3x{grid-template-columns:repeat(2,minmax(0,1fr))}.bdr{grid-template-columns:minmax(0,1fr) auto 36px;gap:4px 8px}.bdr .meter{grid-column:1/-1;grid-row:2}.set .f-row .rb{flex-direction:column}.pl .stats{grid-template-columns:minmax(0,1fr)}.pl .stats>.stat:last-child:nth-child(odd){grid-column:auto}}
 html body .stat.t-ok{--c:#0f7a55}html body .stat.t-warn{--c:#b7750c}html body .stat.t-bad{--c:#d1344b}
+.t-ok{--c:#0f7a55}.t-bad{--c:#d1344b}.t-warn{--c:#b7750c}
+.rs .plhead{margin-bottom:12px}.rs .plhead h3.sec{margin:0}
+.vbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.vb{background:linear-gradient(150deg,var(--card) 45%,color-mix(in srgb,var(--c) 13%,var(--card)));border:1px solid var(--line);border-top:3px solid var(--c);border-radius:16px;padding:12px 14px;min-width:0;overflow-wrap:anywhere}
+.vb span,.vb small{display:block;font-size:12.5px;color:var(--mut)}.vb b{display:block;font-size:19px;color:var(--c)}
+.prgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;align-items:start;margin-bottom:14px}
+.pr{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:16px;padding:14px;box-shadow:var(--shadow);min-width:0}
+.pr summary{list-style:none;cursor:pointer}.pr summary::-webkit-details-marker{display:none}
+.prh{display:flex;align-items:center;gap:8px}.prh b{flex:1;min-width:0;font-size:16px;overflow-wrap:anywhere}.prh strong{font-size:19px;color:var(--c);white-space:nowrap}
+.pr .meter{margin:8px 0}.pr .meter i{background:var(--c)}.pr .d3{margin:0}.pr em{display:block;font-style:normal;font-size:12px;color:var(--mut);text-align:center;margin-top:8px}
+.pr .scroll{margin-top:8px}.pr th,.pr td{padding:6px 5px}
+@media(max-width:800px){.vbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 @media print{.rs{display:block!important}.rtabs{display:none!important}}
 </style>
 </head>
@@ -703,7 +715,47 @@ function totals(rows,label){return [label].concat(rows[0]?rows[0].slice(1).map(f
 function money(r,first){return [first===undefined?esc(r[0]):first].concat(r.slice(1).map(tk))}
 function H(){return {a:[T('অটো','Auto'),T('ধার্য','Charge'),T('জমা','Joma'),T('বাকি','Due'),T('কাজ/খরচ','Expense'),T('রেকার/মামলা','Cases'),T('লাভ','Profit')],
   d:[T('ড্রাইভার','Driver'),T('ধার্য','Charge'),T('জমা','Joma'),T('মাফ','Waived'),T('এই মাসের বাকি','Month due'),T('মোট বাকি','Total due')]}}
-var rtab='sum';
+var rtab='sum',rper='month';
+function setPer(k){rper=k;render()}
+/* key = 'autoId' বা 'driverId'; prefix = '2026-12' (মাস) বা '2026' (বছর) */
+function perRows(key,prefix){
+  return (key==='autoId'?D.autos:D.drivers).map(function(x){var s=stats(prefix,key,x.id);return {id:x.id,name:key==='autoId'?x.code:x.name,s:s,cost:s.exp+s.cas,net:s.profit}})
+    .filter(function(r){return key==='autoId'||r.s.charge||r.s.got||r.cost||r.s.due})
+    .sort(function(a,b){return (!a.s.got&&!a.cost)-(!b.s.got&&!b.cost)||b.net-a.net});
+}
+function verdict(n){return n>0?['ok',T('লাভ','Profit')]:n<0?['bad',T('ক্ষতি','Loss')]:['warn',T('সমান','Even')]}
+function perReport(key){
+  var isA=key==='autoId',y=month.slice(0,4),prefix=rper==='year'?y:month,list=perRows(key,prefix),title=rper==='year'?y+T(' সাল',''):mname(month);
+  var seg='<div class="chips seg">'+[['month',T('মাসিক','Monthly')],['year',T('বার্ষিক','Yearly')]].map(function(o){return '<button class="'+(rper===o[0]?'on':'')+'" onclick="setPer(\''+o[0]+'\')">'+o[1]+'</button>'}).join('')+'</div>';
+  var head='<div class="plhead"><h3 class="sec">'+title+' · '+(isA?T('কোন অটোতে কত','By auto'):T('কোন ড্রাইভার থেকে কত','By driver'))+'</h3>'+seg+'</div>';
+  var active=list.filter(function(r){return r.s.got||r.cost});
+  if(!active.length)return head+'<div class="note">'+T('এই সময়ে কোনো জমা বা খরচ নেই','No income or cost in this period')+'</div>';
+  var up=active.filter(function(r){return r.net>0}),down=active.filter(function(r){return r.net<0}),best=up[0],worst=down[down.length-1];
+  var box=function(c,l,n,v){return '<div class="vb t-'+c+'"><span>'+l+'</span><b>'+n+'</b><small>'+v+'</small></div>'};
+  var top='<div class="vbs">'+box('ok',T('লাভে আছে','In profit'),up.length+T(' টা',''),tk(sum(up,'net')))+box('bad',T('ক্ষতিতে আছে','In loss'),down.length+T(' টা',''),tk(Math.abs(sum(down,'net'))))+
+    box('ok',T('সবচেয়ে বেশি লাভ','Best'),best?esc(best.name):'—',best?tk(best.net):'')+box('bad',T('সবচেয়ে বেশি ক্ষতি','Worst'),worst?esc(worst.name):'—',worst?tk(Math.abs(worst.net)):'')+'</div>';
+  var max=Math.max.apply(null,list.map(function(r){return Math.abs(r.net)}).concat(1));
+  var items=list.map(function(r){
+    var idle=!r.s.got&&!r.cost,v=idle?['warn',T('লেনদেন নেই','No activity')]:verdict(r.net);
+    var rows=[];
+    if(rper==='year'){for(var i=1;i<=12;i++){var m=y+'-'+(i<10?'0':'')+i,q=stats(m,key,r.id);if(q.got||q.exp+q.cas)rows.push([MN[i-1][LANG==='bn'?0:1],q.got,q.exp+q.cas,q.profit])}}
+    else{
+      var f=function(x){return x[key]===r.id&&x.date&&x.date.indexOf(month)===0};
+      var days={},add=function(d,k,n){days[d]=days[d]||[0,0];days[d][k]+=Number(n)||0};
+      D.payments.filter(function(p){return f(p)&&p.kind!=='waive'}).forEach(function(p){add(p.date,0,p.amount)});
+      if(isA)D.expenses.filter(f).forEach(function(x){add(x.date,1,x.amount)});
+      D.cases.filter(function(c){return f(c)&&c.bearer!=='driver'}).forEach(function(c){add(c.date,1,c.amount)});
+      Object.keys(days).sort().forEach(function(d){rows.push([dname(d),days[d][0],days[d][1],days[d][0]-days[d][1]])});
+    }
+    var detail=rows.length?table([rper==='year'?T('মাস','Month'):T('তারিখ','Date'),T('জমা','Joma'),T('খরচ','Cost'),T('লাভ/ক্ষতি','Net')],rows.map(function(x){return [x[0],tk(x[1]),tk(x[2]),'<b style="color:var(--'+(x[3]<0?'bad':'ok')+')">'+tk(x[3])+'</b>']})):'<p class="xf">'+T('কোনো লেনদেন নেই','Nothing here')+'</p>';
+    return '<details class="pr t-'+v[0]+'"><summary><div class="prh"><b>'+esc(r.name)+'</b>'+tag(v[1],v[0])+'<strong>'+tk(Math.abs(r.net))+'</strong></div><div class="meter"><i style="width:'+Math.round(Math.abs(r.net)/max*100)+'%"></i></div>'+
+      '<div class="d3">'+cell(T('জমা','Joma'),tk(r.s.got),'ok')+cell(isA?T('খরচ','Cost'):T('রেকার/মামলা','Cases'),tk(r.cost),'warn')+cell(T('বাকি','Due'),tk(r.s.due),r.s.due?'bad':'')+'</div><em>'+T('বিস্তারিত দেখতে চাপুন ▾','Tap for details ▾')+'</em></summary>'+detail+'</details>';
+  }).join('');
+  var gen=isA?sum(D.expenses.filter(function(x){return !x.autoId&&x.date.indexOf(prefix)===0}),'amount'):0;
+  var note=isA?T('হিসাব: অটোর জমা − ওই অটোর কাজ, খরচ ও রেকার/মামলা।','Net = joma − repairs, expenses and cases of that auto.')+(gen?' '+T('গ্যারেজের সাধারণ খরচ ','General expenses ')+tk(gen)+T(' কোনো অটোতে ধরা হয়নি।',' are not assigned to any auto.'):'')
+    :T('হিসাব: ড্রাইভারের জমা − তার রেকার/মামলায় মালিকের খরচ। অটোর মেরামত খরচ এখানে ধরা নেই।','Net = driver joma − owner-paid cases. Auto repair costs are not included.');
+  return head+top+'<div class="prgrid">'+items+'</div><div class="note">ℹ️ '+note+'</div>';
+}
 function setTab(k){rtab=k;render()}
 VIEW.reports=function(){
   var R=reportRows(),s=stats(month),h=H(),y=month.slice(0,4),yh=[T('মাস','Month')].concat(h.a.slice(1));
@@ -714,8 +766,8 @@ VIEW.reports=function(){
   var tot=money(totals(R.autos.concat([['',0,0,0,s.exp-sum(R.autos,function(r){return r[4]}),s.cas-sum(R.autos,function(r){return r[5]}),0]]),''),T('মোট','Total'));tot[6]=tk(s.profit);
   return monthBar()+'<div class="rtabs">'+tabs.map(function(t){return '<button class="'+(rtab===t[0]?'on':'')+'" onclick="setTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>'+
   sec('sum','<h3 class="sec">'+mname(month)+' '+T('এর সামারি','summary')+'</h3><div class="stats">'+stat('cash',T('জমা হলো','Collected'),tk(s.got),'ok')+stat('due',T('বাকি থাকলো','Left due'),tk(s.due),'bad')+stat('wallet',T('কাজ ও মামলায় খরচ','Spent'),tk(s.exp+s.cas),'warn')+stat('chart',s.profit<0?T('ক্ষতি','Loss'):T('লাভ','Profit'),tk(Math.abs(s.profit)),s.profit<0?'bad':'ok')+'</div>'+breakdown(T('খরচ কোন খাতে','Cost by category'),exp,'category')+plCard())+
-  sec('drv','<div class="card"><h3>'+T('ড্রাইভার অনুযায়ী','By driver')+'</h3>'+(R.drivers.length?table(h.d,R.drivers.map(function(r){return money(r)})):empty(T('এই মাসের হিসাব নেই','No data')))+'</div>')+
-  sec('auto','<div class="card"><h3>'+T('অটো অনুযায়ী','By auto')+'</h3>'+table(h.a,R.autos.map(function(r){return money(r)}),tot)+'<small>'+T('মোট সারিতে গ্যারেজের সাধারণ খরচও ধরা আছে।','Total includes general expenses.')+'</small></div>')+
+  sec('drv',perReport('driverId'))+
+  sec('auto',perReport('autoId'))+
   sec('day',monthReport())+
   sec('year','<div class="card"><h3>'+y+' '+T('সালের হিসাব','yearly')+'</h3>'+chart(months)+(used.length?table(yh,used.map(function(r){return money(r,mname(r[0]))}),money(totals(R.year,''),T('সারা বছর','Year'))):empty(T('এই বছরের হিসাব নেই','No data')))+'</div>')+
   '<div class="acts"><button class="btn" onclick="window.print()">'+T('প্রিন্ট / PDF','Print / PDF')+'</button><button class="btn alt" onclick="csv()">Excel (CSV)</button></div>';
@@ -724,6 +776,8 @@ function download(name,text,type){var a=document.createElement('a');a.href=URL.c
 function csv(){
   var R=reportRows(),h=H(),q2=function(c){c=String(c);if(/^[=+\-@]/.test(c)&&isNaN(c))c="'"+c;return '"'+c.replace(/"/g,'""')+'"'},line=function(r){return r.map(q2).join(',')};
   var out=[line([D.settings.company,mname(month)]),'',line(h.a)].concat(R.autos.map(line),'',line(h.d),R.drivers.map(line),'',line([T('মাস','Month')].concat(h.a.slice(1))),R.year.map(line));
+  var yr=month.slice(0,4);
+  [['autoId',T('অটো','Auto')],['driverId',T('ড্রাইভার','Driver')]].forEach(function(k){out.push('',line([yr,k[1],T('জমা','Joma'),T('খরচ','Cost'),T('বাকি','Due'),T('লাভ/ক্ষতি','Net')]));perRows(k[0],yr).forEach(function(r){out.push(line([yr,r.name,r.s.got,r.cost,r.s.due,r.net]))})});
   download('report-'+month+'.csv','\ufeff'+out.join('\r\n'),'text/csv');
 }
 
