@@ -165,6 +165,7 @@ body{font:15px/1.6 'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif;back
 .btn.sm{padding:7px 12px;font-size:13px;font-weight:600;gap:6px;min-height:36px}.btn.sm svg.i{width:16px;height:16px}
 .btn.alt{background:var(--card);border:1px solid var(--line);color:var(--pri)}.btn.sm.alt{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:0 1px 2px rgba(20,30,80,.06)}.btn.sm.alt svg.i{color:var(--pri)}.btn.sm.alt:hover{border-color:var(--pri);background:var(--pri2)}
 .btn.sm.red{background:var(--card);border:1px solid var(--badbg);color:var(--bad)}.btn.sm.red:hover{background:var(--badbg)}
+.due-acts{flex-wrap:nowrap;gap:6px}.due-acts .btn{flex:1 1 auto;min-width:0;padding-left:8px;padding-right:8px;justify-content:center;text-align:center;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 <style id="garage-theme">
@@ -283,7 +284,7 @@ html body .rpt .rg button{display:grid;grid-template-columns:auto minmax(0,1fr);
 html body .qbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 html body .qbar .qk{width:100%;max-width:none;min-width:0;height:100%}
 html body .qk span{min-width:0;line-height:1.35}
-html body .duegrid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+html body .duegrid{grid-template-columns:repeat(auto-fill,minmax(260px,290px));gap:12px}
 html body .duerow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* stat / kpi cards */
 html body .stat,html body .kpi{--c:#0f7a55;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:16px;background:linear-gradient(150deg,var(--card) 45%,color-mix(in srgb,var(--c) 13%,var(--card)));min-width:0}
@@ -302,7 +303,7 @@ html body #list.list .item:has(.tag.warn){border-top-color:#b7750c}
 html body #list.list .item .top{display:flex;align-items:flex-start;gap:10px}
 html body #list.list .item .mid{flex:1;min-width:0;overflow-wrap:anywhere}
 html body #list.list .item .amt{margin-left:auto;text-align:right;white-space:nowrap}
-html body #list.list .item .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding:12px 0 0}
+html body #list.list .item .acts{width:auto;display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding:12px 0 0}
 html body #list.list .item .acts .btn{flex:1 1 auto;justify-content:center}
 html body #list.list>.empty{grid-column:1/-1}
 html body .card{border-radius:16px;min-width:0}
@@ -451,8 +452,10 @@ function ledger(){
     D.duty.forEach(function(d){if(d.driverId===v.id&&d.amount>0&&d.date<=D.today)items.push({date:d.date,type:'duty',amount:d.amount,id:d.id,autoId:d.autoId})});
     D.cases.forEach(function(c){if(c.driverId===v.id&&c.bearer==='recover'&&c.amount>0)items.push({date:c.date,type:'case',amount:c.amount,id:c.id,autoId:c.autoId,label:c.type})});
     items.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
-    var paid=sum(D.payments.filter(function(p){return p.driverId===v.id}),'amount'),left=paid;
-    items.forEach(function(i){var use=Math.min(left,i.amount);left-=use;i.rem=i.amount-use});
+    var mine=D.payments.filter(function(p){return p.driverId===v.id}),paid=sum(mine,'amount'),left=0;
+    items.forEach(function(i){i.rem=Number(i.amount)||0});
+    mine.forEach(function(p){var x=Number(p.amount)||0;if(!isOld(p))items.forEach(function(i){if(i.type==='duty'&&i.date===p.date){var u=Math.min(x,i.rem);i.rem-=u;x-=u}});left+=x});
+    items.forEach(function(i){var use=Math.min(left,i.rem);left-=use;i.rem-=use});
     LC[v.id]={items:items,open:items.filter(function(i){return i.rem>0}),due:Math.max(0,sum(items,'rem')),advance:left,paid:paid,charged:sum(items,'amount')};
   });
   return LC;
@@ -567,8 +570,8 @@ VIEW.dash=function(){
 function cards(a){return '<div class="stats">'+a.join('')+'</div>'}
 function allDue(){return sum(D.drivers,function(v){return acc(v.id).due})}
 VIEW.joma=function(){
-  var want=sum(D.duty.filter(function(x){return x.date===day}),'amount'),got=sum(D.payments.filter(function(p){return p.date===day&&p.kind!=='waive'}),'amount');
-  return cards([stat('cash',T('আজকের ধার্য','Expected'),tk(want)),stat('wallet',T('জমা পড়েছে','Received'),tk(got),'ok'),stat('due',T('কম পড়েছে','Short'),tk(Math.max(0,want-got)),'warn'),stat('users',T('মোট বাকি','Total due'),tk(allDue()),'bad')])+'<div class="month"><button class="icon" onclick="day=addDay(day,-1);render()" aria-label="Previous day">‹</button><input type="date" value="'+day+'" max="'+D.today+'" onchange="if(this.value){day=this.value;render()}" aria-label="Date"><button class="icon" onclick="if(day<D.today){day=addDay(day,1);render()}" aria-label="Next day">›</button></div>'+
+  var want=sum(D.duty.filter(function(x){return x.date===day}),'amount'),got=sum(D.payments.filter(function(p){return p.date===day&&p.kind!=='waive'&&!isOld(p)}),'amount'),short=sum(D.duty.filter(function(x){return x.date===day}).map(function(x){return {s:Math.max(0,x.amount-waived(day,x.driverId)-paidOn(day,x.driverId))}}),'s');
+  return cards([stat('cash',day===D.today?T('আজকের ধার্য','Expected'):T('এই দিনের ধার্য','Expected'),tk(want)),stat('wallet',T('জমা পড়েছে','Received'),tk(got),'ok'),stat('due',T('কম পড়েছে','Short'),tk(short),'warn'),stat('users',T('মোট বাকি','Total due'),tk(allDue()),'bad')])+'<div class="month"><button class="icon" onclick="day=addDay(day,-1);render()" aria-label="Previous day">‹</button><input type="date" value="'+day+'" max="'+D.today+'" onchange="if(this.value){day=this.value;render()}" aria-label="Date"><button class="icon" onclick="if(day<D.today){day=addDay(day,1);render()}" aria-label="Next day">›</button></div>'+
   '<div class="tools">'+addBtn(T('জমা নিন','Receive'),'payForm()')+'</div><div class="list">'+(D.autos.map(function(a){return dutyCard(a,day)}).join('')||empty(T('কোনো অটো নেই','No autos')))+'</div>'+
   '<h3 class="sec">'+wday(day)+', '+dname(day)+' · '+T('কে কত দিল, কে নিল','Received this day')+'</h3><div class="list">'+(D.payments.filter(function(p){return p.date===day}).map(payCard).join('')||empty(T('এই দিনে কোনো জমা নেই','No payment')))+'</div>';
 };
@@ -802,11 +805,11 @@ function waived(d,id){return sum(D.payments.filter(function(p){return p.date===d
 // ধরন 'বকেয়া আদায়' হলে server-এ joma হিসেবেই যায়, চিহ্নটা নোটে থাকে
 function typeNote(x){var n=String(x.note||'').replace(/^বকেয়া( আদায়)?[ :-]*/,'');if(x.kind==='old'){x.kind='joma';n='বকেয়া আদায়'+(n?' - '+n:'')}x.note=n}
 function isOld(p){return String(p.note||'').indexOf('বকেয়া')===0}
-function oldDue(id){var t=sum(D.duty.filter(function(x){return x.driverId===id&&x.date===D.today}),'amount');return Math.max(0,acc(id).due-Math.max(0,t-paidOn(D.today,id)))}
+function oldDue(id){var t=sum(D.duty.filter(function(x){return x.driverId===id&&x.date===D.today}),'amount');return Math.max(0,acc(id).due-Math.max(0,t-waived(D.today,id)-paidOn(D.today,id)))}
 function oldForm(id){var l=D.drivers.filter(function(v){return oldDue(v.id)>0});if(!l.length)return toast(T('কোনো বকেয়া নেই','No old due'));id=id||l[0].id;payForm(id);$('f_amount').value=oldDue(id);$('f_kind').value='old';var f=$('f_driverId').onchange;$('f_driverId').onchange=function(){f.call(this);$('f_amount').value=oldDue(this.value)}}
 function hist(id){var l=D.payments.filter(function(p){return p.driverId===id}).sort(function(a,b){return a.date<b.date?1:-1});
   openSheet(esc(drv(id).name)+' · '+T('জমার হিস্টরি','History'),'<p style="margin-bottom:10px;font-weight:700;color:var(--bad)">'+T('মোট বাকি: ','Total due: ')+tk(acc(id).due)+'</p>'+(l.length?l.map(function(p){return '<div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)"><span>'+dname(p.date)+'<br><small>'+(p.kind==='waive'?T('মাফ','Waived'):isOld(p)?T('বকেয়া আদায়','Old due'):T('জমা','Joma'))+'</small></span><b style="color:var(--ok)">'+tk(p.amount)+'</b></div>'}).join(''):empty(T('এখনো জমা নেই','No payments'))))}
-function redBox(){var l=redList();if(!l.length)return '';var take=D.me.role!=='driver';return '<h3 class="sec">🚨 '+T('বেশি বাকি','High due')+'</h3><div class="duegrid">'+l.map(function(v){return '<div class="duerow"><span>'+esc(v.name)+'</span><b>'+tk(acc(v.id).due)+'</b>'+(take&&oldDue(v.id)?'<button onclick="oldForm(\''+esc(v.id)+'\')">'+T('বকেয়া নিন','Collect')+'</button>':'')+'</div>'}).join('')+'</div>'}
+function redBox(){var min=Number(D.settings.rate)||500,l=D.drivers.filter(function(v){return acc(v.id).due>=min}).sort(function(a,b){return acc(b.id).due-acc(a.id).due}).slice(0,3);if(!l.length)return '';var take=D.me.role!=='driver';return '<h3 class="sec">🚨 '+T('বেশি বাকি','High due')+'</h3><div class="duegrid">'+l.map(function(v){return '<div class="duerow"><span>'+esc(v.name)+'</span><b>'+tk(acc(v.id).due)+'</b>'+(take&&oldDue(v.id)?'<button onclick="oldForm(\''+esc(v.id)+'\')">'+T('বকেয়া নিন','Collect')+'</button>':'')+'</div>'}).join('')+'</div>'}
 function quick(){if(D.me.role==='driver')return '';var q=function(on,i,t,s,c){return '<button class="qk '+(c||'')+'" onclick="'+on+'">'+ic(i)+'<span>'+t+'<small>'+s+'</small></span></button>'};return '<div class="qbar">'+q('payForm()','plus',T('আজকের জমা নিন','Receive joma'),T('ড্রাইভারের টাকা লিখুন','Enter payment'),'main')+q('oldForm()','wallet',T('বকেয়া টাকা নিন','Collect old due'),T('পুরোনো বাকি আদায়','Past dues'))+q("go('joma')",'cash',T('জমার হিস্টরি','Joma history'),T('তারিখ অনুযায়ী দেখুন','By date'))+(D.me.role==='admin'?q("go('reports')",'chart',T('রিপোর্ট','Report'),T('মাস ও দিনের হিসাব','Monthly, daily')):'')+'</div>'}
 function monthReport(){
   var inM=function(x){return x.date.indexOf(month)===0},duty=D.duty.filter(inM),pay=D.payments.filter(function(p){return inM(p)&&p.kind!=='waive'});
@@ -846,6 +849,33 @@ var baseDuty=dutyCard;dutyCard=function(a,date){
     (admin()&&r?btn('s n','dutyForm(\''+esc(r.id)+'\')',T('বদল','Edit')):'')+(v.id?btn('s n','hist(\''+id+'\')','🕘'):'')+'</div></div>';
 };
 var baseReports=VIEW.reports;VIEW.reports=function(){var s=baseReports(),i=s.indexOf('<div class="card');return (i<0?s+monthReport():s.slice(0,i)+monthReport()+s.slice(i))+plCard()};
+/* বাকি লিস্ট: ড্যাশবোর্ডের মতো কার্ড */
+VIEW.dueList=function(){
+  var l=D.drivers.filter(function(v){return acc(v.id).due>0&&match(v.name,v.phone)}).sort(function(a,b){return acc(b.id).due-acc(a.id).due});
+  $('list').innerHTML=l.map(function(v){
+    var a=acc(v.id),id=esc(v.id),days=a.open.filter(function(i){return i.type==='duty'}).length,old=sum(a.open.filter(function(i){return i.date<D.today}),'rem');
+    var cell=function(t,x,c){return '<div><small>'+t+'</small><b'+(c?' style="color:var(--'+c+')"':'')+'>'+x+'</b></div>'};
+    return '<div class="dcard s3"><div class="dh"><div class="av c3">'+esc(v.name.charAt(0))+'</div><div><b>'+esc(v.name)+'</b><small>'+esc(v.phone)+'</small></div></div>'+tag(days+T(' দিনের জমা বাকি',' unpaid days'),'bad')+
+      '<div class="d3">'+cell('📅 '+T('আগের','Older'),tk(old))+cell('📌 '+T('আজকের','Today'),tk(a.due-old))+cell('⏳ '+T('মোট বাকি','Total'),tk(a.due),'bad')+'</div>'+dayChips(a.open)+
+      '<div class="acts due-acts">'+sm(T('জমা নিন','Receive'),'payForm(\''+id+'\')','x')+sm(T('বিস্তারিত','Details'),'drvView(\''+id+'\')')+tel(v.phone)+(v.phone?link('WhatsApp',wa(v.phone,remindText(v))):'')+'</div></div>';
+  }).join('')||empty(T('কারো বাকি নেই 🎉','No dues'));
+};
+/* হাওলাত: জমার বাকি থেকে আলাদা। server getData-তে hawlat পাঠালে তবেই সেভ চালু হয় */
+function hawlatList(){return D.drivers.map(function(v){var r=(D.hawlat||[]).filter(function(h){return h.driverId===v.id}),n=0,last='';r.forEach(function(h){if(h.kind==='return')n-=Number(h.amount)||0;else{n+=Number(h.amount)||0;if(h.date>last)last=h.date}});return {v:v,due:n,last:last}}).filter(function(x){return x.due>0}).sort(function(a,b){return b.due-a.due})}
+function hawlatForm(kind,id){
+  if(!D.hawlat)return toast(T('সার্ভারে হাওলাত এখনো চালু হয়নি','Hawlat is not enabled on the server yet'),true);
+  var back=kind==='return',left=back?(hawlatList().filter(function(x){return x.v.id===id})[0]||{due:0}).due:0;
+  form(back?T('হাওলাত ফেরত নিন','Take back'):T('হাওলাত দিন','Give hawlat'),[['driverId',T('ড্রাইভার','Driver'),drvOpts(undefined,id),id||(D.drivers[0]||{}).id],['amount',T('টাকা','Amount'),'number',back?left:''],['date',T('তারিখ','Date'),'date',D.today],['note',T('নোট','Note'),'text','']],function(v){
+    var max=back?(hawlatList().filter(function(x){return x.v.id===v.driverId})[0]||{due:0}).due:Infinity;
+    if(!(Number(v.amount)>0)||Number(v.amount)>max)return toast(T('টাকার পরিমাণ ঠিক নেই','Check the amount'),true);
+    v.kind=back?'return':'give';saveRec('hawlat',v)});
+}
+var baseDue=VIEW.due;VIEW.due=function(){
+  var l=hawlatList(),box=stat('wallet',T('হাওলাত পাওনা','Hawlat due'),tk(sum(l,'due')),'warn'),s=baseDue(),i=s.indexOf('<div class="tools"');
+  if(i>0)s=s.slice(0,i).replace(/<\/div>$/,box+'</div>')+s.slice(i);
+  return s+'<h3 class="sec" style="margin-top:18px">🤝 '+T('হাওলাত কে নিল','Who took hawlat')+'</h3>'+(admin()?'<div class="tools">'+addBtn(T('হাওলাত দিন','Give hawlat'),'hawlatForm()')+'</div>':'')+
+    (l.length?'<div class="duegrid">'+l.map(function(x){return '<div class="duerow"><span>'+esc(x.v.name)+'<br><small>'+(x.last?dname(x.last):'')+'</small></span><b>'+tk(x.due)+'</b>'+(admin()?'<button onclick="hawlatForm(\'return\',\''+esc(x.v.id)+'\')">'+T('ফেরত নিন','Take back')+'</button>':'<i></i>')+'</div>'}).join('')+'</div>':empty(T('কারো কাছে হাওলাত নেই','No hawlat')));
+};
 </script>
 </body>
 </html>
